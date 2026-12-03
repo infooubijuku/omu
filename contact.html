@@ -292,10 +292,11 @@
                 <ul class="grid sm:grid-cols-2 gap-3 text-sm text-gray-700 leading-relaxed">
                     <li>✓ 現在の成績と志望学部から、合格までの課題を整理します</li>
                     <li>✓ 一般選抜・学校推薦型選抜・総合型選抜の、どの方式を使うかを相談できます</li>
-                    <li>✓ コースと料金を、通塾・桜灯塾ONLINEの両方で説明します</li>
+                    <li>✓ コースと料金に加えて、教室とオンラインの組み合わせ方まで、あなたの生活に合う受講方法を一緒に決めます</li>
                     <li>✓ 体験授業（初回無料・1回120分）の日程を決められます</li>
                 </ul>
-                <p class="text-sm text-gray-500 mt-4">お問い合わせには、2営業日までに返信いたします。面談は平日10:00〜20:00で承ります（日曜は応相談）。</p>
+                <p class="text-sm text-gray-500 mt-4">※通塾コースの体験授業は、初回無料（1回120分）のあと、有料3回（入塾前の必須）を受けていただきます。</p>
+                <p class="text-sm text-gray-500 mt-2">ご相談は公式LINE・お問い合わせフォーム・お電話で受け付けています。面談は平日10:00〜20:00（日曜は応相談）です。お問い合わせには2営業日までにご返信します。</p>
             </div>
             <div class="bg-white border border-gray-100 rounded-sm p-6 md:p-8 mb-8 text-left">
                 <p class="text-sm text-gray-700 leading-relaxed mb-4">日程のご相談だけなら、公式LINEが一番簡単です。友だち追加をして、学年とご相談内容を一言送ってください。面談の希望日時まで決めたい方は、この下のフォームが便利です。</p>
@@ -341,6 +342,18 @@
                             <option value="nurs">看護学部</option>
                             <option value="life">生活科学部</option>
                             <option value="none">未定・その他</option>
+                        </select>
+                    </div>
+
+                    <!-- 受講方法 -->
+                    <div class="text-left">
+                        <label class="block text-sm font-bold mb-3 form-label text-left text-omu-dark text-left">希望する受講方法</label>
+                        <select id="study-style" class="w-full px-5 py-4 bg-gray-50 border border-gray-200 rounded-sm outline-none focus:border-omu-pink transition text-sm">
+                            <option value="">選択してください</option>
+                            <option value="classroom">通塾</option>
+                            <option value="combined">通塾＋オンライン併用</option>
+                            <option value="online">桜灯塾ONLINE</option>
+                            <option value="undecided">未定</option>
                         </select>
                     </div>
 
@@ -774,6 +787,7 @@
         const phone = document.getElementById('phone').value.trim();
         const email = document.getElementById('email').value.trim();
         const source = document.getElementById('source').value;
+        const studyStyle = document.getElementById('study-style').value;
         const type = document.querySelector('input[name="type"]:checked')?.value || '';
         const privacy = document.getElementById('privacy').checked;
 
@@ -799,6 +813,7 @@
             phone,
             email,
             source,
+            studyStyle,
             type,
             date1: document.getElementById('date1').value,
             time1: document.getElementById('time1').value,
