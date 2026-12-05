@@ -808,6 +808,7 @@ if (typeof module !== 'undefined' && module.exports) {
 <script>
 (function () {
   var LS_KEY = 'omu-gyakusan-v2';
+  var METER_VER = '3.6'; /* 計算方式の版。記録に持たせ、版が違う記録とは増減比較をしない（L-1） */
   function track(name, params){ if(window.gtag){ gtag('event', name, params || {}); } }
   function soudanShow(card, data){
     var s = document.getElementById('soudan');
@@ -1082,19 +1083,32 @@ if (typeof module !== 'undefined' && module.exports) {
     var curDailyHi = (seg0.policy === 'hard' || seg0.policy === 'lowonly') ? null : round1(seg0.dailyHi);
     var prev = g2Prev();
     if (prev) {
-      var diffTxt;
-      if (prev.dailyLo !== null && prev.dailyLo !== undefined && curDailyLo !== null) {
-        var dd = round1(curDailyLo - prev.dailyLo);
-        diffTxt = (Math.abs(dd) < 0.05) ? '前回とほぼ同じです'
-          : (dd < 0 ? '前回より1日あたり約' + fmt(Math.abs(dd)) + '時間 軽くなりました'
-                    : '前回より1日あたり約' + fmt(dd) + '時間 増えました');
+      var prevVer = prev.ver || '3.0';
+      if (prevVer !== METER_VER) {
+        /* 版が違う記録とは、単純な増減比較をしない（L-1） */
+        h += '<p class="note" style="margin-top:14px;font-size:13px;color:#444;">前回（' + prev.date + '）の記録は、計算方式の版が違うもの（' + prevVer + '）です。版が違うため、時間の増減では比べられません。</p>';
+      } else if (r.reach || prev.msg) {
+        /* メッセージ型は、比較文でも必要総時間を出さない（M-1） */
+        var cmpMsg = '前回（' + prev.date + '）の記録があります。';
+        if (prev.msg) cmpMsg += '前回は、残りの期間では目標まで上げる量としては現実的ではない計算で、時間の数字は出していませんでした。';
+        if (r.reach) cmpMsg += '今回は、残りの期間では目標まで上げる量としては現実的ではない計算です。届く目安は偏差値' + fmt(r.reach.devLo) + '〜' + fmt(r.reach.devHi) + 'です。';
+        cmpMsg += '時間の数字を出していない計算が含まれるため、前回と時間の増減では比べられません。';
+        h += '<p class="note" style="margin-top:14px;font-size:13px;color:#444;">' + cmpMsg + '</p>';
       } else {
-        var dt = Math.round(r.totalLo) - prev.totalLo;
-        diffTxt = (dt === 0) ? '必要総時間は前回とほぼ同じです'
-          : (dt < 0 ? '必要総時間の下限は、前回より約' + num(Math.abs(dt)) + '時間 減りました'
-                    : '必要総時間の下限は、前回より約' + num(dt) + '時間 増えました');
+        var diffTxt;
+        if (prev.dailyLo !== null && prev.dailyLo !== undefined && curDailyLo !== null) {
+          var dd = round1(curDailyLo - prev.dailyLo);
+          diffTxt = (Math.abs(dd) < 0.05) ? '前回とほぼ同じです'
+            : (dd < 0 ? '前回より1日あたり約' + fmt(Math.abs(dd)) + '時間 軽くなりました'
+                      : '前回より1日あたり約' + fmt(dd) + '時間 増えました');
+        } else {
+          var dt = Math.round(r.totalLo) - prev.totalLo;
+          diffTxt = (dt === 0) ? '必要総時間は前回とほぼ同じです'
+            : (dt < 0 ? '必要総時間の下限は、前回より約' + num(Math.abs(dt)) + '時間 減りました'
+                      : '必要総時間の下限は、前回より約' + num(dt) + '時間 増えました');
+        }
+        h += '<p class="note" style="margin-top:14px;font-size:13px;color:#444;">前回（' + prev.date + '）は、必要総時間 約' + num(prev.totalLo) + '〜' + num(prev.totalHi) + '時間、今の学年の1日あたり ' + dailyRangeText(prev.dailyLo, prev.dailyHi) + ' でした。今回は ' + dailyRangeText(curDailyLo, curDailyHi) + ' で、' + diffTxt + '。</p>';
       }
-      h += '<p class="note" style="margin-top:14px;font-size:13px;color:#444;">前回（' + prev.date + '）は、必要総時間 約' + num(prev.totalLo) + '〜' + num(prev.totalHi) + '時間、今の学年の1日あたり ' + dailyRangeText(prev.dailyLo, prev.dailyHi) + ' でした。今回は ' + dailyRangeText(curDailyLo, curDailyHi) + ' で、' + diffTxt + '。</p>';
     }
     h += '<div style="margin-top:16px;">'
        + '<button type="button" class="recbtn" id="g2-save">この結果を記録する</button>'
@@ -1102,7 +1116,9 @@ if (typeof module !== 'undefined' && module.exports) {
        + '<p class="note" style="margin-top:6px;">記録すると、次に開いたときに前回と比べられます（記録はこの端末の中だけに残ります）。</p></div>';
 
     var share = '大阪公立大学 ' + t.label + ' を目指す場合の逆算結果です。\n'
-      + '今日から始めると、必要な勉強時間は約' + num(r.totalLo) + '〜' + num(r.totalHi) + '時間です。\n'
+      + (r.reach
+          ? '残りの期間では、目標まで上げる量としては現実的ではない計算です。届く目安は偏差値' + fmt(r.reach.devLo) + '〜' + fmt(r.reach.devHi) + 'です。\n'
+          : '今日から始めると、必要な勉強時間は約' + num(r.totalLo) + '〜' + num(r.totalHi) + '時間です。\n')
       + (curDailyLo !== null ? '今の学年（高' + state.grade + '）では、1日あたり ' + dailyRangeText(curDailyLo, curDailyHi) + ' の計算です。\n' : '')
       + '▼ 逆算メーター3.6（無料・登録なし）\nhttps://oubijuku-omu.com/gyakusan?via=share\n'
       + '※時間はあくまで目安です。今の学力によって変わります';
@@ -1123,6 +1139,7 @@ if (typeof module !== 'undefined' && module.exports) {
       try {
         window.localStorage.setItem(LS_KEY, JSON.stringify({
           track: state.track, label: t.label, grade: state.grade, dev: dev,
+          ver: METER_VER, msg: !!r.reach,
           totalLo: Math.round(r.totalLo), totalHi: Math.round(r.totalHi),
           dailyLo: curDailyLo, dailyHi: curDailyHi,
           date: fmtD(new Date())
