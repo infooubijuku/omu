@@ -256,7 +256,7 @@
 <select id="g2-trackSel"></select>
 <p class="note" id="g2-borderNote"></p>
 <h2 style="margin-top:16px;">今の偏差値</h2>
-<input type="number" id="g2-devInput" value="50" min="35" max="70" step="0.5">
+<input type="number" id="g2-devInput" value="50" min="35" max="80" step="0.5">
 <p class="note">二次試験で使う科目の平均偏差値（河合塾・全統記述模試）を入れてください。模試によって偏差値は変わります。</p>
 <h2 style="margin-top:16px;">週の休み</h2>
 <div class="btns" id="g2-restBtns">
@@ -1012,7 +1012,7 @@ if (typeof module !== 'undefined' && module.exports) {
   $('g2-goBtn').addEventListener('click', function () {
     var sx = document.getElementById('soudan'); if (sx) { sx.style.display = 'none'; document.getElementById('soudan-park').appendChild(sx); }
     var dev = parseFloat($('g2-devInput').value);
-    if (isNaN(dev) || dev < 35 || dev > 70) { alert('偏差値は35〜70で入れてください'); return; }
+    if (isNaN(dev) || dev < 35 || dev > 80) { alert('偏差値は35〜80で入れてください'); return; }
     var input = { track: state.track, grade: state.grade, dev: dev, rest: state.rest,
                   reserve: state.reserve, schoolType: $('g2-schoolSel').value,
                   schoolHours: parseFloat($('g2-schoolHours').value) || 0 };
