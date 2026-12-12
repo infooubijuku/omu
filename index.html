@@ -367,6 +367,13 @@
                     YouTube を見る
                 </a>
             </div>
+            <div class="max-w-2xl mx-auto mt-4 text-left">
+                <div class="border-2 border-omu-pink rounded-sm p-6">
+                    <h3 class="text-lg md:text-xl font-bold text-omu-dark mb-3">共通テストの勉強法を、今の課題から選ぶ</h3>
+                    <p class="text-sm md:text-base text-gray-600 font-medium leading-loose mb-6">勉強の4段階を記事と動画で確認し、自分に必要な学習時間を逆算メーターで考えられます。</p>
+                    <a href="/articles/benkyoho-4stages" data-content-id="omu_ct75_article" data-placement="home_content_section" class="inline-block bg-omu-pink text-white font-bold py-4 px-8 rounded-sm shadow-lg cta-button text-sm tracking-widest hover:opacity-90 transition">記事と動画で勉強法を確認する</a>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -922,5 +929,25 @@
   el.textContent = '例：高2・工学部・偏差値50なら、今は1日約' + f(gap * 90 * share / sd) + '〜' + f(gap * 150 * share / sd) + '時間';
 })();
 </script>
+    <!-- A01: content_navigation_click（DG001-YTSITE-20261212-01） -->
+    <script>
+    (function () {
+      if (window.__cncBound) return;
+      window.__cncBound = true;
+      document.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[data-content-id][data-placement]') : null;
+        if (!a) return;
+        if (a.getAttribute('data-cnc-sent') === '1') return;
+        a.setAttribute('data-cnc-sent', '1');
+        setTimeout(function () { a.removeAttribute('data-cnc-sent'); }, 1000);
+        if (typeof gtag !== 'function') return;
+        gtag('event', 'content_navigation_click', {
+          content_id: a.getAttribute('data-content-id'),
+          placement: a.getAttribute('data-placement'),
+          page_path: window.location.pathname
+        });
+      });
+    })();
+    </script>
 </body>
 </html>
