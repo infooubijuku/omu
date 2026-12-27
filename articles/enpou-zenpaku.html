@@ -127,10 +127,16 @@
         .footer-link::before { content: "－"; margin-right: 0.5rem; font-size: 0.8em; opacity: 0.5; }
         .footer-link:hover { color: #fff; padding-left: 0.5rem; text-decoration: underline; }
         /* モバイルメニュー */
-        #mobile-nav { transition: transform 0.4s cubic-bezier(0.77,0,0.175,1); transform: translateX(100%); }
-        #mobile-nav.open { transform: translateX(0); }
-        .mobile-accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
-        .mobile-accordion-content.active { max-height: 500px; }
+        /* === Apple風スプリングメニュー === */
+        #mobile-nav { transform: translateX(100%); visibility: hidden; will-change: transform; }
+        #menu-toggle { transition: transform 100ms ease-out, background-color 100ms ease-out; border-radius: 9999px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        #menu-toggle.pressing { transform: scale(0.9); background-color: rgba(229,0,127,0.08); }
+        #mobile-nav a, #mobile-nav .mobile-group-btn { -webkit-tap-highlight-color: transparent; }
+        #mobile-nav a.pressing, #mobile-nav .mobile-group-btn.pressing { background-color: rgba(23,44,72,0.06); }
+        .mobile-accordion-content { height: 0; overflow: hidden; }
+        @media (prefers-reduced-motion: reduce) {
+            #menu-toggle { transition: none; }
+        }
     
         /* スマホでは表を詰めて横スクロールを最小化 */
         @media (max-width: 767px) {
@@ -422,14 +428,137 @@
         const menuToggle = document.getElementById('menu-toggle');
         const mobileNav  = document.getElementById('mobile-nav');
         const spans = menuToggle.querySelectorAll('span');
-        menuToggle.addEventListener('click', () => {
-            mobileNav.classList.toggle('open');
-            spans[0].classList.toggle('rotate-45');
-            spans[0].classList.toggle('translate-y-2');
-            spans[1].classList.toggle('opacity-0');
-            spans[2].classList.toggle('-rotate-45');
-            spans[2].classList.toggle('-translate-y-2');
+
+        /* --- スプリング（Appleの damping ratio / response で指定） ---
+           決め打ちの duration は持たず、現在の表示値と速度から動き続ける。
+           途中で目標を変えても、速度を引き継いで向きを変える。 */
+        function SpringValue(initial, onUpdate, onRest) {
+            this.x = initial; this.v = 0; this.target = initial;
+            this.onUpdate = onUpdate; this.onRest = onRest || function(){};
+            this.raf = null; this.last = 0;
+        }
+        SpringValue.prototype.to = function(target, opt) {
+            opt = opt || {};
+            var zeta = (opt.damping !== undefined) ? opt.damping : 1.0;   // 1.0=跳ねない / 0.8=少し跳ねる
+            var T    = (opt.response !== undefined) ? opt.response : 0.35; // 応答の速さ（秒）
+            if (opt.velocity !== undefined) this.v = opt.velocity;
+            this.target = target; this.zeta = zeta; this.T = T;
+            if (!this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame(this.step.bind(this)); }
+        };
+        SpringValue.prototype.step = function(now) {
+            var dt = Math.min((now - this.last) / 1000, 0.032); this.last = now;
+            var omega = 2 * Math.PI / this.T, k = omega * omega, c = 2 * this.zeta * omega;
+            var steps = Math.max(1, Math.ceil(dt / (1/240))), h = dt / steps;
+            for (var s = 0; s < steps; s++) {
+                var f = -k * (this.x - this.target) - c * this.v;
+                this.v += f * h; this.x += this.v * h;
+            }
+            this.onUpdate(this.x);
+            if (Math.abs(this.x - this.target) < 0.1 && Math.abs(this.v) < 1) {
+                this.x = this.target; this.v = 0; this.onUpdate(this.x);
+                this.raf = null; this.onRest(); return;
+            }
+            this.raf = requestAnimationFrame(this.step.bind(this));
+        };
+        SpringValue.prototype.stop = function() {
+            if (this.raf) cancelAnimationFrame(this.raf); this.raf = null; this.v = 0;
+        };
+
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var panelW = window.innerWidth;
+        var isOpen = false;
+
+        function setPanelX(x) {
+            mobileNav.style.transform = 'translateX(' + x + 'px)';
+            mobileNav.style.visibility = (x >= panelW - 0.5) ? 'hidden' : 'visible';
+        }
+        var panel = new SpringValue(panelW, setPanelX, function(){});
+        setPanelX(panelW);
+
+        function setIcon(open) {
+            spans[0].classList.toggle('rotate-45', open);
+            spans[0].classList.toggle('translate-y-2', open);
+            spans[1].classList.toggle('opacity-0', open);
+            spans[2].classList.toggle('-rotate-45', open);
+            spans[2].classList.toggle('-translate-y-2', open);
+        }
+        function movePanel(open, opt) {
+            isOpen = open; setIcon(open);
+            if (reduceMotion) { panel.stop(); panel.x = open ? 0 : panelW; setPanelX(panel.x); return; }
+            panel.to(open ? 0 : panelW, opt || { damping: 1.0, response: 0.35 });
+        }
+
+        /* ① 押した瞬間に反応：フィードバックも開閉の開始も pointerdown で返す */
+        menuToggle.addEventListener('pointerdown', function() {
+            menuToggle.classList.add('pressing');
+            movePanel(!isOpen);
         });
+        ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+            menuToggle.addEventListener(ev, function(){ menuToggle.classList.remove('pressing'); });
+        });
+        /* メニュー内の項目も、押した瞬間に色で返す */
+        mobileNav.addEventListener('pointerdown', function(e) {
+            var t = e.target.closest('a, .mobile-group-btn');
+            if (t) t.classList.add('pressing');
+        });
+        ['pointerup','pointercancel'].forEach(function(ev){
+            mobileNav.addEventListener(ev, function(){
+                mobileNav.querySelectorAll('.pressing').forEach(function(el){ el.classList.remove('pressing'); });
+            });
+        });
+
+        /* ③ パネルをつかんで動かせる：指に1:1で追従し、離した速度のままスプリングへ渡す */
+        function rubberband(overshoot, dimension) {
+            var c = 0.55;
+            return (overshoot * dimension * c) / (dimension + c * Math.abs(overshoot));
+        }
+        var drag = null, suppressClick = false;
+        mobileNav.addEventListener('pointerdown', function(e) {
+            if (reduceMotion) return;
+            drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, baseX: panel.x, active: false, hist: [{x: e.clientX, t: performance.now()}] };
+        });
+        mobileNav.addEventListener('pointermove', function(e) {
+            if (!drag || e.pointerId !== drag.id) return;
+            var dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
+            if (!drag.active) {
+                if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy)) return; // 10pxの遊び。縦スクロールは邪魔しない
+                drag.active = true; panel.stop();
+                try { mobileNav.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+            var nx = drag.baseX + dx;
+            if (nx < 0) nx = -rubberband(-nx, panelW); // 開き切った先はゴムのように抵抗する
+            if (nx > panelW) nx = panelW;
+            panel.x = nx; setPanelX(nx);
+            drag.hist.push({x: e.clientX, t: performance.now()});
+            if (drag.hist.length > 6) drag.hist.shift();
+        });
+        function endDrag(e) {
+            if (!drag || e.pointerId !== drag.id) return;
+            var wasActive = drag.active;
+            var v = 0;
+            if (drag.hist.length >= 2) {
+                var a = drag.hist[0], b = drag.hist[drag.hist.length - 1];
+                if (b.t > a.t) v = (b.x - a.x) / ((b.t - a.t) / 1000);
+            }
+            drag = null;
+            if (!wasActive) return;
+            suppressClick = true;
+            setTimeout(function(){ suppressClick = false; }, 350);
+            /* 離した速度から行き先を投影し、近い方へ。速度はそのままスプリングへ渡す */
+            var projected = panel.x + (v / 1000) * 0.998 / (1 - 0.998);
+            var open = projected < panelW / 2;
+            movePanel(open, { damping: Math.abs(v) > 50 ? 0.8 : 1.0, response: 0.3, velocity: v });
+        }
+        mobileNav.addEventListener('pointerup', endDrag);
+        mobileNav.addEventListener('pointercancel', endDrag);
+        mobileNav.addEventListener('click', function(e) {
+            if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
+        }, true);
+        window.addEventListener('resize', function() {
+            panelW = window.innerWidth;
+            if (!isOpen && !panel.raf) { panel.x = panelW; setPanelX(panelW); }
+        });
+
         // モバイルCTAバーの表示制御
         function updateCtaBar() {
             const bar = document.getElementById('mobile-cta-bar');
@@ -439,11 +568,17 @@
         updateCtaBar();
         window.addEventListener('resize', updateCtaBar);
 
+        /* アコーディオンも同じスプリングで開閉する */
         document.querySelectorAll('.mobile-group-btn').forEach(btn => {
+            const c = btn.nextElementSibling;
+            const hSpring = new SpringValue(0, function(h){ c.style.height = h + 'px'; }, function(){});
+            let openState = false;
             btn.addEventListener('click', () => {
-                const c = btn.nextElementSibling;
-                c.classList.toggle('active');
-                btn.querySelector('span').textContent = c.classList.contains('active') ? '－' : '＋';
+                openState = !openState;
+                btn.querySelector('span').textContent = openState ? '－' : '＋';
+                if (reduceMotion) { c.style.height = openState ? c.scrollHeight + 'px' : '0px'; hSpring.x = openState ? c.scrollHeight : 0; return; }
+                if (openState) { hSpring.x = c.offsetHeight; hSpring.to(c.scrollHeight, { damping: 1.0, response: 0.3 }); }
+                else { hSpring.x = c.offsetHeight; hSpring.to(0, { damping: 1.0, response: 0.3 }); }
             });
         });
     </script>
