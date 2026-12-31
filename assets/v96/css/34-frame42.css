@@ -1,0 +1,49 @@
+
+.sitebar .word11{flex-shrink:0}
+.sitebar .word11 span{line-height:1.5}
+.sitebar .word11 .ages42{display:block;font:500 .785rem/1.52 "Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;letter-spacing:.035em;color:#42576a;margin-top:.17em}
+#fees #courses32 .intro34{background:var(--nav32);border:0;align-items:center;margin-top:.85em;padding:.5em 1.15em;color:#fff}
+#fees #courses32 .intro34 span{color:#fff}
+#fees #courses32 .choose34{border:1.5px solid var(--nav32);border-top:0;background:white}
+#fees #courses32 .choose34 button.row34{border-bottom:1px solid #8ea2b1}
+#fees #courses32 .choose34 button.row34:last-child{border-bottom:0}
+#fees #courses32 .choose34 button.row34:focus-visible{outline-offset:-3px}
+#fees #courses32 #sheets34 .sheet34 table,#fees #courses32 #enroll32 .bill32{outline:1px solid #8296a5;outline-offset:-1px}
+#fees #courses32 #enroll32 .bill32>div+div{border-top:1px solid #bac8d1}
+@media(min-width:871px){
+ #fees #courses32 .choose34 .kind34{border-right:1px solid #c3cfd7;padding-right:.56em}
+ #fees #courses32 .choose34 .fee34{border-left:1px solid #c3cfd7;padding-left:1.1em;align-self:stretch;align-items:center}
+ #fees #courses32 .choose34 button.row34{grid-template-columns:minmax(10.65em,1.13fr) minmax(12em,1.82fr) minmax(12.45em,1.15fr) 1.65em}
+}
+@media(max-width:1320px){.sitebar .word11 .ages42{font-size:.742rem;letter-spacing:.014em}}
+@media(min-width:1141px) and (max-width:1260px){
+ body:has(#home) header.sitebar .hd.wrap{gap:1.34vw}
+ body:has(#home) header.sitebar .wide{gap:1.58vw}
+ .sitebar .word11{gap:12px}
+ .sitebar .word11 span{padding-left:12px}
+}
+@media(max-width:870px){#fees #courses32 .intro34{padding-inline:.83em}}
+@media(min-width:440px) and (max-width:670px){
+ .sitebar .word11{flex-direction:row;gap:10px}
+ .sitebar .word11 span{font-size:.78rem;line-height:1.45;letter-spacing:.035em}
+ .sitebar .word11 .ages42{font-size:.712rem}
+}
+@media(max-width:439px){
+ .sitebar .word11{flex-direction:column;gap:1px}
+ .sitebar .word11 img{width:74px}
+ .sitebar .word11 span{font-size:.724rem;letter-spacing:.035em;text-align:center;line-height:1.3}
+ .sitebar .word11 .ages42{font-size:clamp(.659rem,2.92vw,.747rem);letter-spacing:.012em;line-height:1.35;margin-top:.11em}
+}
+@media(max-width:630px){
+ #fees #courses32 .intro34{margin-top:.62em;padding:.46em .8em}
+ #fees #courses32 .choose34 button.row34{padding:.87em .6em .82em .77em;column-gap:.62em}
+}
+@media(max-width:374px){
+ #fees #courses32 .choose34 button.row34{padding:.82em .42em .79em .58em;column-gap:.28em}
+ #fees #courses32 .intro34{padding-inline:.59em}
+}
+@media(max-width:345px){
+ #fees #courses32 .choose34 button.row34{padding-inline:.48em .36em;column-gap:.24em}
+ #fees #courses32 .choose34 .kind34 small{font-size:.72em;letter-spacing:0}
+ #fees #courses32 .choose34 .fee34 b{font-size:1.11rem}
+}

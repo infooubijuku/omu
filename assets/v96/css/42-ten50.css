@@ -1,0 +1,46 @@
+
+#fees #courses32 #sheets34 #combo32 #toPlan50,#fees #change32 #plan49 #toTime50{
+ display:inline-flex;align-items:center;justify-content:flex-start;gap:.5em;min-height:44px;
+ font:inherit;font-size:clamp(.857rem,1.38vw,1rem);font-weight:700;line-height:1.55;
+ cursor:pointer;background:transparent;border:0;padding:0;margin:.2em 0 -.26em;
+ color:#ffccdb;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;letter-spacing:0}
+#fees #courses32 #sheets34 #combo32 #toPlan50:is(:focus-visible,:hover){color:white;outline-color:#ffccdb}
+#fees #change32 #plan49 #toTime50{color:var(--rose32);font-size:.89em;margin:.46em 0 0}
+#fees #change32 #plan49{scroll-margin-top:-12px}
+#fees #courses32 #sheets34 #combo32 #time50{scroll-margin-top:4px}
+#fees #change32 #plan49:focus,#fees #courses32 #time50:focus{outline:none}
+#fees #courses32 #sheets34 .standard50{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.15em .65em;
+ margin:.62em 0 .51em;padding:.65em 0;border-block:1px dotted #b1c7c8;color:#425e6e;
+ font-size:clamp(.8rem,1.12vw,.93rem);line-height:1.5;letter-spacing:0}
+#fees #courses32 #sheets34 .standard50 small{font:inherit;display:block;font-size:.95em}
+#fees #courses32 #sheets34 .standard50 strong{font-weight:650;color:#405a6a;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:1.08em}
+#fees #courses32 #sheets34 .standard50 button{
+ color:var(--rose32);font-weight:650;min-height:38px;text-decoration:underline;text-underline-offset:.23em;font-size:1em}
+#fees #courses32 #sheets34 .standard50 span{white-space:nowrap}
+#fees #courses32 #sheets34 #estimate32 #calcLabel50{display:block;font-weight:700;font-size:.95em}
+#fees #courses32 #sheets34 #estimate32 #month32{font-size:.92em}
+#fees #courses32 #sheets34 #estimate32 #sum32{white-space:nowrap}
+#fees #courses32 #sheets34 #estimate32 #total32{font-weight:700;margin:.55em 0 0;line-height:1.6}
+#fees #courses32 #sheets34 #estimate32 #initialNote50{display:block;color:#455f70;font-weight:500;font-size:.84em;line-height:1.64;margin-top:.36em;text-wrap:pretty}
+#fees #courses32 #sheets34 .standard50 button:focus-visible,#fees #change32 #plan49 #toTime50:focus-visible{outline:2px solid var(--rose32);outline-offset:2px}
+#fees #courses32 #sheets34 #combo32 #toPlan50 span,#fees #change32 #plan49 #toTime50 span{display:block;text-decoration:none}
+#fees #courses32 #hint34[hidden]+#sheets34 #quotes50{display:none}
+#fees #courses32 #sheets34 #quotes50{margin:.71em 0 .85em;color:var(--t32);padding:.78em 1.08em .35em;background:#f1f7f6;border-left:3px solid #23766f;letter-spacing:0}
+#fees #courses32 #sheets34 #quotes50 h2{font:700 1em/1.52 var(--ser32);color:var(--nav32);margin:0;padding:0}
+#fees #courses32 #sheets34 #quotes50 button{
+ display:grid;grid-template-columns:1fr auto;align-items:center;gap:.13em .5em;width:100%;min-height:46px;
+ padding:.48em 0;color:var(--t32);text-align:left;line-height:1.5;font-size:.92em}
+#fees #courses32 #sheets34 #quotes50 button+button:not([hidden]){border-top:1px solid #cbdfdd}
+#fees #courses32 #sheets34 #quotes50 button[hidden]+button{border:0}
+#fees #courses32 #sheets34 #quotes50 small{display:block;font-size:.93em;color:#456070}
+#fees #courses32 #sheets34 #quotes50 strong{font-size:1.14em;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+#fees #courses32 #sheets34 #quotes50 em{display:block;color:var(--rose32);font-weight:600;font-style:normal;font-size:.8em;line-height:1.69;text-decoration:underline;text-underline-offset:.22em}
+#fees #courses32 #sheets34 #quotes50 button:hover em,#fees #courses32 #sheets34 .standard50 button:hover{text-decoration-thickness:2px}
+@media(max-width:600px){
+ #fees #courses32 #sheets34 #quotes50{padding:.66em .82em .27em}
+ #fees #courses32 #sheets34 #quotes50 button{font-size:clamp(.78rem,3.53vw,.92rem);gap:.2em}
+ #fees #courses32 #sheets34 #quotes50 h2{font-size:1em}
+ #fees #courses32 #sheets34 #quotes50 em{font-size:.85em}
+ #fees #courses32 #sheets34 .standard50{gap:.2em .36em;font-size:clamp(.78rem,3.36vw,.9rem);padding:.55em 0}
+}

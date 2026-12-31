@@ -1,0 +1,39 @@
+
+#fees #grad43 .unit45{white-space:nowrap}
+#fees .ten32 .discount45{color:#10635b;font-weight:700;white-space:nowrap}
+#fees #courses32 .condition34 #openRule34{white-space:nowrap;letter-spacing:0;text-align:left}
+#fees #courses32 #sheets34 #combo32 #with43 strong{color:#10635b}
+#fees #courses32 #sheets34 #combo32 .go45{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:0 1.7em;font-size:.94em;line-height:1.5;font-weight:650;color:var(--nav32);padding:.07em 0 .28em;margin:-.48em 0 0}
+#fees #courses32 #sheets34 #combo32 .go45 .read43{font-size:1em;letter-spacing:0}
+#fees #courses32 #grad43 .example45{border-top:1px solid #c8d8df;margin-top:.86em;padding-top:.75em}
+#fees #courses32 #grad43 .example45 h4{font:inherit;font-weight:700;color:#105854;margin:0 0 .46em;line-height:1.58;font-size:.95em}
+#fees #courses32 #grad43 .example45 dl{margin:0;padding:0;display:grid;gap:.42em}
+#fees #courses32 #grad43 .example45 dl>div{display:grid;grid-template-columns:5em 1fr;gap:.48em;font-size:.9em;line-height:1.66}
+#fees #courses32 #grad43 .example45 dt{color:#17344c;font-weight:700}
+#fees #courses32 #grad43 .example45 dd{margin:0;text-wrap:pretty}
+#fees #courses32 #grad43 .gradbill44 p{line-height:1.68;text-wrap:pretty}
+#fees .ten32 #change32 .hero38 .story39 p.lead43 strong{color:var(--t32);font-weight:700}
+#fees .ten32 #change32 .hero38 .time38 .voice45{margin:0 0 .56em;color:#fcbdd0;font-size:.88em;font-weight:650;letter-spacing:.04em;display:flex;align-items:center;gap:.64em}
+#fees .ten32 #change32 .hero38 .time38 .voice45:before{content:"";height:1px;width:1.5em;background:currentColor}
+#fees .ten32 .grade38 .selector38{grid-template-columns:1.3fr repeat(4,1fr)}
+#fees .ten32 .grade38 .selector38 button{white-space:nowrap;letter-spacing:0}
+#fees #courses32 #sheets34 #combo32 .mix35 .example37 button{flex:1;min-width:0;padding-inline:.15em}
+@media(max-width:739px){
+ #fees #courses32 #sheets34 #combo32 .go45{font-size:clamp(.69rem,3.29vw,.89rem);gap:0 .44em;justify-content:space-between;padding-bottom:.08em;margin-top:-.5em}
+ #fees #courses32 .condition34 #openRule34{display:block;font-size:clamp(.74rem,3.33vw,.9rem)}
+ #fees #courses32 #sheets34 #combo32 #comboMust43 .must36{font-size:clamp(.765rem,3.48vw,.92rem);letter-spacing:0}
+ #fees .ten32 .start45{display:block;white-space:nowrap;font-size:clamp(.695rem,3.28vw,.925rem);letter-spacing:0}
+ #fees #courses32 #enroll32 .bill32>div{padding:.64em .72em}
+ #fees #courses32 #enroll32 .bill32 dt{white-space:nowrap}
+ #fees #courses32 #enroll32 .bill32 dd{font-size:clamp(.76rem,3.42vw,.95rem)}
+ #fees .ten32 #change32 .hero38 .time38 p.limit38 strong{display:inline-block;white-space:nowrap}
+ #fees .ten32 .ruleLink38 p{font-size:clamp(.79rem,3.52vw,1rem);text-wrap:pretty}
+ #fees .ten32 .grade38 .selector38 button{font-size:clamp(.78rem,3.62vw,1.03rem)}
+}
+@media(max-width:360px){
+ #fees #courses32 .condition34 #openRule34{font-size:3.43vw}
+ #fees #courses32 #enroll32 .bill32>div{padding:.7em .52em;font-size:.82em}
+ #fees #courses32 #enroll32 .bill32 dd{font-size:3.51vw}
+ #fees #courses32 #grad43 .gradbill44 tbody th small{font-size:.83em}
+ #fees .ten32 .grade38 .selector38{column-gap:2px}
+}

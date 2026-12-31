@@ -1,0 +1,61 @@
+
+#fees .ten32 #bonus41{display:none}
+
+#fees .ten32 #courses32:has(#passBtn34[aria-expanded="true"]) ~ #change32 #bonus41{display:block}
+#fees .ten32 #bonus41 h3{font:700 clamp(1.2rem,1.8vw,1.44rem)/1.55 var(--ser32);letter-spacing:.015em;color:white;margin-bottom:.5em}
+#fees .ten32 #bonus41 p{font-size:.98em;line-height:1.87;letter-spacing:.012em;color:#f4faff;text-wrap:pretty}
+#fees .ten32 #bonus41 p+p{border-top:1px solid #526979;margin-top:.9em;padding-top:.78em}
+#fees .ten32 #bonus41 strong{color:#ffbfd4;font-weight:670}
+#fees .ten32 #process39 .head39{margin:0 0 1.03em}
+#fees .ten32 #process39 .head39 h2{font-size:clamp(1.42em,2.35vw,2.025em);letter-spacing:0;line-height:1.43;margin-bottom:.45em}
+#fees .ten32 #process39 .reply41{font-size:1em;line-height:1.75;color:var(--ink32);letter-spacing:.008em;text-wrap:pretty}
+#fees .ten32 #process39 .reply41 strong{display:block;font:700 1.12em/1.6 var(--ser32);color:var(--rose32);letter-spacing:0;margin-bottom:.16em}
+#fees .ten32 .plan41{padding:clamp(1.95em,3.2vw,2.83em) 0;grid-template-columns:minmax(0,1.68fr) minmax(0,1fr)}
+#fees .ten32 .plan41 .process39>div{padding:.71em 0;grid-template-columns:17.8% 1fr;gap:.86em}
+#fees .ten32 .plan41 .process39 dd{line-height:1.7}
+#fees .ten32 #process39 figure{max-width:355px}
+#fees .ten32 #process39 figcaption{font:700 clamp(1rem,1.55vw,1.27rem)/1.56 var(--ser32);color:var(--nav32);text-align:center;margin:1.1em 0 0;letter-spacing:0}
+#fees .ten32 #process39 figcaption strong{color:var(--t32);display:block;font-weight:700}
+@media(min-width:741px) and (max-width:960px){
+ #fees .ten32 .plan41 .process39>div{grid-template-columns:5em 1fr;gap:.48em}
+ #fees .ten32 .plan41 .process39 dd{font-size:.916em}
+ #fees .ten32 #process39 .reply41 strong{font-size:clamp(.95rem,1.95vw,1.08rem)}
+ #fees .ten32 #process39 .head39 .k32{font-size:.79rem}
+ #fees .ten32 #bonus41 p{font-size:.918em}
+}
+@media(max-width:740px){
+ #fees .ten32 #process39{padding:1.52em 0 1.28em}
+ #fees .ten32 #process39 .head39{margin-bottom:.83em}
+ #fees .ten32 #process39 .head39 h2{font-size:clamp(1.2rem,5.62vw,1.6rem);margin-bottom:.47em}
+ #fees .ten32 #process39 .reply41{font-size:.946em;line-height:1.72;letter-spacing:0}
+ #fees .ten32 #process39 .reply41 strong{font-size:clamp(.889rem,4.04vw,1.09rem);margin-bottom:.22em}
+ #fees .ten32 .plan41 .process39>div{grid-template-columns:4.92em 1fr;gap:.52em;padding:.59em 0}
+ #fees .ten32 .plan41 .process39 dd{font-size:.93em;line-height:1.69}
+ #fees .ten32 #process39 figure{display:grid;max-width:455px;margin:.91em auto 0;grid-template-columns:52% 1fr;gap:4%;align-items:center}
+ #fees .ten32 #process39 figcaption{font-size:clamp(.96rem,4.19vw,1.14rem);text-align:left;line-height:1.62;margin:0;text-wrap:pretty}
+ #fees .ten32 #process39 figcaption span{display:block}
+ #fees .ten32 #process39 figcaption strong{display:inline;word-break:keep-all}
+ #fees .ten32 #bonus41 h3{font-size:clamp(1.05rem,4.72vw,1.22rem);margin-bottom:.38em}
+ #fees .ten32 #bonus41 p{font-size:.935em;line-height:1.73}
+ #fees .ten32 #bonus41 p+p{margin-top:.62em;padding-top:.54em}
+}
+#fees .ten32 #process39 .reply41,#fees .ten32 #process39 .reply41 strong,#fees .ten32 #process39 .process39 dd{letter-spacing:0;text-wrap:balance}
+#fees .ten32 #process39 figcaption{word-break:keep-all}
+@media(max-width:740px){
+ #fees .ten32 #process39 figcaption{font-size:clamp(.91rem,3.92vw,1.12rem)}
+ #fees .ten32 #process39 figcaption span:nth-child(2){display:inline}
+ #fees .ten32 #process39 .process39>div{padding:.54em 0}
+ #fees .ten32 #process39 .process39 dd{line-height:1.67}
+ #fees .ten32 #process39 .reply41{font-size:clamp(.875rem,3.72vw,.97rem)}
+ #fees .ten32 #process39 .reply41 strong{font-size:clamp(.847rem,4.05vw,1.09rem)}
+ #fees .ten32 #process39 figure{margin-top:.76em}
+ #fees .ten32 #process39{padding:1.39em 0 1.05em}
+}
+@media(max-width:369px){
+ #fees .ten32 #process39 figcaption span:nth-child(2){display:block}
+}
+#fees .ten32 #process39 .reply41{word-break:keep-all}
+@media(min-width:375px) and (max-width:740px),(min-width:751px){
+ #fees .ten32 #process39 .process39 dd{word-break:keep-all;overflow-wrap:anywhere}
+}
+@media(min-width:741px){#fees .ten32 #process39 .process39>div{padding:.6em 0}}

@@ -1,0 +1,97 @@
+
+#fees #grad43 .opening54{display:grid;grid-template-areas:"intro bill" "staff bill" "why why";grid-template-columns:minmax(0,.98fr) minmax(0,1.12fr);column-gap:clamp(1.5em,3vw,2.25em);row-gap:1.06em;align-items:start;grid-template-rows:auto 1fr auto}
+#fees #grad43 .opening54 .intro53{grid-area:intro}
+#fees #grad43 .opening54 .lead53{font-size:.921em;line-height:1.71;margin-top:.51em}
+#fees #grad43 .opening54 #headline53{line-height:1.38;font-size:clamp(1.32rem,2.14vw,1.81rem)}
+#fees #grad43 .opening54 .nav53{margin-bottom:.4em}
+#fees #courses32 #grad43 #change54{width:100%;border-collapse:collapse;border:none;table-layout:fixed;margin-top:1em;letter-spacing:0;font-size:clamp(.858rem,1.1vw,.93rem);line-height:1.53}
+#fees #courses32 #grad43 #change54 :is(th,td){border:0;text-align:left;vertical-align:middle;color:var(--nav32);font:inherit;font-weight:500;line-break:strict;text-wrap:pretty;letter-spacing:0;padding:.474em .62em;border-bottom:1px solid #cfdddf}
+#fees #courses32 #grad43 #change54 th:first-child{width:32.8%;background:#f6f7f8;color:#455d6d;padding-right:.48em}
+#fees #courses32 #grad43 #change54 td{background:#fff;padding-right:.21em}
+#fees #courses32 #grad43 #change54 thead th{font-size:.949em;font-weight:700;background:#e6f1ef;border-top:2px solid var(--sea53);color:#104f4d;line-height:1.45;padding-block:.55em}
+#fees #courses32 #grad43 #change54 thead th:first-child{background:#e8edf0;color:#19354b;border-color:#fff;border-bottom-color:#cfdddf;border-top-color:#19354b}
+#fees #grad43 .opening54 #cost53{grid-area:bill}
+#fees #grad43 .opening54 .why53{grid-area:why;margin-top:.17em;grid-template-columns:minmax(0,1fr) minmax(0,1.54fr);padding:1.13em 1.38em;gap:1.68em}
+#fees #grad43 .opening54 .focus53 h3{font-size:clamp(1.12rem,1.59vw,1.33rem);line-height:1.55;letter-spacing:0}
+#fees #grad43 .opening54 .focus53 p{font-size:.82em;letter-spacing:0;margin-bottom:.33em}
+#fees #grad43 .opening54 .focus53 h3 span{display:inline-block}
+#fees #grad43 .opening54 .focus53 h3 strong{font:600 1.51em/1.1 Georgia,serif;color:white;letter-spacing:-.02em;margin-inline:.07em}
+#fees #grad43 .opening54 .why53>p{font-size:.935em;line-height:1.73}
+#fees #grad43 .opening54 .why53>p span{display:block;font-size:.882em;color:#dbebf0;margin-top:.42em}
+#fees #grad43 .opening54 .mentors54{grid-area:staff}
+#fees #grad43 .opening54 #staff54{color:var(--nav32);font-size:clamp(1.08rem,1.48vw,1.22rem);line-height:1.48}
+#fees #grad43 .opening54 #staff54 span{color:var(--wine53);font:600 1.42em/1 Georgia,serif;margin-inline:.17em .08em;letter-spacing:0}
+#fees #grad43 .mentors54>p,#fees #grad43 .mentors54 .insight54{font-size:.866em;line-height:1.68;margin:.33em 0 .48em}
+#fees #courses32 #grad43 #math54{border-block:1px solid #b4cad0}
+#fees #courses32 #grad43 #math54 summary{color:var(--wine53);min-height:48px;padding:.6em 0;line-height:1.5;letter-spacing:0;cursor:pointer;font-weight:700;font-size:clamp(.79rem,3.52vw,.9em);align-items:center}
+#fees #courses32 #grad43 #math54 summary:after{content:"＋";font-size:1.19rem}
+#fees #courses32 #grad43 #math54[open] summary:after{content:"−"}
+#fees #courses32 #grad43 #math54 .case53{margin:0 0 .85em;padding:0;border:0}
+#fees #courses32 #grad43 #math54 .insight54{margin-top:0}
+#fees #grad43 #practice54{padding:1.67em 0 1.38em}
+#fees #grad43 #practice54 .label54{font-size:.846em;color:var(--wine53);display:flex;align-items:center;gap:.67em;font-weight:700;letter-spacing:.018em}
+#fees #grad43 #practice54 .label54:before{content:"";height:2px;width:1.65em;background:currentColor}
+#fees #grad43 #practice54 #story54{font-size:clamp(1.2rem,1.93vw,1.48rem);line-height:1.55;margin:.29em 0 .85em}
+#fees #grad43 #practice54 #story54 span{display:inline-block}
+#fees #grad43 #practice54 .columns54{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.35em}
+#fees #grad43 #practice54 h4{font-family:inherit;font-weight:700;font-size:1.056em;line-height:1.5;color:var(--sea53);border-top:2px solid var(--sea53);padding:.7em 0 .72em}
+#fees #grad43 #practice54 h4 span{display:block;font-weight:600;color:var(--mut53);font-size:.817em;line-height:1.55;margin-top:.19em}
+#fees #grad43 #practice54 ol{list-style:none}
+#fees #grad43 #practice54 :is(li,dd,.message54 p){font-size:.919em;line-height:1.72;letter-spacing:0}
+#fees #grad43 #practice54 li{display:grid;grid-template-columns:5.1em 1fr;gap:.5em;padding:.78em 0;border-top:1px solid var(--grid53)}
+#fees #grad43 #practice54 li b{color:#163b54}
+#fees #grad43 #practice54 li:last-child{padding-bottom:0}
+#fees #grad43 #practice54 dl>div{border-top:1px solid var(--grid53);padding:.67em 0}
+#fees #grad43 #practice54 dt,#fees #grad43 #practice54 .message54 b{font:inherit;font-weight:700;line-height:1.5;font-size:.937em;color:#18394b;display:block;margin-bottom:.18em}
+#fees #grad43 #practice54 .message54{margin-top:.15em;background:#f0f6f5;padding:.8em 1em;border-left:3px solid var(--sea53)}
+#fees #grad43 #practice54 .message54 b{color:var(--sea53)}
+#fees #grad43 #practice54 .message54 p{font-size:.912em}
+#fees #grad43 .inside53 :is(summary,button,a):focus-visible{outline:2px solid var(--wine53);outline-offset:2px}
+@media(max-width:990px){
+ #fees #grad43 .opening54{column-gap:1.27em;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+ #fees #grad43 .opening54 .why53{grid-template-columns:minmax(0,1fr) minmax(0,1.52fr);gap:1.27em}
+ #fees #grad43 #practice54 .columns54{gap:1.5em}
+}
+@media(max-width:880px){
+ #fees #grad43 .opening54{grid-template-areas:"intro" "why" "staff" "bill";grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:1.15em}
+ #fees #grad43 .opening54 #headline53{font-size:clamp(1.28rem,5.7vw,1.68rem);line-height:1.46}
+ #fees #grad43 .opening54 .why53{padding:1em 1.15em;margin-top:0}
+ #fees #grad43 #practice54{padding-top:1.41em}
+ #fees #courses32 #grad43 .opening54 #cost53{border-top:0;padding-top:0;scroll-margin-top:10px}
+ #fees #grad43 #practice54 .columns54{gap:1.28em}
+ #fees #grad43 #practice54 h4{font-size:1em}
+ #fees #grad43 #practice54 li{grid-template-columns:4.41em 1fr}
+}
+@media(max-width:740px){
+ #fees #grad43 .opening54 .why53{display:block}
+ #fees #grad43 .opening54 .why53>p{margin-top:.52em}
+ #fees #grad43 #practice54 .columns54{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:660px){
+ #fees #grad43 .opening54{gap:1em}
+ #fees #grad43 .opening54 .nav53{margin-bottom:.12em}
+ #fees #grad43 .opening54 .lead53{font-size:clamp(.866rem,3.67vw,.952rem);line-height:1.7;margin-top:.53em}
+ #fees #courses32 #grad43 #change54{font-size:clamp(.825rem,3.57vw,.949rem);margin-top:.86em}
+ #fees #courses32 #grad43 #change54 :is(th,td){padding:.53em .52em;line-height:1.51}
+ #fees #courses32 #grad43 #change54 th:first-child{width:34.9%;padding-right:.44em}
+ #fees #courses32 #grad43 #change54 td{padding-right:.07em}
+ #fees #grad43 .opening54 .focus53 h3{font-size:clamp(1rem,4.66vw,1.26rem)}
+ #fees #grad43 .opening54 .why53>p{font-size:clamp(.87rem,3.66vw,.976rem)}
+ #fees #grad43 .opening54 .why53>p span{font-size:.935em}
+ #fees #grad43 .opening54 .why53{padding:1em 1.05em 1.07em}
+ #fees #grad43 .opening54 .focus53 p{font-size:clamp(.782rem,3.29vw,.88rem)}
+ #fees #grad43 .mentors54>p,#fees #grad43 .mentors54 .insight54{font-size:.923em}
+ #fees #grad43 #practice54{padding:1.32em 0 1.08em}
+ #fees #grad43 #practice54 #story54{font-size:clamp(1.13rem,4.95vw,1.32rem)}
+ #fees #grad43 #practice54 :is(li,dd,.message54 p){font-size:clamp(.881rem,3.66vw,.96rem)}
+ #fees #grad43 #practice54 li{grid-template-columns:4.41em 1fr;gap:.35em;padding:.71em 0}
+ #fees #grad43 #practice54 h4 span{font-size:.88em}
+ #fees #grad43 #practice54 .message54{padding:.8em .85em}
+}
+@media(max-width:360px){
+ #fees #courses32 #grad43 #change54 th:first-child{width:37.7%;padding-inline:.31em}
+ #fees #courses32 #grad43 #change54 :is(th,td){font-size:.975em}
+}
+@media(min-width:881px) and (max-width:990px){
+ #fees #courses32 #grad43 #change54 th:first-child{width:34.9%}
+}
