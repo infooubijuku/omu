@@ -1,0 +1,95 @@
+
+#fees #courses32 #sheets34 #combo32 .cue36 .value37{color:var(--jade);font-size:1em;line-height:1.65;font-weight:700;margin:.85em 0 .31em;text-wrap:pretty}
+#fees #courses32 #sheets34 #combo32 .cue36 p{line-height:1.7}
+#fees #courses32 #sheets34 #combo32 .cue36 .must36{font-size:.87em;margin-top:.54em}
+#fees #courses32 #sheets34 #combo32 .mix36 .why37{display:grid;grid-template-columns:13.7em 1fr;gap:.8em 1.65em;border-top:1px solid var(--edge);padding-top:1em;margin:1em 0 1.3em}
+#fees #courses32 #sheets34 #combo32 .why37 h4{font-family:inherit;font-size:.98em;line-height:1.73;font-weight:700;margin:0;color:var(--jade);text-wrap:pretty}
+#fees #courses32 #sheets34 #combo32 .mix36 .mix35{border-left:3px solid var(--jade);margin-bottom:.45em}
+#fees #courses32 #sheets34 #combo32 .mix35 .inputs32{margin-top:.55em}
+#fees #courses32 #sheets34 #combo32 .mix35 .inputs32 label{font-size:1em;line-height:1.8;color:var(--deep);font-weight:650}
+#fees #courses32 #sheets34 #combo32 .mix35 .inputs32 select{display:block;margin:.22em 0;width:100%}
+#fees #courses32 #sheets34 #combo32 .mix35 .example37{display:flex;align-items:stretch;gap:.42em;margin:.8em 0 .82em}
+#fees #courses32 #sheets34 #combo32 .example37 button{min-width:8em;min-height:40px;padding:.34em .79em;border:1px solid #aababf;color:var(--deep)}
+#fees #courses32 #sheets34 #combo32 .example37 button[aria-pressed=true]{color:white;background:var(--deep);border-color:var(--deep)}
+#fees #courses32 #sheets34 #combo32 .mix35 .invoice35{margin:.65em 0 .55em}
+#fees #courses32 #sheets34 #combo32 .mix35 .result37 p{font-size:.885em;line-height:1.75}
+#fees #courses32 #sheets34 #combo32 .mix35 #comboFirst37{color:var(--jade);font-weight:700;margin-top:.14em}
+#fees #courses32 #sheets34 #combo32 .mix35 .mini32{font-size:.84em;margin-top:.5em;line-height:1.65}
+#fees #courses32 #sheets34 .detail35 .gtable37 tr>:first-child{width:22%}
+#fees #courses32 #sheets34 .detail35 .gtable37 tr>:nth-child(2){width:20%}
+#fees #courses32 #sheets34 .detail35 .gtable37 tr>:last-child{width:30%}
+#fees #courses32 #sheets34 .detail35 .gtable37 tr td{color:var(--deep);font-weight:550}
+#fees #courses32 #sheets34 .detail35 .gtable37 tbody tr td:nth-child(3){color:var(--wine);font-weight:700}
+#fees #courses32 #sheets34 .detail35 .gtable37 th small,#fees #courses32 #sheets34 .detail35 .srate37 th small{display:inline;font-size:.95em}
+#fees #courses32 #sheets34 .detail35 .srate37 tr>:first-child{width:29%}
+#fees .ten32 #what32 em{letter-spacing:0}
+#fees .ten32 .year37{padding-top:clamp(2.2em,4vw,3.45em)}
+#fees .ten32 .year37 h2{margin-bottom:.77em}
+#fees .ten32 .path37{border-bottom:1px solid var(--grid32)}
+#fees .ten32 .path37>div{display:grid;grid-template-columns:19% 1fr;gap:1.35em;padding:1.27em 0;border-top:1px solid var(--grid32);align-items:baseline}
+#fees .ten32 .path37 dt{font:700 1.35em/1.52 var(--ser32);color:var(--rose32)}
+#fees .ten32 .path37 dt small{display:block;color:var(--mut32);font:600 .65em/1.64 sans-serif;letter-spacing:.03em}
+#fees .ten32 .path37 dd h3{font-size:1.075em;margin-bottom:.27em;color:var(--nav32);line-height:1.58;text-wrap:pretty}
+#fees .ten32 .path37 dd p{line-height:1.76;font-size:.955em}
+#fees .ten32 .changes33{padding-top:clamp(2.55em,4.36vw,3.9em)}
+#fees .ten32 .changes33 #three33{margin-bottom:.76em}
+#fees .ten32 .subjects37{display:flex;align-items:stretch;border-bottom:1px solid #b6c8cc;gap:.35em}
+#fees .ten32 .subjects37 button{display:block;min-height:48px;padding:.64em 1.24em;min-width:10.75em;color:#354e64;background:#f1f5f5;font-weight:650;font-size:1.03rem;line-height:1.6;border:0;border-bottom:3px solid transparent;cursor:pointer}
+#fees .ten32 .subjects37 button:hover{color:var(--rose32)}
+#fees .ten32 .subjects37 button[aria-selected=true]{color:#fff;background:var(--nav32);border-bottom-color:#ce7196}
+#fees .ten32 .lesson37[hidden]{display:none}
+#fees .ten32 .lesson37>h3{font:700 clamp(1.2rem,2vw,1.51rem)/1.6 var(--ser32);padding:1.03em 0 .82em;letter-spacing:.024em;color:var(--t32);text-wrap:balance}
+#fees .ten32 .lesson37 .one33{padding:1.47em 0}
+#fees .ten32 .lesson37 .answer33 h3{font:700 clamp(1.02rem,1.44vw,1.16rem)/1.57 var(--ser32);margin-bottom:.42em}
+#fees .ten32 .lesson37 .axis33{font-size:1rem}
+#fees .ten32 .lesson37 .axis33 span{font-size:1.96em}
+#fees .ten32 .lesson37 .answer33 p{font-size:.96em;line-height:1.82}
+#fees .ten32 .senior37{background:#fbf5f2;padding:1.7em 2em 1.8em;margin:.7em 0 0;border-top:2px solid #af3a61}
+#fees .ten32 .senior37 h3{font:700 clamp(1.23rem,1.93vw,1.5rem)/1.52 var(--ser32);letter-spacing:.015em;margin:0 0 .66em;text-wrap:balance}
+#fees .ten32 .senior37 p:not(.k32){font-size:.956em;line-height:1.85}
+#fees .ten32 .senior37 p+p{margin-top:.65em}
+#fees .ten32 .routine36{margin-top:0}
+#fees .ten32 .subjects37 button:focus-visible,#fees .ten32 .lesson37:focus-visible,#fees #combo32 .example37 button:focus-visible{outline:3px solid #c15780;outline-offset:2px}
+@media(max-width:800px){
+#fees .ten32 .path37>div{grid-template-columns:17% 1fr}
+#fees #courses32 #sheets34 #combo32 .mix36 .why37{display:block}
+#fees #courses32 #sheets34 #combo32 .why37 h4{margin:0 0 .31em}
+#fees #courses32 #sheets34 #combo32 .why37 p+h4{margin-top:.87em}
+#fees #courses32 #sheets34 .detail35 .srate37 th small,#fees #courses32 #sheets34 .detail35 .gtable37 th small{display:block}
+}
+@media(max-width:740px){
+#fees .ten32 .year37{padding-top:2.02em}
+#fees .ten32 .year37 h2,#fees .ten32 .changes33 #three33{font-size:clamp(1.25rem,5.73vw,1.65rem);letter-spacing:0}
+#fees .ten32 .path37>div{display:block;padding:1.02em 0 1.1em}
+#fees .ten32 .path37 dt{font-size:1.085em;display:flex;align-items:baseline;gap:.7em;margin-bottom:.3em}
+#fees .ten32 .path37 dt small{font-size:.76em;display:inline}
+#fees .ten32 .path37 dd h3{font-size:1.005em;letter-spacing:0;text-wrap:pretty}
+#fees .ten32 .path37 dd p{font-size:.938em;line-height:1.78}
+#fees .ten32 .subjects37 button{min-width:0;flex:1;font-size:.95rem}
+#fees .ten32 .lesson37>h3{font-size:clamp(1.095rem,4.76vw,1.44rem);line-height:1.54;letter-spacing:0}
+#fees .ten32 .lesson37 .one33{padding:1.24em 0}
+#fees .ten32 .lesson37 .axis33{font-size:.95em}
+#fees .ten32 .lesson37 .axis33 span{font-size:1.59em}
+#fees .ten32 .lesson37 .answer33 h3{font-size:clamp(1rem,4.49vw,1.24rem);text-wrap:pretty}
+#fees .ten32 .senior37{padding:1.29em 1.14em 1.37em;margin-top:.5em}
+#fees .ten32 .senior37 h3{font-size:clamp(1.046rem,4.65vw,1.35rem);letter-spacing:0}
+#fees .ten32 .senior37 .k32{font-size:clamp(.704rem,3.22vw,.89rem);letter-spacing:0;gap:.53em}
+#fees .ten32 .senior37 .k32:before{width:1.2em}
+#fees #courses32 #sheets34 #combo32 .cue36 .value37{font-size:.96em;margin-top:.67em}
+#fees #courses32 #sheets34 #combo32 .cue36 .must36{font-size:.835em}
+#fees #courses32 #sheets34 #combo32 .mix35 .example37 button{flex:1;min-width:0;padding:.4em .22em}
+#fees #courses32 #sheets34 #combo32 .mix36 .mix35{padding:1.04em .82em}
+#fees #courses32 #sheets34 #combo32 .mix35 .inputs32 label{font-size:.912em}
+#fees #courses32 #sheets34 #combo32 .mix35 .inputs32 select{font-size:.965em;padding:.24em}
+#fees #courses32 #sheets34 #combo32 .mix35 .result37 p{font-size:.827em}
+#fees #courses32 #sheets34 .detail35 .gtable37 tr>*{font-size:clamp(.708rem,3.28vw,.96rem);padding:.66em .02em;letter-spacing:0}
+#fees #courses32 #sheets34 .detail35 .srate37 tr>*{font-size:clamp(.756rem,3.45vw,.942rem)}
+#fees #courses32 #sheets34 .detail35 #soloFees35 table th{font-size:clamp(.748rem,3.39vw,.94rem)}
+}
+@media(max-width:360px){
+#fees #courses32 #sheets34 .detail35 .gtable37 tr>*{font-size:3.33vw}
+#fees #courses32 #sheets34 #combo32 .mix36 .mix35{padding-inline:.58em}
+#fees #courses32 #sheets34 #combo32 .mix35 .inputs32 label{font-size:.82em}
+#fees #courses32 #sheets34 #combo32 .mix35 .inputs32 select{font-size:1.03em;padding:.22em .05em}
+#fees .ten32 .opening33 .lead33 h2{font-size:6.95vw}
+}

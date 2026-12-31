@@ -1,0 +1,133 @@
+
+/* 第17案　塾案内と費用 */
+#school .schoolhead>div>p:not(.tag){max-width:31em;line-height:1.95;letter-spacing:.016em}
+#school .schoolhead h1{font-feature-settings:"palt" 1}
+#school .schoolstory{width:min(88%,840px)}
+#school .schoolstory>p:not(.tag,.legend8,.exampleNote17,.sum17,.short){max-width:42em}
+#school .schoolstory h2{font-family:var(--min11);line-height:1.58;margin-bottom:.78em;color:#152e43}
+#school :is(.days17,.plan17) dd{font-size:1rem;line-height:1.92;letter-spacing:.012em;color:#273c50}
+#school .week8{margin:1.6em 0 .56em;gap:0;border-block:1px solid #d8dede}
+#school .week8 span{background:white;color:#525e68;padding:9px 0 10px;font-size:.85rem}
+#school .week8 b{color:#273b4d;margin-top:.15em;font-size:1rem}
+#school .week8 .lesson8{background:#fff2f6;color:#8b103f;box-shadow:inset 0 2px #c31e5e}
+#school .week8 .lesson8 b{color:#a0154d}
+#school .legend8 i{width:13px;height:2px;background:#c31e5e}
+#school .story17{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start;padding:1rem 0 .7rem}
+#school .days17 dt{font-size:.95rem;color:#a21b51;font-weight:650;letter-spacing:.04em;margin-bottom:.24em}
+.days17>div+div{margin-top:1.18em}
+#school .sheet17{margin:5px 0 10px;background:#fffef9;padding:clamp(22px,3.15vw,36px) clamp(20px,3.1vw,35px) 15px;position:relative;
+border:1px solid #e7e4d6;box-shadow:1px 3px 0 #f1f1e9,2px 4px 0 #dcdcd4,0 9px 23px #1c384611;align-self:center}
+#school .sheet17:before{content:"";position:absolute;top:-10px;left:40%;height:21px;width:20%;transform:rotate(-4deg);background:#d0e3dfb8}
+#school .sheet17 figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:#2a494f;font:600 1.05rem/1.6 var(--min11);letter-spacing:.05em;flex-wrap:wrap;padding-bottom:.7rem;border-bottom:1px solid #a8c5c7}
+#school .sheet17 small{font:500 .85rem/1.7 var(--min11);color:#53656b;letter-spacing:.04em}
+#school .rule17{--step:2.92rem;font-family:"Times New Roman",var(--min11);background:repeating-linear-gradient(transparent,transparent calc(var(--step) - 1px),#d8e3e4 calc(var(--step) - 1px),#d8e3e4 var(--step));padding:0 4px}
+#school .rule17>div,.answer17>div{font-size:1.41rem;line-height:var(--step);letter-spacing:.035em;font-variant-numeric:lining-nums;font-weight:500;color:#223b53}
+#school .rule17>div>span{font:500 1rem var(--min11);letter-spacing:.06em;display:inline-block;width:3.4em}
+#school .rule17 .question17{font-size:1.42rem}
+#school .rule17 .question17>span{width:auto;font-size:1.05rem;letter-spacing:.03em}
+.rule17 em,.rule17 del{color:#ae2740;font-style:normal}
+.rule17 del{display:inline-block;position:relative;color:inherit;text-decoration:none;line-height:1.1em}
+.rule17 del:before{content:"";position:absolute;top:48%;left:-.2em;right:-.2em;height:2px;border-radius:2px;background:#bf354b;transform:rotate(-48deg)}
+.rule17 em{margin-left:.32em}
+#school .rule17 p{color:#a3223c;line-height:var(--step);font-size:clamp(.9rem,1.42vw,.99rem);font-weight:600;letter-spacing:.018em}
+#school #sunday17:not([open])>.answer17{display:none}
+#school .sheet17 details{margin:.3rem 0 0;padding:0;border:0;background:transparent}
+#school .sheet17 summary{color:#165451;list-style:none;display:flex;justify-content:space-between;align-items:center;line-height:1.65;min-height:48px;padding:.45rem 1px 0;font-size:.95rem;font-weight:600;background:transparent}
+#school .sheet17 summary::-webkit-details-marker{display:none}
+#school .sheet17 summary:after{content:"";display:block;position:static;width:.49em;height:.49em;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin:0 .3em 0 .5em}
+#school .sheet17 details[open] summary:after{transform:rotate(-135deg)}
+#school .sheet17 summary:hover{color:#ab1a52}
+#school .answer17{margin-top:.7rem;border-top:1px dashed #9cb6b1;padding:1em 0 .2rem;font-size:.97rem;line-height:1.8}
+#school .answer17 p{margin:.25em 0;padding:0;line-height:1.86;font-size:.96rem}
+#school .answer17>div{font:500 1.4rem/1.8 "Times New Roman",var(--min11);color:#206058}
+#school .schoolstory .exampleNote17,#school .schoolstory .sum17{font-size:.9rem;line-height:1.8;color:#526172;margin-top:.8rem}
+#school .price17{display:flex;align-items:center;justify-content:space-between;gap:20px;border-block:1px solid #dcdfe0;margin:2rem 0 .6rem;padding:1.3rem 0}
+.price17 p{font:600 1.1rem/1.7 var(--min11);color:#163142}
+.price17 small{color:#4b5c65;font-size:.91rem}
+#school .price17 dl{display:grid;grid-template-columns:auto auto;gap:min(5vw,60px);line-height:1.7;white-space:nowrap}
+.price17 dt{color:#53616b;font-size:.9rem}
+#school .price17 dd{font:600 clamp(1.46rem,2.8vw,1.85rem)/1.5 var(--min11);color:#162e44;font-variant-numeric:tabular-nums}
+#school .price17 dl div+div dd{color:#aa1856}
+#school .price17 dd span{font-size:.6em;margin-left:.24em}
+#school .more17{display:flex;align-items:center;gap:2.25rem;flex-wrap:wrap;row-gap:0;margin-top:.48rem}
+#school .more17 a{margin-top:0}
+#school a.link8{font-size:.97rem;font-weight:550}
+#school a.link8:hover{color:#ca0b68;text-decoration-color:currentColor}
+#school .branch17{margin:1.8rem 0 2.4rem}
+#school .switch17{border:none;min-width:0;display:flex;margin:0;padding:0;border-bottom:1px solid #cfcfce}
+#school .switch17 label{cursor:pointer;flex:1;position:relative}
+#school .switch17 input{position:absolute;opacity:0;width:1px;height:1px}
+#school .switch17 span{display:flex;align-items:center;justify-content:center;font:550 1.08rem/1.65 var(--min11);letter-spacing:.02em;text-wrap:balance;min-height:56px;padding:.6em .75em;text-align:center;color:#50606b;height:100%}
+#school .switch17 span b{font:inherit;white-space:nowrap}
+#school .phrase17{display:block;margin:.55em 0 .5em;color:#214156;font:500 clamp(1.07rem,4.65vw,1.25rem)/1.55 Georgia,serif}
+#school .phrase17 strong{border-bottom:1.5px solid #b52559;color:#922145}
+#school .switch17 input:checked+span{color:#a51553;box-shadow:0 2px 0 #db1271;background:#fff6fa;font-weight:650}
+#school .switch17 label:hover span{color:#ac1050}
+#school .switch17 input:focus-visible+span{outline:3px solid #246178;outline-offset:-1px}
+#school .branch17 h3{margin:1.38em 0 .8em;font:600 clamp(1.22rem,2.28vw,1.55rem)/1.64 var(--min11);text-wrap:balance}
+#school .plan17>div{display:grid;grid-template-columns:7.8em 1fr;align-items:baseline;margin:.7em 0}
+#school .plan17 dt{font-weight:600;color:#195a59;font-size:.96rem}
+#school .omu17{margin:0 0 2rem;padding:1.6rem 0 1.4rem;border-block:1px solid #dadfdc}
+#school .omu17 h3{font-family:var(--min11);margin:.4em 0 .5em;font-size:clamp(1.25rem,2.2vw,1.62rem);text-wrap:balance}
+#school .omu17 p{max-width:43em;font-size:1rem;line-height:1.96}
+#school .omu17>p:first-child{color:#a71951;font-size:.93rem;letter-spacing:.025em;font-weight:600}
+#school .pair8 a{border:0;border-top:2px solid #c6205b;background:#fff7fa;padding:1.4rem 1.6rem 1.5rem}
+#school .pair8 a+a{border-color:#245563;background:#f3f7f7}
+#school .pair8 a+a span,#school .pair8 a+a:after{color:#14575a}
+#school .pair8 a strong{margin:.38em 0 .22em}
+#school .pair8 small{display:block;line-height:1.7;margin-top:.25em}
+#school .pair8 a:hover{background:#f8ebef}
+#school .pair8 a+a:hover{background:#e8f2f2}
+#fees .payment17{font-size:.95rem;line-height:1.85;margin-top:.6em}
+#fees .calc8{margin-bottom:0}
+#fees .calc8 b{color:#971343}
+#consult .choices select{max-width:100%;min-width:0;font-size:1rem;padding-right:1.75rem}
+#consult #message{line-height:1.95;letter-spacing:.02em}
+#consult #clip{background:#b11459}
+#consult #clip:hover{background:#8b134b}
+@media(max-width:875px){
+#school .story17{gap:4%}
+#school .rule17>div>span{width:3em}
+#school .sheet17{padding:23px 15px 12px}
+#school .rule17 p{font-size:.89rem}
+}
+@media(max-width:760px){
+#school .schoolstory{max-width:558px}
+#school .schoolstory h2,#school #example h2{font-size:clamp(1.16rem,5.3vw,1.57rem);letter-spacing:.008em}
+#school .schoolstory>p:not(.tag,.legend8,.short,.exampleNote17,.sum17){font-size:1rem;line-height:1.91}
+#school .week8 b{font-size:.9rem}
+#school .legend8{margin-bottom:.55rem!important}
+#school .story17{display:flex;flex-direction:column;gap:1.35rem;padding:.65rem 0 .45rem}
+#school .days17>div+div{margin-top:.94rem}
+#school .sheet17{width:100%;max-width:406px;padding:25px clamp(17px,5.9vw,32px) 12px}
+#school .rule17{--step:2.58rem}
+#school .rule17 p{font-size:clamp(.9rem,3.93vw,1rem);letter-spacing:0}
+#school .price17{flex-direction:column;align-items:stretch;gap:.86rem;padding:1.15rem 0;margin-top:1.5rem}
+#school .price17 dl{grid-template-columns:1fr;gap:.3rem}
+#school .price17 dl>div{display:flex;align-items:baseline;justify-content:space-between}
+#school .price17 dd{font-size:1.45rem}
+#school .price17 dt{font-size:.95rem}
+#school .more17{column-gap:1.3rem}
+#school .switch17 span{font-size:clamp(.94rem,3.86vw,1.01rem);line-height:1.6;letter-spacing:.015em;padding:10px .65em;min-height:52px}
+#school .plan17>div{display:block;margin:.86em 0}
+#school .plan17 dt{margin-bottom:.15em}
+#school .branch17{margin:1.22rem 0 1.7rem}
+#school .branch17 h3{margin-top:1.22em}
+#school .omu17{margin:0 0 1.5rem;padding:1.25rem 0}
+#school .pair8 a{padding:1.15rem}
+#school .pair8{grid-template-columns:1fr}
+#consult .choices{grid-template-columns:1fr}
+}
+@media(max-width:485px){
+#school .switch17 span{flex-direction:column}
+}
+@media(max-width:365px){
+#school .sheet17{padding:22px 13px 10px}
+#school .rule17>div{font-size:1.23rem}
+#school .sheet17 figcaption{letter-spacing:0;font-size:1rem}
+#school .rule17 p{font-size:.85rem}
+#school .rule17 .question17>span{font-size:.97rem}
+#school .week8 b{font-size:.83rem}
+#school .schoolstory h2,#school #example h2{font-size:clamp(1.03rem,5vw,1.18rem)}
+}
+@media(forced-colors:active){#school .switch17 input:checked+span{outline:2px solid CanvasText;outline-offset:-2px}}

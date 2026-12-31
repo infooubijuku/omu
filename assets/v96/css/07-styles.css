@@ -1,0 +1,140 @@
+
+/* 第31案　費用・指導例・月報 */
+#fees [hidden],#report22 [hidden]{display:none!important}
+#fees .col{width:min(89%,1110px);padding-top:1rem}
+#fees .crumb22,.docnav22,.brand22,.enddoc22{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+#fees .crumb22{font-size:.8rem;color:#5a6572;line-height:1.5;margin:0 0 1.5rem}
+#fees .crumb22 a{margin:0;font-size:.87rem;padding:.58em 0}
+#fees .spread22{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:clamp(2rem,6vw,5.5rem);align-items:start}
+#fees .spread22 .tag,#fees .story22 .cap22{font-weight:650;color:#99204c;letter-spacing:.055em;line-height:1.55;font-size:.87rem;margin:0}
+#fees .spread22 h1{font-family:var(--min11);margin:.25rem 0 .43rem;line-height:1.6;font-size:clamp(1.62rem,2.84vw,2.2rem)}
+#fees .feeintro8{margin:0;font-size:.97rem}
+#fees .seg8{margin:1.15rem 0 .8rem}
+#fees .seg8 span{min-height:44px}
+#fees .money8 thead :is(td,th),#fees .money8 tbody :is(td,th),#fees .money8 tfoot :is(td,th){padding:10px 13px}
+#fees .money8 caption{padding-bottom:.52rem;font-size:.9rem;color:#485b6e}
+#fees .money8 th small{font-weight:500}
+#fees .money8 .now8 td{font-size:1.32rem}
+#fees .money8 .now8 td:last-child{color:#125753}
+#fees .money8 tfoot td{font-size:1.15rem}
+#fees .money8 tfoot :is(td,th){background:#f8f5f4;color:#273c50;border-bottom:1px solid #ccc9c7}
+
+
+
+#fees .calc8,#fees .feefoot22{margin:.86em 0 0;font-size:.874rem;line-height:1.78;color:#465b6e;letter-spacing:.008em}
+#fees .feefoot22{margin-top:.4em}
+#fees .story22>img{display:block;width:100%;height:auto;aspect-ratio:513/225;object-fit:cover;margin-bottom:1.42rem}
+#fees .story22 h2{font:600 clamp(1.34rem,2.15vw,1.76rem)/1.62 var(--min11);margin:.45rem 0 .68rem;letter-spacing:.022em;border:none;padding:0;color:var(--ink)}
+#fees .story22 p:not(.cap22){font-size:.99rem;line-height:1.87;margin:0 0 1em;letter-spacing:.02em}
+#fees .story22 .path22{display:block;position:relative;padding:.83rem 1.65rem .83rem 0;border-top:1px solid #ddd9d7;font-size:1.01rem;line-height:1.56;letter-spacing:.025em;color:#8e2049}
+#fees .path22:last-child{border-bottom:1px solid #ddd9d7}
+#fees .path22 span{display:block;margin-top:.24em;font-size:.86rem;color:#455d6d;letter-spacing:.005em}
+#fees .path22:after{content:'→';position:absolute;right:.15em;top:calc(50% - .8em);font-size:1.14rem}
+#fees .path22:hover{background:#fff8fa}
+#fees .tail22{max-width:765px;margin:3.7rem auto 0;border-top:1px solid #d6d6d4;padding-top:.45rem}
+#fees .tail22 h2{margin-top:1.8rem}
+#fees .tail22 .fine8{margin-bottom:.75rem}
+#fees .tail22 .line19{border-top:1px solid #d7e4e4}
+#week20 .steps22{display:flex;gap:.38em 1.16em;flex-wrap:wrap;margin-top:.95rem;font-size:.92rem;line-height:1.75}
+.steps22 a,.plain22,.docnav22 a{color:#921b48;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#d597ac;padding:.48em 0}
+#week20 .plain22{display:inline-block;font-size:.96rem;margin-top:.67rem}
+#week20 .price20{gap:0 1.28em}
+#week20 .price20 small{font-size:.875rem}
+#week20 .letter20{border-top:1px solid #ddd8d8;padding:3rem 0;margin:1.6rem 0 0}
+#week20 .letter20>div:first-child p+p{margin-top:.76rem}
+#week20 .small22{font-size:.91rem;color:#135753}
+#week20 .follow22{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5.5vw,5.5rem);padding:2.4rem 0;border-block:1px solid #d9dedb;margin:0 0 3.5rem}
+#week20 .follow22 dt{font-weight:600;color:var(--green20)}
+#week20 .follow22 dd{margin:.24rem 0 .86rem;line-height:1.85}
+#week20 .follow22 summary{color:#97194a;font-weight:600;padding:.55rem 0;line-height:1.75}
+#week20 .follow22 p:not(.pre20){font-size:.96rem}
+#report22{background:#f5f3f1;padding:1.15rem 0 2.15rem;--docRose:#9b264e;--docGreen:#145b5b;color:#223a4c}
+#report22 .docnav22{width:min(90%,800px);margin:0 auto;font-size:.91rem;padding:.35em 0}
+#report22 button{background:#fff;border:1px solid #c5a5ad;color:var(--docRose);padding:.45em 1em;font-size:.91rem;min-height:44px}
+.leaf22{width:min(94%,800px);margin:1rem auto;padding:2.796rem 3.75rem;background:white;box-shadow:0 3px 14px #3826430d;font-size:1rem;line-height:1.84;letter-spacing:.018em}
+.brand22 img{width:90px;height:auto}
+.brand22{font-size:.82rem;font-weight:550;line-height:1.68;text-align:right;border-bottom:1px solid #af627b;padding-bottom:1.03em;color:#7f2847}
+#report22 .head22 p{font-size:.86em;color:var(--docRose);font-weight:600;letter-spacing:.08em;margin-top:1.55em}
+#report22 .head22 h1{font:600 2.03em/1.52 var(--min11);letter-spacing:.09em;margin:.09em 0 .5em}
+#report22 .aim22{background:#fff3f5;border-left:3px solid #b44765;padding:.92em 1.38em 1.04em}
+#report22 .aim22 small{color:var(--docRose);font-size:.84em;font-weight:600}
+#report22 .aim22 h2{font:600 1.32em/1.56 var(--min11);margin:.24em 0 0;color:#44263a}
+#report22 section{margin-top:1.44em}
+#report22 section h2{font-size:1.083em;letter-spacing:.04em;margin:0 0 .5em;line-height:1.56;color:#172d44}
+#report22 section h2 span{margin-right:.32em;font-family:Georgia,serif;font-size:1.06em;color:var(--docRose);letter-spacing:.07em}
+#report22 .facts22{display:grid;grid-template-columns:repeat(3,1fr);margin:.7em 0 .87em;padding:.76em 0;background:#f2f7f6;text-align:center}
+#report22 .facts22 div+div{border-left:1px solid #ccdbd9}
+.facts22 span,.facts22 strong{display:block}
+#report22 .facts22 span{font-size:.813em;letter-spacing:.01em}
+#report22 .facts22 strong{font-size:1.08em;color:var(--docGreen);font-weight:600}
+#report22 p{margin:0;line-height:inherit;color:inherit}
+#report22 .ask22{color:var(--docRose);font-weight:600;margin-bottom:.2em}
+#report22 dl>div{display:grid;grid-template-columns:6.75em 1fr;gap:1em;padding:.68em 0;border-top:1px solid #dfe4e3}
+#report22 dt{font-weight:600;color:var(--docGreen)}
+#report22 dt span{display:block;font-size:.86em;font-weight:500}
+#report22 dd{margin:0}
+#report22 .memo22{padding:.84em 1.28em;background:#faf7f3;margin:1em 0 1.3em;font-size:.94em}
+#report22 .memo22 b{color:#8a394e}
+.enddoc22{font-size:.78em;letter-spacing:.06em;border-top:1px solid #d9cfcd;color:#566777;padding-top:.9em}
+@media(max-width:920px){
+ #fees .col{width:min(90%,572px)}
+ #fees .spread22,#week20 .follow22{grid-template-columns:1fr;gap:1.78rem}
+ #fees .tail22{margin-top:2.25rem}
+ #fees .story22>img{margin-bottom:1rem}
+ #fees .crumb22{margin-bottom:.76rem}
+ #week20 .follow22{gap:.4rem;margin-bottom:2rem}
+ #week20 .letter20{padding:2rem 0;margin-top:.67rem}
+ #week20 .follow22{padding:2rem 0}
+}
+@media screen and (max-width:650px){
+ #report22 .leaf22{padding:1.35rem 5%;width:100%;margin:.68rem 0;font-size:.952rem}
+ #report22 .brand22 img{width:74px}
+ #report22 .brand22{font-size:.74rem}
+ #report22 .head22 h1{font-size:1.62rem}
+ #report22 .aim22{padding:.9rem .92rem}
+ #report22 .aim22 h2{font-size:clamp(.94rem,4.4vw,1.25rem);letter-spacing:0;line-height:1.73}
+ #report22 .facts22{grid-template-columns:1fr;padding:.45em 1em}
+ #report22 .facts22 div{display:flex;align-items:baseline;justify-content:space-between;gap:.4em;padding:.32rem 0;flex-wrap:wrap}
+ #report22 .facts22 div+div{border:0;border-top:1px solid #d6e3de}
+ #report22 .facts22 span{font-size:.85em}
+ #report22 .facts22 strong{font-size:1em}
+ #report22 dl>div{grid-template-columns:1fr;gap:.12em}
+ #report22 dt span{display:inline;margin-left:.7rem}
+ #report22 .docnav22{font-size:.8rem}
+ #report22 button{font-size:.8rem;padding:.36rem .63rem}
+}
+@media(max-width:600px){
+ #fees .col{padding-top:.4rem}
+ #fees .feeintro8{font-size:clamp(.79rem,3.65vw,.94rem);letter-spacing:.002em}
+ #fees .spread22 .tag{font-size:.81rem}
+ #fees .spread22 h1{font-size:clamp(1.36rem,6.35vw,1.89rem);margin:.26rem 0}
+ #fees .seg8{margin:.78rem 0}
+ #fees .money8 caption{font-size:.86rem}
+ #fees .money8 thead :is(td,th),#fees .money8 tbody :is(td,th),#fees .money8 tfoot :is(td,th){padding:.51rem .34rem}
+ #fees .money8 .now8 td,#fees .money8 tfoot td{font-size:clamp(.95rem,4.25vw,1.16rem);white-space:nowrap}
+
+
+ #fees .money8 tbody td:not(.now8 td){font-size:clamp(.85rem,3.7vw,1rem)}
+ #fees .money8 td{white-space:nowrap}
+ #week20 .steps22{margin-top:.7rem;justify-content:space-between;gap:.2em;font-size:clamp(.79rem,3.59vw,.92rem)}
+ #week20 h1{font-size:clamp(1.58rem,7.49vw,2.23rem);letter-spacing:.022em}
+}
+@media print{
+ @page{size:A4;margin:0}
+ body:has(#report22:target) :is(header,footer,.docnav22,#skip){display:none!important}
+ #report22:target{background:white;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #report22 .leaf22{width:210mm;max-width:none;margin:0;padding:13mm 18mm 11mm;box-shadow:none;font-size:10.9pt;line-height:1.72}
+ #report22 .brand22 img{width:24mm}
+ #report22 .head22 h1{font-size:22pt}
+ #report22 .head22 p{margin-top:1.25em}
+ #report22 section{margin-top:1.26em}
+}
+
+.quick22{display:none}
+@media(max-width:920px){
+ #fees .quick22{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ded9d9;padding:.34rem 0;font-size:clamp(.78rem,3.58vw,.92rem);color:#16585d;font-weight:600}
+ #fees .quick22 a{display:flex;min-height:44px;align-items:center;gap:.3rem}
+ .quick22 a:after{content:'›';font:1.24rem Georgia,serif}
+}
+@media print{body:has(#report22:target){background:#fff!important}#report22 .leaf22{font-size:11.2pt;line-height:1.78;padding:14mm 18mm 10mm}}
+@media(max-width:355px){#fees .spread22 .tag{font-size:.75rem;letter-spacing:0}#fees .spread22 .tag:before{width:18px;margin-right:8px}#report22 .facts22 span{font-size:.79em}}

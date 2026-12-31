@@ -1,0 +1,15 @@
+
+body:has(#fees:target,#fees :target) .sitebar .modes11 a:first-child{color:#fff!important;background-color:#ae1454!important;border-color:#ae1454!important}
+body:has(#fees:target,#fees :target) .sitebar .modes11 a:last-child{color:#ae1454!important;background-color:#fff!important;border-color:#ae1454!important}
+#fees .ten32 .story32 h3{font-size:clamp(1.1em,2vw,1.52em)}
+#fees .ten32 .first32 h2{margin-bottom:.62em}
+#fees .ten32 .prices32{padding-bottom:1.05em}
+@media(max-width:720px){
+#fees .ten32 .rows32.rows32 ol>li{grid-template-columns:1fr;padding:.88em 0;gap:.15em}
+#fees .ten32 .first32 h2{margin-bottom:.68em}
+#fees .ten32 .first32{padding-top:1.44em}
+#fees .ten32 .story32 h3{font-size:clamp(.99rem,4.52vw,1.26rem)}
+#fees .ten32 .plan32 h2{font-size:clamp(1.03rem,5.14vw,1.63rem)}
+#fees .ten32 .prices32 .fit32{font-size:.895em}
+#fees .ten32 .prices32{padding-bottom:.65em}
+}

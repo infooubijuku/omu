@@ -1,0 +1,12 @@
+
+#fees .ten32 .numbers33{font-variant-numeric:lining-nums}
+#fees .ten32 .one33 b,#fees .ten32 .numbers33 strong{white-space:nowrap}
+#fees .ten32 .one33:last-child b{white-space:normal}
+#fees .ten32 .rooms33 h2{font-size:clamp(1em,4.53vw,1.5em)}
+#fees .ten32 .family33 h3{text-wrap:balance}
+#fees .ten32 .answer33 h3{text-wrap:balance}
+@media(max-width:740px){#fees .ten32 .scopebody33 .k32{font-size:clamp(.72rem,3.24vw,.88rem);letter-spacing:0}
+#fees .ten32 .faculty33{padding-inline:1em}
+#fees .ten32 .team33 b{font-size:clamp(.8rem,3.58vw,1.01rem)}
+#fees .ten32 .family33 h3{display:block;min-height:0;padding-top:.18em}
+#fees .ten32 .scopebody33 h2{font-size:clamp(1rem,5.15vw,1.76rem)}}

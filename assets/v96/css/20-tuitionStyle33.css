@@ -1,0 +1,115 @@
+
+#fees .ten32 .opening33{background:linear-gradient(112deg,#fdf7f4 7%,#fffafa 75%);border-top:1px solid #f0e1dd;padding:clamp(2.3em,4.5vw,3.6em) 0 0}
+#fees .ten32 .opening33 .k32{font-size:clamp(.93rem,1.23vw,1.035rem);margin-bottom:.87em;letter-spacing:.025em}
+#fees .ten32 .spread33{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:center;gap:clamp(2em,4.3vw,4em)}
+#fees .ten32 .opening33 h2{font:700 clamp(1.68em,3.22vw,2.7em)/1.42 var(--ser32);letter-spacing:-.025em;margin:0 0 .54em 0;text-wrap:wrap}
+#fees .ten32 .opening33 h2 span{margin-left:-.44em;white-space:nowrap}
+#fees .ten32 .opening33 h2 em{color:var(--rose32);font-style:normal;letter-spacing:.02em}
+#fees .ten32 .promise33{font-size:clamp(1em,1.48vw,1.25em);line-height:1.75;color:var(--nav32);letter-spacing:.008em}
+#fees .ten32 .lead33 p+p{margin-top:.88em}
+#fees .ten32 .lead33 p:not(.promise33){line-height:1.85}
+#fees .ten32 .lead33 p b{color:var(--rose32)}
+#fees .ten32 .opening33 figure{align-self:center}
+#fees .ten32 .opening33 figure img{aspect-ratio:487/328;object-fit:cover}
+#fees .ten32 .opening33 figcaption{font-size:.78rem}
+#fees .ten32 .faculty33{background:#172f45;color:#fff;margin-top:clamp(1.75em,3vw,2.7em);display:grid;grid-template-columns:39% 1fr;align-items:center;padding:1.45em clamp(1.45em,3vw,2.64em);gap:clamp(1.4em,3vw,2.65em)}
+#fees .ten32 .numbers33{border-right:1px solid #ffffff52;font-family:var(--ser32);font-weight:650;font-size:clamp(1em,1.63vw,1.31em);letter-spacing:.018em;line-height:1.48}
+#fees .ten32 .numbers33 span{display:block}
+#fees .ten32 .numbers33 span:first-child{font-size:.84em}
+#fees .ten32 .numbers33 strong{font:600 1.6em/1.25 Georgia,"Times New Roman",serif;letter-spacing:0}
+#fees .ten32 .numbers33 span+span strong{font-size:2.15em;color:#ffc1d4}
+#fees .ten32 .team33{line-height:1.6}
+#fees .ten32 .team33 b{font-size:1.04em}
+#fees .ten32 .team33 p{font-size:.9em;color:#e4ebf1;margin-top:.38em;line-height:1.72}
+#fees .ten32 .changes33{padding:clamp(2.45em,4.45vw,3.55em) 0 0}
+#fees .ten32 .one33{display:grid;grid-template-columns:28% 1fr;gap:4%;padding:2.17em 0;border-top:1px solid var(--grid32)}
+#fees .ten32 .one33:last-child{padding-bottom:clamp(2.6em,5.2vw,4em)}
+#fees .ten32 .axis33{color:var(--rose32);font-weight:700;letter-spacing:.005em;font-size:clamp(.98rem,1.44vw,1.14rem)}
+#fees .ten32 .axis33 span{display:block;font:400 2.35em/1.05 Georgia,"Times New Roman",serif;color:var(--rose32);margin-bottom:.27em;letter-spacing:-.01em}
+#fees .ten32 .answer33 h3{font:700 clamp(1.15rem,1.92vw,1.51rem)/1.54 var(--ser32);letter-spacing:.018em;margin-bottom:.46em;text-wrap:pretty}
+#fees .ten32 .answer33 p{line-height:1.88}
+#fees .ten32 .answer33 p+p{margin-top:.6em}
+#fees .ten32 .answer33 a{display:inline-block;font-size:.9em;margin-top:.8em}
+#fees .ten32 .english33{display:grid;grid-template-columns:1fr 1fr;background:#f1f6f5;margin:.92em 0 0;padding:1.21em 0}
+#fees .ten32 .english33 div{padding:0 1.34em}
+#fees .ten32 .english33 div+div{border-left:1px solid #c0d7d3}
+#fees .ten32 .english33 dt{line-height:1.5;color:var(--t32);font-weight:700;margin-bottom:.34em}
+#fees .ten32 .english33 dd{font-size:.92em;line-height:1.8}
+#fees .ten32 .scope33{background:#f2f7f6;padding:clamp(2.45em,4.8vw,3.85em) 0 clamp(2.25em,3.5vw,2.83em)}
+#fees .ten32 .scopegrid33{display:grid;grid-template-columns:1.56fr 1fr;gap:6%;align-items:center}
+#fees .ten32 .scopebody33 .k32{color:var(--t32)}
+#fees .ten32 .scopebody33 h2{font-size:clamp(1.3em,2.42vw,1.92em);margin-bottom:.54em}
+#fees .ten32 .scopebody33 p+p{margin-top:.64em}
+#fees .ten32 .family33{display:flex;align-items:center;gap:1.5em;background:#fff;margin-top:1.8em;padding:1.43em 1.85em}
+#fees .ten32 .family33 h3{font-size:1.12em;color:var(--t32);margin-bottom:.29em}
+#fees .ten32 .family33 img{width:84px;aspect-ratio:1;object-fit:cover;border-radius:50%;flex:none}
+#fees .ten32 .family33 p{font-size:.95em;line-height:1.86}
+#fees .ten32 .steps33{display:flex;gap:1.75em;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:1.75em}
+#fees .ten32 .steps33 .join33{display:inline-block;background:var(--rose32);color:white;padding:1em 1.8em;line-height:1.6;font-size:1.03rem;border-radius:2px;letter-spacing:.01em}
+#fees .ten32 .steps33 .join33:hover{background:#80113e;text-decoration:none}
+#fees .ten32 .course32 .section32{padding-block:clamp(2.2em,4vw,3em)}
+#fees .ten32 .course32{background:#fff}
+#fees .ten32 .course32 .tri32>section{background:#f6f7f9}
+#fees .ten32 .rooms33{background:#f9f6f3;padding:clamp(2em,3.6vw,2.8em) 0}
+#fees .ten32 .rooms33 .line32{margin-bottom:1.18em}
+#fees .ten32 .rooms33 h2{font-size:clamp(1.25em,2.15vw,1.65em);margin:0}
+#fees .ten32 .rooms33 .gal32{grid-template-columns:1.65fr 1fr 1fr}
+#fees .ten32 .rooms33 .gal32 img{aspect-ratio:auto;object-fit:cover;height:clamp(128px,15.5vw,185px)}
+#fees .ten32 .rooms33 a{white-space:nowrap}
+#fees .ten32 .end32{padding:clamp(2.1em,4vw,3em) 0}
+#fees .ten32 .end32 .results33{display:inline-block;color:#fff;margin-top:1.16em}
+#fees .ten32 .end32 h2 span{display:inline-block}
+@media(max-width:900px){
+#fees .ten32 .spread33{grid-template-columns:1.15fr 1fr;gap:4%}
+#fees .ten32 .opening33 h2{font-size:3.7vw}
+#fees .ten32 .faculty33{grid-template-columns:40% 1fr;gap:1.2em}
+#fees .ten32 .numbers33{font-size:.99em}
+#fees .ten32 .team33 b{font-size:.96em}
+#fees .ten32 .one33{grid-template-columns:29% 1fr;gap:3%}
+#fees .ten32 .answer33 h3{font-size:1.24em}
+#fees .ten32 .english33 div{padding-inline:.89em}
+}
+@media(max-width:740px){
+#fees .ten32 .opening33{padding-top:1.5em}
+#fees .ten32 .opening33 .k32{font-size:clamp(.788rem,3.53vw,.964rem);gap:.62em;letter-spacing:0;margin-bottom:.83em}
+#fees .ten32 .opening33 .k32:before{width:1.5em}
+#fees .ten32 .spread33{display:flex;flex-direction:column;align-items:stretch;gap:1.3em}
+#fees .ten32 .opening33 h2{font-size:clamp(1.36rem,6.98vw,2.17rem);line-height:1.39;margin-bottom:.64em}
+#fees .ten32 .lead33 p+p{margin-top:.74em}
+#fees .ten32 .promise33{font-size:clamp(.875rem,4.16vw,1.18rem);line-height:1.74}
+#fees .ten32 .opening33 figure{width:min(100%,487px)}
+#fees .ten32 .faculty33{display:block;padding:1.12em 1.2em;margin-top:1.1em}
+#fees .ten32 .numbers33{font-size:1.065em;text-align:center;border:0;padding:0 0 .51em}
+#fees .ten32 .numbers33 span:first-child{font-size:.93em}
+#fees .ten32 .numbers33 span+span strong{font-size:2.35em}
+#fees .ten32 .team33{text-align:left;border-top:1px solid #ffffff50;padding-top:.74em}
+#fees .ten32 .team33 b{display:block;font-size:clamp(.875rem,3.61vw,1rem)}
+#fees .ten32 .team33 p{font-size:.878em}
+#fees .ten32 .changes33{padding-top:2.1em}
+#fees .ten32 .changes33 h2{font-size:clamp(1.11rem,5.23vw,1.62rem)}
+#fees .ten32 .one33{display:block;padding:1.53em 0}
+#fees .ten32 .axis33{font-size:1em;display:flex;align-items:center;gap:.7em;margin-bottom:.66em}
+#fees .ten32 .axis33 span{font-size:1.65em;margin:0}
+#fees .ten32 .answer33 h3{font-size:clamp(1.06rem,4.6vw,1.31rem);line-height:1.55}
+#fees .ten32 .answer33 p{font-size:.98em}
+#fees .ten32 .one33:last-child{padding-bottom:2em}
+#fees .ten32 .english33{display:block;padding:1em 1.16em}
+#fees .ten32 .english33 div{padding:0}
+#fees .ten32 .english33 div+div{border-left:0;border-top:1px solid #c0d7d3;margin-top:.8em;padding-top:.8em}
+#fees .ten32 .scopegrid33{display:block}
+#fees .ten32 .scopebody33 h2{font-size:clamp(1.1rem,5.23vw,1.68rem);line-height:1.58}
+#fees .ten32 .scopegrid33 figure{width:min(70%,272px);margin:1.15em auto}
+#fees .ten32 .family33{display:block;margin-top:1.2em;padding:1.12em 1.08em}
+#fees .ten32 .family33 h3{font-size:1em;display:flex;align-items:center;min-height:3.52em}
+#fees .ten32 .family33 img{float:left;width:54px;margin:0 1em .7em 0}
+#fees .ten32 .family33 p{clear:both;font-size:.94em}
+#fees .ten32 .steps33{gap:1.03em;margin-top:1.23em}
+#fees .ten32 .steps33 .join33{padding:.94em .9em;width:100%;text-align:center;font-size:clamp(.88rem,3.96vw,1rem)}
+#fees .ten32 .rooms33 .gal32{grid-template-columns:1fr 1fr;gap:.7em}
+#fees .ten32 .rooms33 .gal32 figure:first-child{grid-column:span 2}
+#fees .ten32 .rooms33 .gal32 img{height:auto;aspect-ratio:1.58}
+#fees .ten32 .rooms33 .gal32 figure:first-child img{aspect-ratio:513/225}
+#fees .ten32 .rooms33 .line32{gap:.72em;}
+#fees .ten32 .rooms33 h2{font-size:1.22em}
+#fees .ten32 .course32 h2{font-size:clamp(1.14rem,5.6vw,1.6rem)}
+}

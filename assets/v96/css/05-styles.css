@@ -1,0 +1,35 @@
+
+#school .pair8 a b{display:block;margin:.55em 0 .3em;font-size:1.04rem;line-height:1.65;color:#152e43}
+#school .pair8 a strong{margin:0;font-size:clamp(1.2rem,2vw,1.52rem)}
+#fees .money8 th:first-child{width:29%}
+#fees .money8 thead th{color:#263d50;background:#f5f4f2;border-top:2px solid #d6d8da}
+#fees .money8 thead th:nth-child(2){color:#911448;background:#fff3f7;border-color:#c6205b}
+#fees .money8 thead th:last-child{color:#124c53;background:#ecf5f4;border-color:#245563}
+#fees .money8 .ratio19 td{font-weight:600;font-size:1.03rem}
+#fees .money8 .ratio19 td:last-child,#fees .feeintro8 strong{color:#115857}
+#fees .money8 .ratio19 :is(td,th){padding-block:9px}
+#fees .money8 .ratio19 th small{display:inline;font-size:inherit}
+#fees .feeintro8 strong{font-weight:700}
+#fees .limit19{display:inline-block;white-space:nowrap}
+#fees .line19{border-bottom:1px solid #d7e4e4;margin:.25em 0 .75em}
+#fees .line19 summary{display:flex;align-items:center;gap:.6rem;justify-content:space-between;cursor:pointer;font-size:.97rem;color:#115857;line-height:1.6;padding:.8em 0;list-style:none;font-weight:650}
+#fees .line19 summary::-webkit-details-marker{display:none}
+#fees .line19 summary::after{content:"＋";font-size:1.18rem;color:#115857}
+#fees .line19[open] summary::after{content:"−"}
+#fees .line19 p{font-size:.95rem;margin:0 0 1em;line-height:1.85}
+#fees .line19 p:last-child{color:#425164;font-size:.91rem}
+#fees:has(#online:target) .money8 thead th:last-child{background:#e3f1ef;color:#104a4f}
+
+#fees .live19{font-size:.88rem;color:#5e6370;line-height:1.75;margin:1.5em 0 .4em}
+#fees .fine8 h3:not(:first-child){margin-top:1.7em}
+#fees .draft19,#costs .draft19{display:inline-block;color:#58687a;font-size:.78rem;margin-left:1rem;font-weight:500;letter-spacing:.04em}
+@media(max-width:680px){
+ #fees .money8 .ratio19 th small{display:block;font-size:.85em}
+ #fees .money8 .ratio19 td{font-size:clamp(.8rem,3.75vw,1rem);white-space:nowrap}
+ #fees .feeintro8{line-height:1.8}
+ #fees .money8 .ratio19 :is(td,th){padding-block:6px}
+ #fees .money8 thead th{padding-block:9px}
+ #fees .fine8 h3{font-size:1rem}
+ #fees .money8 th:first-child{width:27%}
+ #school .pair8 a b{font-size:1rem;margin:.3em 0 0}
+}
