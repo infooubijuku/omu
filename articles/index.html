@@ -22,8 +22,9 @@
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#E5007F">
         <!-- SEO基本設定 -->
-    <meta name="description" content="大阪公立大学の入試情報と勉強法を、大学の要項と「大阪公立大学受験の教科書」をもとに整理した記事の一覧です。面接・小論文、志望理由書、共通テスト、勉強法、桜灯塾ONLINEのお知らせ。">
+    <meta name="description" content="大阪公立大学の合格最低点・倍率、出願日程、学校推薦型選抜、勉強法、併願校、試験会場、学費について、目的から記事を探せます。">
     <meta name="keywords" content="医学部医学科,大阪公立大学,個別指導,天王寺,桜灯塾,大学受験">
+    
     <meta name="robots" content="index, follow">
     <meta name="author" content="桜灯塾｜大阪公立大学専門">
     <link rel="canonical" href="https://oubijuku-omu.com/articles/">
@@ -31,7 +32,7 @@
     <!-- OGP（Facebook・LINE等のシェア用） -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="大阪公立大学受験の教科書｜大阪公立大学専門 桜灯塾">
-    <meta property="og:description" content="大阪公立大学の入試情報と勉強法を、大学の要項と「大阪公立大学受験の教科書」をもとに整理した記事の一覧です。面接・小論文、志望理由書、共通テスト、勉強法、桜灯塾ONLINEのお知らせ。">
+    <meta property="og:description" content="大阪公立大学の合格最低点・倍率、出願日程、学校推薦型選抜、勉強法、併願校、試験会場、学費について、目的から記事を探せます。">
     <meta property="og:url" content="https://oubijuku-omu.com/articles/">
     <meta property="og:site_name" content="桜灯塾｜大阪公立大学専門">
     <meta property="og:image" content="https://oubijuku-omu.com/og-image.jpg">
@@ -45,25 +46,23 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@oubijuku">
     <meta name="twitter:title" content="大阪公立大学受験の教科書｜大阪公立大学専門 桜灯塾">
-    <meta name="twitter:description" content="大阪公立大学の入試情報と勉強法を、大学の要項と「大阪公立大学受験の教科書」をもとに整理した記事の一覧です。面接・小論文、志望理由書、共通テスト、勉強法、桜灯塾ONLINEのお知らせ。">
+    <meta name="twitter:description" content="大阪公立大学の合格最低点・倍率、出願日程、学校推薦型選抜、勉強法、併願校、試験会場、学費について、目的から記事を探せます。">
     <meta name="twitter:image" content="https://oubijuku-omu.com/og-image.jpg">
     <meta name="twitter:image:alt" content="大阪公立大学専門 桜灯塾｜天王寺の個別指導塾">
 
     <!-- Google検索向け構造化データ（JSON-LD） -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "医学部医学科の入試情報｜桜灯塾",
-      "description": "大阪公立大学 医学部医学科の入試情報を、配点・日程・合格最低点から整理しました。大阪公立大学専門 桜灯塾（天王寺）の学部別ページです。",
-      "url": "https://oubijuku-omu.com/igakuka",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": "桜灯塾｜大阪公立大学専門",
-        "url": "https://oubijuku-omu.com"
-      }
-    }
-    </script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "大阪公立大学受験の教科書｜大阪公立大学専門 桜灯塾",
+  "description": "大阪公立大学の合格最低点・倍率、出願日程、学校推薦型選抜、勉強法、併願校、試験会場、学費について、目的から記事を探せます。",
+  "url": "https://oubijuku-omu.com/articles/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "桜灯塾｜大阪公立大学専門",
+    "url": "https://oubijuku-omu.com"
+  }
+}</script>
     <title>大阪公立大学受験の教科書｜大阪公立大学専門 桜灯塾</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -150,7 +149,9 @@
             .pct30 { color: #E5007F; font-weight: 700; }
         .pct20 { color: #B7791F; font-weight: 700; }
     </style>
-</head>
+<style>
+#mobile-cta-bar,#line-float-btn,body>nav a[href="/contact"],body>nav #header-mode-pills{display:none!important}body>nav #menu-toggle{margin-left:auto}body{padding-bottom:0!important}
+</style></head>
 <body>
     <!-- 共通ナビゲーション -->
         <nav class="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-50">
@@ -185,7 +186,7 @@
                         </div>
                     </div>
                     <a href="/gakubu" class="hover:text-omu-pink transition">学部別入試情報</a>
-                    <a href="/articles" class="hover:text-omu-pink transition">大阪公立大学受験の教科書</a>
+                    <a href="/articles/" class="hover:text-omu-pink transition">大阪公立大学受験の教科書</a>
                     <a href="/online" class="hover:text-omu-pink transition">桜灯塾ONLINE</a>
                     <a href="/contact" class="hover:text-omu-pink transition">お問い合わせ</a>
                     <a href="/contact" class="bg-omu-pink text-white px-5 xl:px-8 py-3 rounded-sm text-[11px] font-bold tracking-[0.2em] cta-button">無料相談予約</a>
@@ -222,7 +223,7 @@
                 </div>
             </div>
             <a href="/gakubu" class="text-lg font-bold py-4 border-b border-gray-100">学部別入試情報</a>
-            <a href="/articles" class="text-lg font-bold py-4 border-b border-gray-100">大阪公立大学受験の教科書</a>
+            <a href="/articles/" class="text-lg font-bold py-4 border-b border-gray-100">大阪公立大学受験の教科書</a>
             <a href="/online" class="text-lg font-bold py-4 border-b border-gray-100">桜灯塾ONLINE</a>
             <a href="/faq" class="text-lg font-bold py-4 border-b border-gray-100">よくある質問</a>
             <a href="/contact" class="text-lg font-bold py-4 border-b border-gray-100">お問い合わせ</a>
@@ -239,7 +240,7 @@
 
 <section class="pt-3 pb-5 md:pt-5 md:pb-10 bg-white text-omu-dark">
   <div class="max-w-6xl mx-auto px-4">
-    <p class="max-w-3xl mx-auto mb-10 text-gray-600 font-medium leading-loose">桜灯塾の公式サイトの記事です。入試の数字は大学の要項で、勉強の進め方は「大阪公立大学受験の教科書」の総論をもとに書いています。学部ごとの配点や日程は<a href="/gakubu" class="text-omu-pink font-bold">学部別入試情報</a>にまとめています。</p>
+    <p class="max-w-3xl mx-auto mb-10 text-gray-600 font-medium leading-loose"><a class="text-omu-pink font-bold" href="/#read">教科書の目次と検索へ →</a><br>入試の数字は大学の要項で、勉強の進め方は「大阪公立大学受験の教科書」の総論をもとに書いています。学部ごとの配点や日程は<a href="/gakubu" class="text-omu-pink font-bold">学部別入試情報</a>にまとめています。</p>
 
     <p class="max-w-3xl mx-auto mb-8 text-sm text-gray-600 font-medium leading-relaxed">保護者の方へ。学費・無償化、出願の全体像は<a href="/hogosha" class="text-omu-pink font-bold">保護者のための受験案内</a>にまとめています。</p>
 
@@ -255,11 +256,11 @@
       <button data-cat="kyotsu" class="chip bg-omu-light text-omu-dark text-sm font-bold px-4 py-2 rounded-full">共通テスト・科目別</button>
       <button data-cat="benkyoho" class="chip bg-omu-light text-omu-dark text-sm font-bold px-4 py-2 rounded-full">勉強法</button>
       <button data-cat="hogosha" class="chip bg-omu-light text-omu-dark text-sm font-bold px-4 py-2 rounded-full">保護者向け</button>
-      <button data-cat="online" class="chip bg-omu-light text-omu-dark text-sm font-bold px-4 py-2 rounded-full">桜灯塾ONLINE・お知らせ</button>
+      <button data-cat="enpou" class="chip bg-omu-light text-omu-dark text-sm font-bold px-4 py-2 rounded-full">遠方受験</button>
         <button data-cat="heigan" class="chip bg-omu-light text-omu-dark text-sm font-bold px-4 py-2 rounded-full">併願校の選び方</button>
     </div>
 
-    <div id="cat-count" class="text-base font-bold mb-4">すべての記事 43本</div>
+    <div id="cat-count" class="text-base font-bold mb-4">すべての記事 41本</div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 text-left" id="article-grid">
       <a href="/articles/saishu-kakunin" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="kyotsu">
         <div class="flex items-center gap-3 mb-3">
@@ -277,9 +278,9 @@
         <h2 class="text-lg font-bold mb-3 leading-snug">冬の学習計画の立て方｜共通テストまで残り4週間、週ごとの配分と年末年始の使い方</h2>
         <p class="text-sm text-gray-600 font-medium leading-relaxed">共通テスト本番まで残り約4週間。冬の学習計画を、週ごとの配分、過去問・演習と弱点補強のバランス、年末年始の使い方に分けて整理しました。</p>
       </a>
-      <a href="/articles/enpou-kyotsu-kaijo" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="online">
+      <a href="/articles/enpou-kyotsu-kaijo" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="enpou">
         <div class="flex items-center gap-3 mb-3">
-          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">桜灯塾ONLINE・お知らせ</span>
+          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">遠方受験</span>
           <span class="text-xs text-gray-400">2026.12.22</span>
         </div>
         <h2 class="text-lg font-bold mb-3 leading-snug">共通テストの会場と本番会場の違い｜決まり方と分かる時期</h2>
@@ -335,45 +336,45 @@
         <p class="text-sm text-gray-600 font-medium leading-relaxed">出願期間は2027年1月25日〜2月3日です。共通テスト直後の短い期間に慌てないため、12月のうちにできる準備をまとめました。</p>
       </a>
 
-      <a href="/articles/enpou-taicho" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="online">
+      <a href="/articles/enpou-taicho" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="enpou">
         <div class="flex items-center gap-3 mb-3">
-          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">桜灯塾ONLINE・お知らせ</span>
+          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">遠方受験</span>
           <span class="text-xs text-gray-400">2026.11.17</span>
         </div>
         <h2 class="text-lg font-bold mb-3 leading-snug">受験前日の過ごし方と体調管理｜移動の疲れを残さない組み立て</h2>
         <p class="text-sm text-gray-600 font-medium leading-relaxed">移動は昼のうちに終え、夕食・入浴・就寝の目安をタイムラインで解説します。前日に勉強を詰め込まない線引きと、当日の朝の目安も扱います。</p>
       </a>
 
-      <a href="/articles/enpou-tsukisoi" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="hogosha">
+      <a href="/articles/enpou-tsukisoi" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="enpou">
         <div class="flex items-center gap-3 mb-3">
-          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">保護者向け</span>
+          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">遠方受験</span>
           <span class="text-xs text-gray-400">2026.11.17</span>
         </div>
         <h2 class="text-lg font-bold mb-3 leading-snug">遠方受験の保護者の付き添い｜待機・合流と声かけの線引き</h2>
         <p class="text-sm text-gray-600 font-medium leading-relaxed">付き添うかどうかの決め方。前日の同行範囲、当日朝の送り出し方、合流場所と連絡手段の決め方、試験中の待機、終わった直後の声かけの線引きを解説します。</p>
       </a>
 
-      <a href="/articles/enpou-mochimono" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="online">
+      <a href="/articles/enpou-mochimono" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="enpou">
         <div class="flex items-center gap-3 mb-3">
-          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">桜灯塾ONLINE・お知らせ</span>
+          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">遠方受験</span>
           <span class="text-xs text-gray-400">2026.11.17</span>
         </div>
         <h2 class="text-lg font-bold mb-3 leading-snug">受験当日の持ち物チェックリスト｜遠方受験は前日の夜に詰める</h2>
         <p class="text-sm text-gray-600 font-medium leading-relaxed">取りに戻れない前提で、絶対に欠かせないもの、遠方ならではの備え、前日の夜にカバンへ入れる手順と、当日の朝の最終確認をまとめました。</p>
       </a>
 
-      <a href="/articles/enpou-shukuhaku" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="online">
+      <a href="/articles/enpou-shukuhaku" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="enpou">
         <div class="flex items-center gap-3 mb-3">
-          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">桜灯塾ONLINE・お知らせ</span>
+          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">遠方受験</span>
           <span class="text-xs text-gray-400">2026.11.17</span>
         </div>
         <h2 class="text-lg font-bold mb-3 leading-snug">受験の宿泊先の選び方｜会場別エリアと部屋の条件</h2>
         <p class="text-sm text-gray-600 font-medium leading-relaxed">泊まるエリアは試験会場から逆算し、天王寺を軸に決めます。会場別のエリアの考え方、部屋に求める条件、連泊の組み立て方と予約の時期を解説します。</p>
       </a>
 
-      <a href="/articles/enpou-idou" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="online">
+      <a href="/articles/enpou-idou" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="enpou">
         <div class="flex items-center gap-3 mb-3">
-          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">桜灯塾ONLINE・お知らせ</span>
+          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">遠方受験</span>
           <span class="text-xs text-gray-400">2026.11.17</span>
         </div>
         <h2 class="text-lg font-bold mb-3 leading-snug">遠方受験の移動手段の選び方｜新幹線・飛行機・高速バスと遅延対策</h2>
@@ -398,27 +399,27 @@
         <p class="text-sm text-gray-600 font-medium leading-relaxed">合格最低点の得点率は60.8％から76.4％まで開きます。全37の学部・学科・学類の最低点と志願倍率・志願状況を、公式の数字で一覧にしました。</p>
       </a>
 
-      <a href="/articles/enpou-zenpaku" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="online">
+      <a href="/articles/enpou-zenpaku" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="enpou">
         <div class="flex items-center gap-3 mb-3">
-          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">桜灯塾ONLINE・お知らせ</span>
+          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">遠方受験</span>
           <span class="text-xs text-gray-400">2026.11.07</span>
         </div>
         <h2 class="text-lg font-bold mb-3 leading-snug">遠方から受験する人の前泊とアクセス｜宿は天王寺に取る</h2>
         <p class="text-sm text-gray-600 font-medium leading-relaxed">試験会場は学部で4キャンパスに分かれますが、宿は天王寺に取れば全会場に届きます。会場別の行き方と泊数、予約の時期をまとめました。</p>
       </a>
 
-      <a href="/articles/enpou-kaijo" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="online">
+      <a href="/articles/enpou-kaijo" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="enpou">
         <div class="flex items-center gap-3 mb-3">
-          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">桜灯塾ONLINE・お知らせ</span>
+          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">遠方受験</span>
           <span class="text-xs text-gray-400">2026.11.24</span>
         </div>
         <h2 class="text-lg font-bold mb-3 leading-snug">大阪公立大学の試験会場は学部で決まる｜前期・後期の会場一覧と確認方法</h2>
         <p class="text-sm text-gray-600 font-medium leading-relaxed">試験会場は志望学部ごとに4キャンパスに分かれます。前期・後期の一覧と中期の名古屋試験場、会場の確認方法を、2027年度一般選抜学生募集要項で整理しました。</p>
       </a>
 
-      <a href="/articles/enpou-zenjitsu" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="online">
+      <a href="/articles/enpou-zenjitsu" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="enpou">
         <div class="flex items-center gap-3 mb-3">
-          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">桜灯塾ONLINE・お知らせ</span>
+          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">遠方受験</span>
           <span class="text-xs text-gray-400">2026.11.07</span>
         </div>
         <h2 class="text-lg font-bold mb-3 leading-snug">受験前日の下見で見るべきこと｜道順だけではない5つの確認</h2>
@@ -452,14 +453,7 @@
         <p class="text-sm text-gray-600 font-medium leading-relaxed">高校受験のない6年間をどう使うか。英語と数学の土台、速い進度の使い方、保護者の役割を整理しました。</p>
       </a>
 
-      <a href="/articles/course-erabikata" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="hogosha">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">保護者向け</span>
-          <span class="text-xs text-gray-400">2026.10.30</span>
-        </div>
-        <h2 class="text-lg font-bold mb-3 leading-snug">通い放題・集団個別・マンツーマン、何が違う？｜コースの選び方</h2>
-        <p class="text-sm text-gray-600 font-medium leading-relaxed">3つの指導形態を、料金とデメリットも含めて比べました。</p>
-      </a>
+      
 
       <a href="/articles/hogosha-support" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="hogosha">
         <div class="flex items-center gap-3 mb-3">
@@ -469,14 +463,7 @@
         <h2 class="text-lg font-bold mb-3 leading-snug">親ができるサポート、できないサポート｜家庭の役割の線引き</h2>
         <p class="text-sm text-gray-600 font-medium leading-relaxed">環境、情報、お金、体調は家庭の役割。線引きを役割分担の表で整理しました。</p>
       </a>
-      <a href="/articles/online-hajimekata" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="online">
-        <div class="flex items-center gap-3 mb-3">
-          <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">桜灯塾ONLINE・お知らせ</span>
-          <span class="text-xs text-gray-400">2026.10.29</span>
-        </div>
-        <h2 class="text-lg font-bold mb-3 leading-snug">桜灯塾ONLINEの始め方｜無料相談から体験、1月の指導スタートまで</h2>
-        <p class="text-sm text-gray-600 font-medium leading-relaxed">無料相談は受付中、12月は体験授業。始める流れと料金をまとめました。</p>
-      </a>
+      
       <a href="/articles/heigan-bunkei" class="article-card block bg-white border border-gray-200 rounded-sm p-6 shadow-sm" data-cat="heigan">
         <div class="flex items-center gap-3 mb-3">
           <span class="text-omu-pink font-bold text-xs tracking-[0.2em]">併願校の選び方</span>
@@ -641,7 +628,7 @@
       </a>
           <div class="mb-12">
       <h2 class="text-lg md:text-xl font-bold mb-2">目次｜いま必要な情報から探す</h2>
-      <p class="text-sm text-gray-600 font-medium leading-relaxed mb-6">「大阪公立大学受験の教科書」の記事は43本になりました。時期と状況、立場、知りたいことの、3つの入口から探せます。</p>
+      <p class="text-sm text-gray-600 font-medium leading-relaxed mb-6">「大阪公立大学受験の教科書」の記事は41本になりました。時期と状況、立場、知りたいことの、3つの入口から探せます。</p>
       <h3 class="text-base md:text-lg font-bold mb-4">時期と状況から探す</h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left mb-10">
         <a href="/articles/kou2-fuyu-start" class="block bg-white border border-gray-200 rounded-sm p-5 shadow-sm">
@@ -692,11 +679,7 @@
           <div class="font-bold mb-1 leading-snug">学部・学科診断（14問）</div>
           <p class="text-sm text-gray-600 font-medium leading-relaxed">興味への答えから、合う学部・学域の当たりを付けます。</p>
         </a>
-        <a href="/articles/online-hajimekata" class="block bg-white border border-gray-200 rounded-sm p-5 shadow-sm">
-          <div class="text-omu-pink font-bold text-xs tracking-[0.2em] mb-2">オンラインで受けたい</div>
-          <div class="font-bold mb-1 leading-snug">桜灯塾ONLINEの始め方</div>
-          <p class="text-sm text-gray-600 font-medium leading-relaxed">無料相談から体験、1月の指導スタートまでの流れです。</p>
-        </a>
+        
       </div>
       <h3 class="text-base md:text-lg font-bold mb-4">知りたいことから探す</h3>
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-left mb-10">
@@ -739,27 +722,9 @@ document.querySelectorAll('#cat-chips .chip').forEach(function(btn){
 });
 </script>
 
-<section class="py-5 bg-white text-center">
-        <div class="max-w-4xl mx-auto px-5 md:px-4">
-            <div class="p-6 md:p-12 bg-white border-2 border-omu-pink rounded-sm text-center">
-                <h2 class="text-lg md:text-2xl lg:text-3xl font-bold mb-6 text-omu-dark leading-snug">大阪公立大学合格への<br class="sm:hidden">第一歩を、<br>私たちと共に踏み出しませんか。</h2>
-                <p class="text-sm text-gray-600 mb-8">お問い合わせは<strong>電話・フォーム・LINE</strong>で受付中。<br class="sm:hidden">天王寺駅北口より徒歩5分。</p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/contact" class="flex items-center justify-center gap-2 bg-omu-pink text-white font-bold py-5 px-8 md:px-12 rounded-sm shadow-lg cta-button text-sm tracking-widest w-full sm:w-auto">
-                    <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                    お問い合わせはこちら
-                </a>
-                <a href="https://lin.ee/oKkXtFw" target="_blank" rel="noopener"
-                   class="flex items-center justify-center gap-2 bg-[#06C755] text-white font-bold py-5 px-8 md:px-12 rounded-sm shadow-lg cta-button text-sm tracking-widest w-full sm:w-auto">
-                    <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.03 2 11c0 3.07 1.6 5.78 4.08 7.5L5 22l4.27-1.5C10.4 20.83 11.19 21 12 21c5.52 0 10-4.03 10-9S17.52 2 12 2zm4.5 12.5h-9v-1.5h9v1.5zm0-3h-9V10h9v1.5zm0-3h-9V7h9v1.5z"/></svg>
-                    LINEで相談する
-                </a>
-            </div>
-            </div>
-        </div>
-    </section>
 
-    <footer class="bg-omu-pink text-white pt-8 md:pt-14 pb-8 md:pb-12">
+
+    <nav style="text-align:center;padding:24px 12px;color:#174069;font-weight:bold" aria-label="受験情報を探す"><a href="/#read">教科書の目次と検索</a>　<a href="/articles/">受験記事一覧</a></nav><footer class="bg-omu-pink text-white pt-8 md:pt-14 pb-8 md:pb-12">
         <div class="max-w-7xl mx-auto px-5 md:px-4">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-8 md:mb-12">
                 <div>
@@ -775,7 +740,7 @@ document.querySelectorAll('#cat-chips .chip').forEach(function(btn){
                         <li><a href="/facility" class="footer-link">教室案内・指導風景</a></li>
                         <li><a href="/teacher" class="footer-link">講師紹介</a></li>
                         <li><a href="/gakubu" class="footer-link">学部別入試情報</a></li>
-                        <li><a href="/articles" class="footer-link">大阪公立大学受験の教科書</a></li>
+                        <li><a href="/articles/" class="footer-link">大阪公立大学受験の教科書</a></li>
                         <li><a href="/shindan" class="footer-link">学部・学科診断</a></li>
                         <li><a href="/fee-list" class="footer-link">料金表</a></li>
                     </ul>
