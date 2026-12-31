@@ -615,7 +615,7 @@ function render(){
     var arr = Object.keys(GROUPS).map(function(k){ return {k:k, v:st.scores[k]||0}; });
     arr.sort(function(a,b){ return b.v - a.v; });
     if(arr[0].v === 0){
-      track('shindan_complete', {result_top:'（傾向なし）'});
+      track('shindan_complete');
       app.innerHTML =
         '<div class="sd-world sd-fade">' +
         '<p style="font-size:12px;color:#E5007F;font-weight:bold;margin-bottom:8px;">診断結果</p>' +
@@ -628,7 +628,7 @@ function render(){
     } else {
       var t1 = arr[0], t2 = arr[1];
       var g1 = GROUPS[t1.k], g2 = GROUPS[t2.k];
-      track('shindan_complete', {result_top: g1.name, result_second: g2.name});
+      track('shindan_complete');
       var shareText = encodeURIComponent('大阪公立大学の学部・学科診断、私の第1候補は「' + g1.name + '」でした');
       var shareUrl = encodeURIComponent('https://oubijuku-omu.com/shindan?via=share');
       function card(t, rank){
@@ -664,7 +664,7 @@ function render(){
       var cardBtn = document.getElementById('shindan-card');
       if(cardBtn){
         cardBtn.addEventListener('click', function(){
-          track('shindan_card', {result_top: g1.name});
+          track('shindan_card');
           var cv = document.createElement('canvas');
           cv.width = 1080; cv.height = 1080;
           var ctx = cv.getContext('2d');
@@ -790,13 +790,13 @@ function render(){
 }
 app.addEventListener('click', function(e){
   var f = e.target.closest('[data-shindan-faculty]');
-  if(f){ track('shindan_faculty_click', {faculty: f.getAttribute('data-shindan-faculty')}); }
+  if(f){ track('shindan_faculty_click'); }
   var a2 = e.target.closest('[data-shindan-article]');
-  if(a2){ track('shindan_article_click', {article: a2.getAttribute('data-shindan-article')}); }
+  if(a2){ track('shindan_article_click'); }
   var l = e.target.closest('[data-shindan-line]');
   if(l){ track('shindan_line_click'); track('line_click', {source: 'shindan'}); }
   var sd = e.target.closest('[data-shindan-soudan]');
-  if(sd){ track('shindan_soudan_click', {result_top: sd.getAttribute('data-shindan-soudan')}); }
+  if(sd){ track('shindan_soudan_click'); }
 });
 render();
 })();
