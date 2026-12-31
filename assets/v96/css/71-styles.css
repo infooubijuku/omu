@@ -1,0 +1,26 @@
+
+#school .routes79 #pass77 .discount80{white-space:nowrap;display:inline-block}
+#school .routes79 #pass77 summary>span{display:inline-block;min-width:0;flex:1;line-break:strict;overflow-wrap:anywhere}
+#school .routes79 .plan80{display:block;color:#243f57;font-weight:550;margin-bottom:.26rem}
+#school #grad79 .action80{font-size:.9rem;font-weight:500;display:inline-block;vertical-align:baseline;color:#485f71;line-height:1.28;padding-left:.7rem;text-decoration:none}
+#school #grad79 p{font-family:var(--sans76);letter-spacing:0;line-height:1.8}
+#return80{width:100%;display:block;color:#135a61;background:#f0f7f7;border:0;border-top:1px solid #dbe8eb;border-bottom:1px solid #c5d9db;min-height:44px;cursor:pointer;font:600 .96rem/1.45 var(--sans76);letter-spacing:.01em;padding:0}
+#return80[hidden]{display:none!important}
+#return80>span{width:min(92%,1020px);margin:auto;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#return80>span::after{content:'';width:14px;height:14px;margin-right:5px;background:linear-gradient(45deg,transparent 44%,currentColor 45% 55%,transparent 56%),linear-gradient(135deg,transparent 44%,currentColor 45% 55%,transparent 56%)}
+#return80:hover,#return80:focus-visible{color:#8e1644;background:#fff1f5}
+#return80:focus-visible{outline:2px solid #94234d;outline-offset:-3px}
+@media(max-width:600px){
+ #school.oubi76 .routes79 #pass77 summary{padding-inline:7px;letter-spacing:0}
+ #school.oubi76 .routes79 #pass77 summary .discount80{font-size:inherit}
+ #school #grad79 .action80{font-size:.875rem}
+ #school.oubi76 .routes79 #grad79 p{font-size:.97rem}
+ #return80>span{width:90%}
+}
+@media(max-width:370px){
+ #school.oubi76 .routes79 #pass77 summary>span{text-wrap:balance}
+ #school.oubi76 .routes79 #pass77 .discount80{display:block}
+}
+@media print{#return80{display:none!important}}
+body:not(:has(#school:target,#school :target)) header.sitebar .nav76{display:none!important}
+

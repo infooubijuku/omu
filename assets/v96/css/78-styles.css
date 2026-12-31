@@ -1,0 +1,15 @@
+
+#gradConsult53 .draft86 #gradRates88{
+ color:#315462;font-size:.91rem;line-height:1.6;margin:.32rem 0 0;text-align:left;
+ letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere;
+}
+#gradConsult53 .draft86 .paper86 .part87{letter-spacing:0}
+#gradConsult53 .draft86 textarea::placeholder{color:#546977;opacity:1}
+#consult #reply88{display:none}
+#consult .quoted87 #proceed86:not([hidden])+#reply88{
+ display:block;order:-1;flex:0 0 100%;margin:0 auto;text-align:center;color:#435a6b;
+ font-size:.9rem;line-height:1.65;text-wrap:balance;letter-spacing:0;
+}
+#consult .quoted87 .buttons86:not(.done87) #proceed86:not([hidden]){order:-1;width:100%}
+#consult .quoted87 .buttons86:not(.done87):has(#proceed86:not([hidden])) .notice86{order:-2}
+@media(max-width:660px){#consult .quoted87 #proceed86:not([hidden])+#reply88{font-size:.875rem}}
