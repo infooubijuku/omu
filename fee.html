@@ -50,20 +50,18 @@
     <meta name="twitter:image:alt" content="大阪公立大学専門 桜灯塾｜天王寺の個別指導塾">
 
     <!-- Google検索向け構造化データ（JSON-LD） -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "料金の考え方｜桜灯塾",
-      "description": "大阪公立大学専門・桜灯塾の料金と考え方。通い放題・集団個別・マンツーマンと桜灯塾ONLINEの料金をすべて公開。教室とオンラインの併用は追加料金なし。",
-      "url": "https://oubijuku-omu.com/fee",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": "桜灯塾｜大阪公立大学専門",
-        "url": "https://oubijuku-omu.com"
-      }
-    }
-    </script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "料金の考え方｜桜灯塾",
+  "description": "大阪公立大学専門・桜灯塾の料金と考え方。通い放題・集団個別・マンツーマンと桜灯塾ONLINEの料金をすべて公開。教室とオンラインの併用は追加料金なし。",
+  "url": "https://oubijuku-omu.com/fee",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "桜灯塾｜大阪公立大学専門",
+    "url": "https://oubijuku-omu.com"
+  }
+}</script>
     <title>料金の考え方｜大阪公立大学専門 桜灯塾</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -185,7 +183,19 @@
             max-height: 500px;
         }
     </style>
-</head>
+<style>
+.omu-extra{max-width:810px;margin:0 auto;padding:clamp(22px,4vw,44px) clamp(16px,4vw,36px);line-height:1.9;letter-spacing:.015em;color:#142e4c;overflow-wrap:anywhere}
+.omu-extra h1,.omu-extra h2{font-weight:700;line-height:1.48;text-wrap:balance}
+.omu-extra h1{font-size:clamp(1.55rem,4vw,2.15rem);margin:8px 0 16px}
+.omu-extra h2{font-size:clamp(1.19rem,3vw,1.45rem);margin:28px 0 12px}
+.omu-extra h2:first-child{margin-top:0}.omu-extra p{margin:10px 0 16px}
+.omu-extra table{border-collapse:collapse;width:100%;margin:18px 0 12px;font-size:clamp(.8rem,3.6vw,1rem);font-variant-numeric:tabular-nums}
+.omu-extra th,.omu-extra td{padding:10px 3px;text-align:center;border:1px solid #c4d2de;line-height:1.6}
+.omu-extra th{background:#f4f8fb}.omu-extra thead th{background:#183450;color:white}.omu-extra strong{color:#a51d50}
+.omu-extra a{color:#a82052;font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.omu-extra summary{cursor:pointer;font-weight:700;padding:12px 0}.omu-extra details{border-block:1px solid #d6dfe7;margin:18px 0}
+.omu-extra .omu-next{display:block;text-align:center;background:#b9225a;color:white;border-radius:10px;padding:12px;margin-top:22px;text-decoration:none}
+</style></head>
 <body class="bg-white">
 
     <!-- ナビゲーションヘッダー -->
@@ -288,7 +298,7 @@
 
             <section class="mb-10">
                 <h2 class="text-xl md:text-2xl font-bold mb-4 text-omu-dark text-center">指導コースと受講方法</h2>
-                <p class="text-sm text-gray-600 text-center mb-8">指導コース（何を受けるか）と受講方法（どう受けるか）は、別々に選べます。料金はすべて税込です。</p>
+                <p class="text-sm text-gray-600 text-center mb-8">現役生の通塾・高校生のONLINE・浪人生の通塾から選べます。料金はすべて税込です。<br><a class="text-omu-pink font-bold" href="/#costs">学年別の料金</a>　<a class="text-omu-pink font-bold" href="#ronin-price">浪人生</a>　<a class="text-omu-pink font-bold" href="/online">ONLINE</a></p>
                 <div class="grid gap-6 md:grid-cols-3">
                     <div class="bg-white border-2 border-omu-pink p-6 shadow-sm">
                         <h3 class="font-bold text-lg mb-1 text-omu-dark">通い放題コース <span class="text-xs bg-omu-pink text-white px-2 py-0.5 ml-1">おすすめ</span> <span class="text-xs text-omu-pink border border-omu-pink px-2 py-0.5 ml-1">通塾</span></h3>
@@ -299,13 +309,13 @@
                     <div class="bg-white border border-gray-200 border-t-2 border-t-omu-pink p-6 shadow-sm">
                         <h3 class="font-bold text-lg mb-1 text-omu-dark">通常コース <span class="text-xs text-omu-pink border border-omu-pink px-2 py-0.5 ml-1">通塾</span></h3>
                         <p class="text-xs text-gray-500 leading-relaxed mb-3">週の回数を決めて通う形。わからない問題を定期的に教えてほしい人、部活と両立したい人に。</p>
-                        <p class="text-sm mb-3">集団個別 週2回・2科目まで <span class="font-bold text-omu-pink">50,750円〜</span>／月</p>
+                        <p class="text-sm mb-3">集団個別 週２回・各120分（施設費2,750円込みの例） <span class="font-bold text-omu-pink">50,750円〜</span>／月</p>
                         <a href="#courses" class="text-sm text-omu-pink font-bold">詳しく見る ↓</a>
                     </div>
                     <div class="bg-white border border-gray-200 border-t-2 border-t-omu-pink p-6 shadow-sm">
                         <h3 class="font-bold text-lg mb-1 text-omu-dark">桜灯塾ONLINE <span class="text-xs text-omu-pink border border-omu-pink px-2 py-0.5 ml-1">オンライン</span></h3>
-                        <p class="text-xs text-gray-500 leading-relaxed mb-3">天王寺の教室から配信。遠方で通えない人に。オンライン自習室も使えます。</p>
-                        <p class="text-sm mb-3">週2回 <span class="font-bold text-omu-pink">85,800円〜</span>／月（高1・高2）</p>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-3">全国の高校生向け。個別指導は高１・高２が120分、高３が150分。全学年で授業外に小テスト30分。</p>
+                        <p class="text-sm mb-3">週２回　高１・高２は月85,800円～、高３は月118,000円～</p>
                         <a href="/online" class="text-sm text-omu-pink font-bold">桜灯塾ONLINEのページへ →</a>
                     </div>
                 </div>
@@ -316,7 +326,7 @@
                 <div class="bg-white border-2 border-omu-pink rounded-sm shadow-sm">
                     <div class="p-8 md:p-12">
                         <p class="inline-block bg-omu-pink text-white text-xs font-bold px-3 py-1 tracking-widest mb-4">おすすめ</p>
-                        <h2 class="text-2xl md:text-3xl font-bold mb-4 tracking-widest text-omu-dark">通い放題コース（講師1：生徒6）</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold mb-4 tracking-widest text-omu-dark">通い放題コース（講師１人に生徒６人まで）</h2>
                         <div class="my-8">
                             <span class="text-4xl md:text-5xl font-bold text-omu-pink">59,500</span>
                             <span class="text-xl md:text-2xl font-bold text-omu-pink">円</span>
@@ -345,7 +355,7 @@
                                 <p class="text-xs text-gray-500">自宅からでも教室と同じ環境で学習できます。</p>
                             </div>
                         </div>
-                        <p class="text-xs text-gray-400">※日曜日のご利用はオプション料金が別途発生します。詳細はお問い合わせください。<br>※自習室をいつでも利用できるのは、通い放題コース限定です。<br>※通い放題コースは天王寺教室への通塾専用です。桜灯塾ONLINEには通い放題コースはありません。<br>※浪人生が桜灯塾のみで浪人する場合は、施設費 月額55,000円が必要です。</p>
+                        <p class="text-xs text-gray-400">※日曜日のご利用はオプション料金が別途発生します。詳細はお問い合わせください。<br>※現役生の自習室利用は通い放題コースが対象です。<br>※通い放題コースは天王寺教室への通塾専用です。桜灯塾ONLINEには通い放題コースはありません。<br>※浪人生は<a href="/#grad43">週６回の集団個別と固定席の利用</a>が必須です。</p>
                     </div>
                 </div>
             </section>
@@ -362,7 +372,7 @@
                     <div class="p-8 bg-omu-light border-t-2 border-omu-pink text-center">
                         <div class="text-4xl font-bold text-omu-pink mb-3">¥</div>
                         <h3 class="font-bold mb-3 text-omu-dark">明朗な月謝制</h3>
-                        <p class="text-xs text-gray-600 leading-relaxed">管理費・講習代などの追加費用はありません。教材費のみ、実費をいただきます。月額のみのシンプルな料金体系で<br class="sm:hidden">安心して継続いただけます。</p>
+                        <p class="text-xs text-gray-600 leading-relaxed">季節講習の追加費用はありません。入会金と有料体験、教材費実費が別途必要です。通塾の施設費と浪人生の固定席の設備費もご確認ください。</p>
                     </div>
                     <div class="p-8 bg-omu-light border-t-2 border-omu-pink text-center">
                         <div class="text-4xl font-bold text-omu-pink mb-3">365</div>
@@ -376,7 +386,7 @@
             <section class="mb-10">
                 <h2 id="courses" class="text-xl md:text-2xl font-bold mb-4 text-omu-dark">その他のコース・料金</h2>
                 <p class="text-sm text-gray-600 mb-8">マンツーマンは、基本のコースに足す追加オプションです。単発でも、定期コースでも追加できます。</p>
-                <div class="grid gap-6 md:grid-cols-2"><div class="bg-white border border-gray-200 border-t-2 border-t-omu-pink p-6 md:p-8 shadow-sm"><h3 class="font-bold text-lg mb-3 text-omu-dark">集団個別（講師1：生徒3）</h3><div class="text-sm leading-loose mb-3">1時間あたり<br>中1〜高2 <span class="font-bold text-omu-pink">3,000円</span>／中3・高3 <span class="font-bold text-omu-pink">3,500円</span></div><p class="text-xs text-gray-500 leading-relaxed">講師1名対生徒3名まで。週1回2時間から。通い放題コースとの併用で、授業料が20％割引になります。</p></div><div class="bg-white border border-gray-200 border-t-2 border-t-omu-pink p-6 md:p-8 shadow-sm"><h3 class="font-bold text-lg mb-3 text-omu-dark">マンツーマン（学生講師）</h3><div class="text-sm leading-loose mb-3">1時間あたり<br>中学生・高3・浪人生 <span class="font-bold text-omu-pink">8,800円</span>／高1・高2 <span class="font-bold text-omu-pink">7,700円</span></div><p class="text-xs text-gray-500 leading-relaxed">学生講師による1対1の個別指導です。</p></div><div class="bg-white border border-gray-200 border-t-2 border-t-omu-pink p-6 md:p-8 shadow-sm md:col-span-2"><h3 class="font-bold text-lg mb-3 text-omu-dark">マンツーマン定期コース（学生講師）</h3><div class="text-sm leading-loose mb-3">週1回（1回2時間）月額<br>中学生・高3・浪人生 <span class="font-bold text-omu-pink">70,400円</span>／高1・高2 <span class="font-bold text-omu-pink">61,600円</span><br>週2回（1回2時間）月額<br>中学生・高3・浪人生 <span class="font-bold text-omu-pink">140,800円</span>／高1・高2 <span class="font-bold text-omu-pink">123,200円</span></div><p class="text-xs text-gray-500 leading-relaxed">「費用がかかっても、自分のためだけに見てほしい」という要望に応える定期コースです。月4回（週1回）／月8回（週2回）で計算しています。</p></div><div class="bg-white border border-gray-200 border-t-2 border-t-omu-pink p-6 md:p-8 shadow-sm"><h3 class="font-bold text-lg mb-3 text-omu-dark">マンツーマン（プロ講師）</h3><div class="text-sm leading-loose mb-3">1時間あたり<br>高1・高2 <span class="font-bold text-omu-pink">11,000円</span>／高3 <span class="font-bold text-omu-pink">13,200円</span></div><p class="text-xs text-gray-500 leading-relaxed">プロ講師による1対1の個別指導です。</p></div></div>
+                <div class="grid gap-6 md:grid-cols-2"><div class="bg-white border border-gray-200 border-t-2 border-t-omu-pink p-6 md:p-8 shadow-sm"><h3 class="font-bold text-lg mb-3 text-omu-dark">集団個別（講師1：生徒3）</h3><div class="text-sm leading-loose mb-3">1時間あたり<br>中1・中2・高1・高2 <span class="font-bold text-omu-pink">3,000円</span>／中3・高3 <span class="font-bold text-omu-pink">3,500円</span></div><p class="text-xs text-gray-500 leading-relaxed">講師1名対生徒3名まで。週1回2時間から。通い放題コースとの併用で、授業料が20％割引になります。</p></div><div class="bg-white border border-gray-200 border-t-2 border-t-omu-pink p-6 md:p-8 shadow-sm"><h3 class="font-bold text-lg mb-3 text-omu-dark">マンツーマン（学生講師）</h3><div class="text-sm leading-loose mb-3">1時間あたり<br>中学生・高3 <span class="font-bold text-omu-pink">8,800円</span>／高1・高2 <span class="font-bold text-omu-pink">7,700円</span></div><p class="text-xs text-gray-500 leading-relaxed">学生講師による１対１の個別指導です。浪人生のマンツーマンの時間単価は高３と同額です。</p></div><div class="bg-white border border-gray-200 border-t-2 border-t-omu-pink p-6 md:p-8 shadow-sm md:col-span-2"><h3 class="font-bold text-lg mb-3 text-omu-dark">マンツーマン定期コース（学生講師）</h3><div class="text-sm leading-loose mb-3">週1回（1回2時間）月額<br>中学生・高3 <span class="font-bold text-omu-pink">70,400円</span>／高1・高2 <span class="font-bold text-omu-pink">61,600円</span><br>週2回（1回2時間）月額<br>中学生・高3 <span class="font-bold text-omu-pink">140,800円</span>／高1・高2 <span class="font-bold text-omu-pink">123,200円</span></div><p class="text-xs text-gray-500 leading-relaxed">表示は授業料です。施設費（月2,200～3,300円）と教材費実費が別途必要です。月4回（週1回）／月8回（週2回）で計算しています。</p></div><div class="bg-white border border-gray-200 border-t-2 border-t-omu-pink p-6 md:p-8 shadow-sm"><h3 class="font-bold text-lg mb-3 text-omu-dark">マンツーマン（プロ講師）</h3><div class="text-sm leading-loose mb-3">1時間あたり<br>高1・高2 <span class="font-bold text-omu-pink">11,000円</span>／高3 <span class="font-bold text-omu-pink">13,200円</span></div><p class="text-xs text-gray-500 leading-relaxed">プロ講師による1対1の個別指導です。</p></div></div>
                 <div class="mt-8 bg-white border border-gray-200 p-6 md:p-8 shadow-sm text-left">
                     <h3 class="font-bold text-lg mb-3 text-omu-dark">マンツーマンのプロ講師</h3>
                     <p class="text-sm text-gray-600 leading-loose mb-5">マンツーマン（プロ講師）は、英語と数学の専門講師が担当します。</p>
@@ -392,9 +402,9 @@
                 </div>
                 </div>
                 <ul class="text-xs text-gray-500 leading-relaxed mt-6 space-y-1">
-                    <li>※入会金は中学生 22,000円／高校生 27,500円（税込）です。</li>
+                    <li>※通い放題・集団個別・マンツーマンの３コースとも、授業外の小テスト、Zoom自習室、保護者面談があります。</li><li>※入会金は中学生 22,000円／高校生・浪人生 27,500円（税込）です。</li>
                     <li>※施設費は月額2,200円〜3,300円です（通い放題コースは不要です）。教材費は実費です。</li>
-                    <li>※体験授業は1回120分です。無料1回のあと有料3回（集団個別 16,500円／マンツーマン 33,000円・税込）を受けていただきます。有料体験は入塾前の必須です。講師との相性と、最初の学習計画を、双方で確かめるための期間です。</li>
+                    <li>※体験授業は1回120分です。無料1回のあと有料3回（通い放題・集団個別・ONLINE 16,500円／マンツーマン 33,000円・税込）を受けていただきます。入塾前の有料体験は必須で、通い放題の体験は集団個別で行います。講師との相性と、最初の学習計画を、双方で確かめるための期間です。</li>
                 </ul>
                 <div class="mt-10 text-left" id="study-style">
                     <h3 class="font-bold text-lg mb-3 text-omu-dark">受講方法は3通りあります</h3>
@@ -410,14 +420,14 @@
                                 </tr>
                             </thead>
                             <tbody class="font-medium">
-                                <tr class="border-b border-gray-100"><td class="py-3 px-4 font-bold">対象</td><td class="py-3 px-4">通塾圏内の生徒</td><td class="py-3 px-4">すべての通塾コースの生徒（例：部活動で帰宅が遅くなる日がある生徒）</td><td class="py-3 px-4">全国の大阪公立大学志望者</td></tr>
-                                <tr class="border-b border-gray-100"><td class="py-3 px-4 font-bold">受講方法</td><td class="py-3 px-4">天王寺の教室で授業・自習</td><td class="py-3 px-4">授業・自習を、その日の都合で教室かオンラインか選べる</td><td class="py-3 px-4">オンライン専門。月1回の日曜スクーリングは天王寺</td></tr>
+                                <tr class="border-b border-gray-100"><td class="py-3 px-4 font-bold">対象</td><td class="py-3 px-4">通塾圏内の生徒</td><td class="py-3 px-4">すべての通塾コースの生徒（例：部活動で帰宅が遅くなる日がある生徒）</td><td class="py-3 px-4">大阪公立大学を目指す全国の高校生</td></tr>
+                                <tr class="border-b border-gray-100"><td class="py-3 px-4 font-bold">受講方法</td><td class="py-3 px-4">天王寺教室で授業。自習室の利用はコースによります</td><td class="py-3 px-4">通常授業・自習に自宅からオンラインで参加できます</td><td class="py-3 px-4">オンライン専門。全学年でZoom自習室と回数無制限のLINE質問を利用できます。月１回のスクーリングは、天王寺教室と自宅のどちらからでも参加できます。</td></tr>
                                 <tr class="border-b border-gray-100"><td class="py-3 px-4 font-bold">条件</td><td class="py-3 px-4">各コースの条件どおり</td><td class="py-3 px-4">事前に連絡すること</td><td class="py-3 px-4">各コースの条件どおり</td></tr>
                                 <tr class="border-b border-gray-100"><td class="py-3 px-4 font-bold">料金</td><td class="py-3 px-4">各コースの料金どおり</td><td class="py-3 px-4"><span class="font-bold text-omu-pink">追加料金なし</span>（通塾コースの料金のまま）</td><td class="py-3 px-4">ONLINEの料金表どおり</td></tr>
                             </tbody>
                         </table>
                     </div>
-                    <p class="text-xs text-gray-500 leading-relaxed mt-4">※自習室の利用条件はコースにより異なります。自習室（8:00〜23:00）を利用できるのは通い放題コースで、日曜日の利用はオプション加入時です。他のコースの自習室の利用条件は各コースの案内のとおりです。</p>
+                    <p class="text-xs text-gray-500 leading-relaxed mt-4">※現役生で教室の自習室（8:00〜23:00）を利用できるのは通い放題コースで、日曜日の利用はオプション加入時です。他のコースの自習室の利用条件は各コースの案内のとおりです。</p>
                 </div>
             </section>
 
@@ -451,21 +461,21 @@
                         <ul class="text-sm leading-loose mb-4">
                             <li>集団個別 週2回・1回2.5時間</li>
                             <li>中3・高3：月額 <span class="font-bold text-omu-pink">72,750円</span></li>
-                            <li>中1〜高2：月額 <span class="font-bold text-omu-pink">62,750円</span></li>
+                            <li>中1・中2・高1・高2：月額 <span class="font-bold text-omu-pink">62,750円</span></li>
                         </ul>
-                        <p class="text-xs text-gray-500">授業料に施設費 2,750円を含みます</p>
+                        <p class="text-xs text-gray-500">施設費を2,750円として計算した月謝例です</p>
                     </div>
                     <div class="p-8 bg-white border border-gray-200 border-t-2 border-t-omu-pink">
                         <h3 class="font-bold mb-4 text-omu-dark">通常コースのみ（2科目まで）</h3>
                         <ul class="text-sm leading-loose mb-4">
                             <li>集団個別 週2回・1回2時間</li>
                             <li>中3・高3：月額 <span class="font-bold text-omu-pink">58,750円</span></li>
-                            <li>中1〜高2：月額 <span class="font-bold text-omu-pink">50,750円</span></li>
+                            <li>中1・中2・高1・高2：月額 <span class="font-bold text-omu-pink">50,750円</span></li>
                         </ul>
-                        <p class="text-xs text-gray-500">授業料に施設費 2,750円を含みます</p>
+                        <p class="text-xs text-gray-500">施設費を2,750円として計算した月謝例です</p>
                     </div>
                 </div>
-                <p class="text-xs text-gray-500 leading-relaxed mt-6">※集団個別は通い放題特典（授業料20％割引）適用後の金額です。<br>高校3年生の通い放題コースは、高2の2月以降の加算を含みます。<br>通い放題コースがベースの場合は施設費は不要で、通常コースのみのモデルケースは施設費を含めた月額です。<br>いずれのケースも、別途、入会金と教材費（実費）がかかります。</p>
+                <p class="text-xs text-gray-500 leading-relaxed mt-6">※集団個別は通い放題特典（授業料20％割引）適用後の金額です。<br>通い放題は私立中１～高２が月59,500円～、高３が月69,500円～です。<br>通い放題コースがベースの場合は施設費は不要で、通常コースのみのモデルケースは施設費を含めた月額です。<br>別途、入会金と必須の有料体験３回分、教材費（実費）がかかります。</p>
             </section>
 
             <!-- 料金の考え方 -->
@@ -478,7 +488,7 @@
                     </div>
                     <div class="border-b border-gray-200 pb-6">
                         <p class="font-bold text-omu-dark mb-2">Q. 入会金はかかりますか？</p>
-                        <p>入会金は中学生22,000円（税込）、高校生27,500円（税込）を頂戴しております。</p>
+                        <p>入会金は中学生22,000円（税込）、高校生・浪人生27,500円（税込）を頂戴しております。</p>
                     </div>
                     <div class="border-b border-gray-200 pb-6">
                         <p class="font-bold text-omu-dark mb-2">Q. 日曜日のオプションはいくらですか？</p>
@@ -489,7 +499,7 @@
             </section>
 
         </div>
-    </main>
+    <section class="omu-extra" id="ronin-price"><h2>浪人生の通塾料金</h2><p>浪人生は週６回の集団個別と朝からの固定席利用が必須です。設備費は月55,000円で、通常の施設費（月2,200～3,300円）もかかります。</p><p>医学部・獣医学部は週６回・１回３時間で月額309,200～310,300円。その他の学部は週６回・１回２時間から、月額225,200円～です。直近の模試判定で時間を決めます。</p><p>月４週、設備費・通常の施設費込み。入会金27,500円、有料体験３回計16,500円、教材費実費は別途です。</p><a href="/#grad43">４月～翌２月の費用と一日の流れを見る →</a></section></main>
 
     <!-- リッチフッター：ピンク背景で全項目を表示 -->
     <!-- 共通CTA -->
@@ -509,7 +519,7 @@
         <div class="max-w-4xl mx-auto px-5 md:px-4">
             <div class="p-6 md:p-12 bg-white border-2 border-omu-pink rounded-sm text-center">
                 <h2 class="text-lg md:text-2xl lg:text-3xl font-bold mb-6 text-omu-dark leading-snug">大阪公立大学合格への<br class="sm:hidden">第一歩を、<br>私たちと共に踏み出しませんか。</h2>
-                <p class="text-sm text-gray-600 mb-8">お問い合わせは<strong>電話・フォーム・LINE</strong>で受付中。<br class="sm:hidden">天王寺駅北口より徒歩5分。</p>
+                <p class="text-sm text-gray-600 mb-8">入塾前のご相談は<strong>保護者の方から</strong>承ります。<br class="sm:hidden">天王寺駅北口より徒歩5分。</p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="/contact" class="flex items-center justify-center gap-2 bg-omu-pink text-white font-bold py-5 px-8 md:px-12 rounded-sm shadow-lg cta-button text-sm tracking-widest w-full sm:w-auto">
                     <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
