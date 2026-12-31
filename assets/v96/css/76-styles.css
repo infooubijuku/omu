@@ -1,0 +1,106 @@
+
+/* 第88案　保護者の無料相談 */
+:is(#consult,#gradConsult53) [hidden]{display:none!important}
+:is(#consult,#gradConsult53).consult86 .col{width:min(91%,42rem);max-width:none;padding:12px 0 3rem;margin-inline:auto;letter-spacing:.01em}
+.consult86 .col .return16row{margin:0 0 .5rem;display:flex;justify-content:space-between;flex-wrap:wrap}
+.consult86 .col .return16row a{font-size:.91rem;color:#285269;display:inline-flex;align-items:center;min-height:44px;margin:0;text-decoration:underline;text-underline-offset:4px}
+:is(#consult,#gradConsult53) .welcome86{text-align:center;max-width:none;margin:.75rem 0 1.7rem}
+:is(#consult,#gradConsult53) .welcome86 h1{font:650 clamp(1.4rem,3.3vw,2rem)/1.5 var(--min11,var(--serif));color:#14364d;margin:0 0 1.1rem;letter-spacing:.035em;text-wrap:balance}
+:is(#consult,#gradConsult53) .welcome86 .question86{font:650 clamp(1.08rem,2vw,1.34rem)/1.65 var(--min11,var(--serif));letter-spacing:.02em;color:#a0134a;margin:0 auto .55rem;text-wrap:balance}
+.consult86 .question86 span{display:inline-block;max-width:100%}
+:is(#consult,#gradConsult53) .welcome86 .note86{margin:0 auto;color:#223c51;font-size:1.02rem;letter-spacing:0;text-align:center;line-height:1.85;text-wrap:balance}
+.consult86 .leadLine86{margin:1.45rem auto 0}
+:is(#consult,#gradConsult53,#school #trial76) a.mainLine86{display:flex;align-items:center;justify-content:center;width:min(100%,24rem);background:#0b6555;color:white;gap:.6em;padding:.78em .6em;min-height:56px;border:1px solid #0b6555;font-weight:680;letter-spacing:.035em;line-height:1.5;text-decoration:none;font-size:1.12rem;box-sizing:border-box;margin:0 auto;border-radius:6px;transition:background .15s}
+:is(#consult,#gradConsult53,#school #trial76) a.mainLine86:hover{background:#084f44}
+.mainLine86 svg,.copy86 svg{width:1.28em;height:1.28em;stroke:currentColor;fill:none;stroke-width:1.6;flex:none}
+:is(#consult,#gradConsult53) .leadLine86 p{font-size:.9rem;letter-spacing:0;color:#435a6b;margin:.6rem auto 0;line-height:1.65;text-wrap:balance}
+:is(#consult,#gradConsult53) .col :is(.faq86 details,details.write86){padding:0;background:none;border:0;border-bottom:1px solid #d9e0e2;margin:0;border-radius:0}
+:is(#consult,#gradConsult53) .col details.write86{border-top:1px solid #d6e0e1;background:#f2f7f7}
+:is(#consult,#gradConsult53) .col :is(.faq86,.write86) summary{font-size:1rem;letter-spacing:.016em;color:#203d50;line-height:1.5;list-style:none;min-height:55px;display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin:0;padding:.75rem .86rem;font-weight:620;cursor:pointer;box-sizing:border-box}
+.consult86 summary::-webkit-details-marker{display:none}
+:is(#consult,#gradConsult53) .col details.write86 summary{color:#165652;font-size:1.035rem}
+:is(#consult,#gradConsult53) .col :is(.faq86,.write86) summary:before{display:none}
+:is(#consult,#gradConsult53) .col :is(.faq86,.write86) summary:after{content:'＋';display:block;position:static;font:normal 1.2rem/1 sans-serif;color:#aa1451;transform:none;flex:none;background:none;width:auto;height:auto}
+:is(#consult,#gradConsult53) .col :is(.faq86 details,.write86)[open]>summary:after{content:'−';transform:none}
+.consult86 .col .draft86{padding:0 1rem .95rem;text-align:left}
+.consult86 .draft86 .choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(8.5rem,32%);gap:.75rem;margin:0}
+.consult86 .draft86 .choices.alone83{grid-template-columns:1fr}
+:is(#consult,#gradConsult53) .draft86 label{display:block;font-size:.9rem;font-weight:610;color:#284155;line-height:1.5;letter-spacing:0}
+:is(#consult,#gradConsult53) .draft86 select{display:block;appearance:none;box-sizing:border-box;width:100%;font:inherit;font-size:1rem;font-weight:normal;padding:.52rem 1.6rem .52rem .63rem;border:1px solid #bacbd1;border-radius:4px;min-height:44px;background:white url("../img/image-04-463f7b20.svg") no-repeat right .55rem center/.79rem .56rem;margin:.25rem 0 0;color:#19374c;line-height:1.4}
+.consult86 .paper86{background:white;border:1px solid #bacbd1;border-radius:5px;margin:.72rem 0 .6rem;padding:.67rem .85rem;text-align:left}
+.consult86 .paper86:focus-within{outline:2px solid #197565;outline-offset:1px}
+:is(#gradConsult53,#consult) .draft86 .preface86{font-size:.96rem;line-height:1.65;color:#165653;padding:0 0 .44rem;border-bottom:1px solid #d8e4e4;margin:0 0 .44rem;text-align:left}
+:is(#gradConsult53,#consult) .draft86 textarea{display:block;color:#183749;background:white;font:inherit;font-size:1rem;line-height:1.65;letter-spacing:0;width:100%;height:auto;min-height:3.3em;padding:0;margin:0;border:none;outline:0;border-radius:0;resize:vertical;box-sizing:border-box}
+.consult86 .buttons86{display:flex;align-items:center;gap:.45rem .75rem;flex-wrap:wrap}
+.consult86 .buttons86 :is(button,a){min-height:44px;font-size:.95rem;border:0;padding:.52rem .85rem;cursor:pointer;font-weight:630;display:inline-flex;align-items:center;justify-content:center;gap:.44rem;line-height:1.4;box-sizing:border-box}
+.consult86 .buttons86 .copy86{background:#1d4157;color:white;border-radius:4px}
+.consult86 .buttons86 .copy86:disabled{opacity:.55;cursor:default}
+.consult86 .buttons86 .proceed86{background:#0b6555;color:white;border-radius:4px;text-decoration:none}
+.consult86 .buttons86 .reset86,.consult86 .switch86 button{font-weight:500;font-size:.915rem;background:none;color:#1b555e;border:none;padding:.35rem 0;cursor:pointer;line-height:1.5;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+:is(#consult,#gradConsult53) .col .draft86 .notice86{font-size:.885rem;line-height:1.6;letter-spacing:0;color:#42596b;margin:.4rem 0 0}
+#consult .draft86 #estimate85{margin:.36rem 0 -.42rem}
+:is(#consult,#gradConsult53) .col .trialNote86{font-size:.93rem;line-height:1.65;letter-spacing:0;margin:1.6rem .86rem .55rem;text-wrap:pretty;color:#465c6a}
+.consult86 .faq86{border-top:1px solid #d9e0e2}
+.consult86 .faq86 details>div{padding:0 .86rem 1rem}
+.consult86 .col .faq86 details p{margin:.1rem 0;line-height:1.8;font-size:1rem}
+.consult86 .faq86 details a{display:inline-block;font-size:.965rem;line-height:1.6;text-decoration:underline;text-underline-offset:4px;padding:.7rem 0;color:#135557}
+.consult86 .faq86 dl{margin:.65rem 0;font-size:.95rem;line-height:1.6}
+.consult86 .faq86 dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.12rem .6rem;padding:.45rem 0}
+.consult86 .faq86 dd{margin:0 0 0 auto;color:#9a1748;font-weight:650}
+.consult86 .switch86{margin:1rem 0 0;text-align:center}
+.consult86 :is(button,summary,a,select):focus-visible,#trial76 a:focus-visible{outline:3px solid #a1124c;outline-offset:3px}
+#school #trial76 .entry83{width:min(100%,32rem);margin:1rem auto;align-items:center;gap:.35rem}
+#school #trial76 .entry83 .parent86,#school #trial76 .trialTerms85 a{display:inline-flex;align-items:center;color:#14585e;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+#school #trial76 .entry83 .pupil83{font-size:.925rem}
+#school #trial76 .trialTerms85{font-size:.93rem;color:#465c6a;line-height:1.6;text-wrap:balance}
+@media(max-width:660px){
+ :is(#gradConsult53,#consult).consult86 .col{padding-top:2px}
+ :is(#gradConsult53,#consult) .col .return16row{margin:0}
+ :is(#gradConsult53,#consult) .welcome86{margin:.57rem auto 1.25rem}
+ :is(#gradConsult53,#consult) .welcome86 h1{margin-bottom:.8rem;letter-spacing:.02em;font-size:clamp(1.23rem,5.8vw,1.5rem)}
+ :is(#gradConsult53,#consult) .welcome86 .question86{font-size:1.075rem;letter-spacing:0;margin-bottom:.49rem}
+ :is(#gradConsult53,#consult) .welcome86 .note86{font-size:1rem;line-height:1.68}
+ :is(#gradConsult53,#consult) .welcome86 .note86 br{display:none}
+ .consult86 .leadLine86{margin-top:1rem}
+ :is(#consult,#gradConsult53,#school #trial76) a.mainLine86{width:100%;max-width:24rem;font-size:1.05rem;min-height:52px}
+ :is(#gradConsult53,#consult) .leadLine86 p{font-size:.875rem}
+ :is(#gradConsult53,#consult) .col .trialNote86{margin:1.05rem .52rem .5rem;font-size:.9rem;text-wrap:balance}
+ :is(#gradConsult53,#consult) .col :is(.faq86,.write86) summary{padding-inline:.55rem;font-size:.97rem}
+ .consult86 .col .draft86{padding:0 .58rem .8rem}
+ .consult86 .draft86 .choices{grid-template-columns:minmax(0,1fr) 6.6rem;gap:.4rem}
+ #consult .draft86 .choices label{font-size:.875rem;letter-spacing:-.02em}
+ #consult .draft86 .choices select{padding-inline:.37rem 1.25rem;background-size:.64rem;background-position:right .4rem center}
+ .consult86 .paper86{padding:.58rem .63rem}
+ .consult86 .buttons86{gap:.36rem .54rem}
+ .consult86 .buttons86 :is(button,a){font-size:.9rem;padding-inline:.61rem}
+ .consult86 .buttons86 .reset86{font-size:.875rem;padding-inline:.13rem}
+ .consult86 .faq86 details>div{padding-inline:.55rem}
+}
+@media(max-width:365px){
+ .consult86 .draft86 .choices{grid-template-columns:1fr}
+ :is(#gradConsult53,#consult) .col .welcome86 .question86{font-size:1.04rem}
+ #school #trial76 .entry83 .pupil83{font-size:.875rem}
+}
+
+#consult .col .draft86 #message{line-height:1.62;letter-spacing:0;padding:0;margin:0;font-size:1rem;min-height:3.25em}
+#consult .col .welcome86 #note83{font-size:1rem;line-height:1.74;margin:0}
+#consult .draft86 .choices:not(.alone83){grid-template-columns:minmax(0,1fr) minmax(8.5rem,32%)}
+#consult .draft86 .choices.alone83{grid-template-columns:1fr}
+:is(#gradConsult53,#consult) .col .welcome86 .note86 span,.trialNote86 span,#trial76 .trialTerms85 span{display:inline-block}
+:is(#gradConsult53,#consult) .col .welcome86 .note86 br{display:block}
+:is(#gradConsult53,#consult) .col .trialNote86{text-wrap:wrap}
+#school #trial76 .entry83 .note85{text-wrap:balance}
+#consult .draft86 #clip{background:#193f55}
+#consult .col .draft86 #msg{text-wrap:pretty}
+@media(max-width:660px){
+ #consult .draft86 .choices:not(.alone83){grid-template-columns:minmax(0,1fr) 6.65rem}
+ :is(#gradConsult53,#consult) .col .trialNote86{text-align:center}
+ :is(#gradConsult53,#consult) .col .welcome86 .note86 span{display:block}
+ :is(#gradConsult53,#consult) .col .welcome86 .note86 br{display:none}
+ #consult .col .welcome86 #note83{line-height:1.68}
+ :is(#gradConsult53,#consult) .col .welcome86 .question86{font-size:clamp(1rem,4.22vw,1.125rem)}
+}
+@media(max-width:365px){
+ #consult .draft86 .choices:not(.alone83){grid-template-columns:1fr}
+}
+

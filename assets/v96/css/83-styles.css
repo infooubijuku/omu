@@ -1,0 +1,10 @@
+
+.billbody93 .inputs94{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(142px,100%),1fr));gap:14px;margin:18px 0 12px;padding:0}
+.billbody93 .inputs94 label{display:grid;gap:6px;font-size:14px;font-weight:600;text-align:left;min-width:0}
+.billbody93 .inputs94 select{display:block;min-height:46px;width:100%;min-width:0;background:#fff;color:inherit;border:1px solid #b9c2c9;border-radius:8px;padding:7px;font-size:16px}
+#billFold93[hidden]{display:none!important}
+.detail93 .pairs93 .clock94.on94,.detail93 h2.clock94.on94{background:#f6f4ef}
+#billRows93 .pairs93 dd.long93{white-space:normal;overflow-wrap:normal;line-break:strict;font-variant-numeric:tabular-nums}
+#billRows93 bdi{white-space:nowrap}
+#billTitle93{display:block;text-wrap:balance}
+@media(max-width:356px){#billTitle93{letter-spacing:0;font-size:.825rem}#billRows93 dt>span{text-wrap:pretty}}

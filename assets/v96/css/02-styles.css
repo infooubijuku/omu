@@ -1,0 +1,11 @@
+
+#read .navigator11 nav a{white-space:nowrap;letter-spacing:0}
+@media(max-width:780px){#read .navigator11 nav{width:calc(100% - 66px);font-size:clamp(.82rem,3.6vw,1rem)}}
+@media(max-width:375px){#read #search11:before,#read #search11:after{display:none}#read #search11{padding:0 0 0 10px}#read .navigator11 nav{width:calc(100% - 47px);font-size:clamp(.78rem,3.79vw,.86rem)}}
+@media(max-width:365px){#read .navigator11 nav a[href="#admission"] span{display:none}}
+@media(max-width:345px){#read .navigator11 nav a[href="#subject"] span{display:none}#read .navigator11 nav{font-size:.84rem}}
+@media(max-width:319px){#read .navigator11 nav{flex-wrap:wrap}#read .navigator11 nav a{width:50%}}
+#family .storylink11+.storylink11{border-top:1px solid #e5e2de}
+#family .storylink11{padding:.87em 0}
+#family h2.smalltitle{margin-top:2.1em}#family h1+h2.smalltitle{margin-top:1.15em}
+#tuition .plain11,#venue .plain11{display:flex;width:fit-content}

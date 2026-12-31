@@ -1,0 +1,62 @@
+
+#fees #courses32 #grad43{font-variant-numeric:tabular-nums}
+#fees #courses32 #grad43 summary{gap:.65em;padding:.77em 0;line-height:1.56}
+#fees #courses32 #grad43 .outline52{display:flex;flex:1;min-width:0;gap:.6em 2em;align-items:center;justify-content:space-between;letter-spacing:0;line-height:1.6}
+#fees #courses32 #grad43 .lead52{display:flex;align-items:baseline;gap:.3em 1em;flex-wrap:wrap}
+#fees #courses32 #grad43 .lead52 b{font-weight:700;font-size:1.07em}
+#fees #courses32 #grad43 .lead52 span{color:var(--t32);font-weight:600;font-size:.91em}
+#fees #courses32 #grad43 .lines52{display:grid;gap:.18em;min-width:min(25em,50%);font-size:.95em}
+#fees #courses32 #grad43 .line52{display:flex;justify-content:space-between;align-items:baseline;gap:.35em .74em;flex-wrap:wrap;color:#203e54}
+#fees #courses32 #grad43 .price52{white-space:nowrap;font-size:.91em;font-weight:560}
+#fees #courses32 #grad43 .price52 b{font-size:1.23em;color:var(--rose32);font-weight:700;margin-left:.18em}
+#fees #courses32 #grad43 .gradbody44{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:clamp(1.3em,3vw,2.6em);padding:1.26em 0 1.4em}
+#fees #courses32 #grad43 .gradtext44{padding:.08em 0}
+#fees #courses32 #grad43 .head52{display:flex;align-items:baseline;flex-wrap:wrap;gap:.38em .7em;justify-content:space-between}
+#fees #courses32 #grad43 .head52 h3{font:700 clamp(1.04rem,1.9vw,1.24rem)/1.49 var(--ser32);letter-spacing:0;color:var(--nav32)}
+#fees #courses32 #grad43 .head52 span{font-weight:700;color:var(--t32);font-size:.927em}
+#fees #courses32 #grad43 .duration52{color:var(--nav32);font-size:.918em;line-height:1.79;margin:.55em 0 .86em;text-wrap:pretty}
+#fees #courses32 #grad43 .duration52 strong{color:var(--t32);white-space:nowrap}
+#fees #courses32 #grad43 #rates52{table-layout:fixed;border-collapse:collapse;width:100%;background:white;letter-spacing:0;line-height:1.45;font-size:clamp(.847rem,1.08vw,.935rem);border:1px solid #94acb9}
+#fees #courses32 #grad43 #rates52 :is(th,td){border:1px solid #bdcfd8;background:white;color:var(--nav32);font:inherit;font-weight:600;line-height:1.46;text-align:center;padding:.56em .24em;letter-spacing:0}
+#fees #courses32 #grad43 #rates52 thead th{color:white;background:#19354b;border-color:#627c8f;font-size:.95em;vertical-align:middle}
+#fees #courses32 #grad43 #rates52 th:first-child{width:29%;text-align:left;padding-left:.77em}
+#fees #courses32 #grad43 #rates52 small{display:block;color:#435e70;font-size:.88em;font-weight:500;margin:.13em 0 0}
+#fees #courses32 #grad43 #rates52 thead small{color:#e0edf2}
+#fees #courses32 #grad43 #rates52 span{display:inline-block;white-space:nowrap}
+#fees #courses32 #grad43 #rates52 tbody th{background:#f7fafb;font-size:.949em}
+#fees #courses32 #grad43 #rates52 tfoot :is(th,td){background:#f9f2f4;font-weight:700}
+#fees #courses32 #grad43 #rates52 tfoot td{color:var(--rose32);font-size:1.026em}
+#fees #courses32 #grad43 :is(#terms52,.extra52){color:#3c5767;font-size:.83em;margin-top:.68em;line-height:1.66;text-wrap:pretty}
+#fees #courses32 #grad43 .extra52 span{white-space:nowrap}
+@media(max-width:960px){
+ #fees #courses32 #grad43 .gradbody44{grid-template-columns:minmax(0,1fr);padding:.94em 0 1.23em;gap:1.04em}
+ #fees #courses32 #grad43 .gradtext44{border-top:1px solid #d1dfe4;padding:.83em 0 0}
+ #fees #courses32 #grad43 #rates52{font-size:clamp(.83rem,2.01vw,.963rem)}
+}
+@media(max-width:740px){
+ #fees #courses32 #grad43 .outline52{display:block}
+ #fees #courses32 #grad43 .lead52{column-gap:.97em}
+ #fees #courses32 #grad43 .lines52{margin-top:.29em;gap:.13em}
+ #fees #courses32 #grad43 .lines52 .line52{gap:.2em .38em}
+ #fees #courses32 #grad43 .price52 b{font-size:1.16em}
+ #fees #courses32 #grad43 summary{align-items:flex-start;gap:.52em}
+ #fees #courses32 #grad43 .gradtext44 p,#fees #courses32 #grad43 .duration52{font-size:clamp(.852rem,3.66vw,.938rem);line-height:1.71}
+ #fees #courses32 #grad43 #rates52 th:first-child{padding-left:.44em}
+ #fees #courses32 #grad43 #rates52{font-size:clamp(.78rem,3.54vw,.948rem)}
+ #fees #courses32 #grad43 #rates52 th:first-child{width:30%}
+ #fees #courses32 #grad43 #rates52 :is(th,td){padding:.53em .18em}
+ #fees #courses32 #grad43 :is(#terms52,.extra52){font-size:clamp(.79rem,3.34vw,.878rem);line-height:1.69}
+}
+@media(max-width:440px){
+ #fees #courses32 #grad43 .lines52{font-size:clamp(.765rem,3.48vw,.923rem)}
+ #fees #courses32 #grad43 .lead52 b{font-size:1.015em}
+ #fees #courses32 #grad43 .lead52 span{font-size:.875em}
+ #fees #courses32 #grad43 #rates52 tfoot span{display:block;line-height:1.38}
+ #fees #courses32 #grad43 #rates52 tfoot wbr{display:none}
+}
+@media(max-width:359px){
+ #fees #courses32 #grad43 .lines52{font-size:3.71vw}
+ #fees #courses32 #grad43 .price52 b{margin-left:0;font-size:1.1em}
+ #fees #courses32 #grad43 #rates52 th:first-child{padding-left:.26em}
+ #fees #courses32 #grad43 #rates52 small{font-size:.849em}
+}

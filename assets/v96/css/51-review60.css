@@ -1,0 +1,73 @@
+
+#fees #courses32 #grad43 .inside53{padding-top:0}
+#fees #courses32 #grad43[open]+#termClosed60{display:none}
+#fees #courses32 #termClosed60,#fees #courses32 #grad43 .term60{font-size:clamp(.876rem,1.23vw,.961rem);line-height:1.58;letter-spacing:0;text-align:right;color:#922044;font-weight:700;padding:.72em 2.16em .65em 0;margin:0}
+#fees #courses32 #grad43 .term60{margin-bottom:.55em}
+#fees #courses32 #grad43 .study58 .why58{padding:1.17em 1.29em 1.12em}
+#fees #courses32 #grad43 .study58 .why58 #why58{font:700 clamp(1.17rem,1.8vw,1.44rem)/1.54 var(--ser32);letter-spacing:.005em;margin:.31em 0 .5em;color:#fff}
+#fees #courses32 #grad43 .why58 #why58 span{display:block}
+#fees #courses32 #grad43 .why58 #why58 span+span{color:#b7ebde}
+#fees #courses32 #grad43 .study58 .why58 .ratio58{font-size:.816em;color:#e1eff2;border-top:1px solid #5e7887;margin-top:.9em;padding-top:.73em}
+#fees #courses32 #grad43 .study58 .intro53 #headline53{font-size:clamp(1.16rem,1.65vw,1.31rem);line-height:1.56}
+#fees #courses32 #grad43 .study58 .intro53 .lead53{font-size:clamp(.869rem,1.21vw,.942rem);line-height:1.73;margin:.53em 0 1.08em;color:#274457}
+#fees #courses32 #grad43 .diagnose60{border-top:2px solid #28726c;padding-top:.87em;font-size:clamp(.873rem,1.19vw,.932rem);color:var(--nav32);line-height:1.7}
+#fees #courses32 #grad43 .diagnose60 h4{font-size:.94em;color:var(--sea53);line-height:1.5}
+#fees #courses32 #grad43 .diagnose60>p{font:700 1.15em/1.6 var(--ser32);margin:.26em 0 .32em}
+#fees #courses32 #grad43 .diagnose60 dl div{display:grid;grid-template-columns:5.16em 1fr;gap:.83em;padding:.64em 0;line-height:1.67}
+#fees #courses32 #grad43 .diagnose60 dl div+div{border-top:1px solid #d5e2e6}
+#fees #courses32 #grad43 .diagnose60 dl div:last-child{padding-bottom:0}
+#fees #courses32 #grad43 .diagnose60 dt{font-weight:700;color:var(--sea53)}
+#fees #courses32 #grad43 .diagnose60 dl div:first-child dt{color:#536d79}
+#fees #courses32 #grad43 .diagnose60 dl div:nth-child(2) dt{color:var(--wine53)}
+#fees #courses32 #grad43 .season60{margin-top:1.02em;border-left:3px solid var(--wine53);padding-left:1em;font-size:clamp(.868rem,1.14vw,.92rem);line-height:1.7}
+#fees #courses32 #grad43 .season60 h4{color:var(--wine53);font-size:1.075em;margin:0 0 .19em;line-height:1.45}
+#fees #courses32 #grad43 .season60 p{color:#233f51;font-size:1em;line-height:1.69}
+@media(max-width:880px){
+ #fees #courses32 #termClosed60,#fees #courses32 #grad43 .term60{font-size:clamp(.842rem,3.65vw,.968rem);padding:.68em 0;text-align:left}
+ #fees #courses32 #grad43 .term60{margin:0;padding:.6em 0 .45em}
+ #fees #grad43 .inside53 .nav58{border-top:1px solid #d3dfe6}
+ #fees #courses32 #grad43 .study58 .why58{padding:1.08em 1.14em}
+ #fees #courses32 #grad43 .study58 .why58 #why58{font-size:clamp(1.029rem,4.84vw,1.42rem)}
+ #fees #courses32 #grad43 .study58 .why58 .ratio58{font-size:clamp(.797rem,3.45vw,.934rem)}
+ #fees #courses32 #grad43 .study58 .intro53 #headline53{font-size:clamp(1.09rem,4.99vw,1.33rem)}
+ #fees #courses32 #grad43 .diagnose60,#fees #courses32 #grad43 .season60,#fees #courses32 #grad43 .study58 .intro53 .lead53{font-size:clamp(.876rem,3.72vw,.951rem)}
+}
+@media(max-width:480px){
+ #fees #courses32 #grad43 .study58 .intro53 #headline53 em{display:block}
+ #fees #courses32 #grad43 .diagnose60 dl div{gap:.56em}
+ #fees #courses32 #grad43 .diagnose60>p{font-size:clamp(.949rem,4vw,1.069rem)}
+}
+@media(max-width:359px){
+ #fees #courses32 #grad43 .study58 .why58{padding:.93em}
+ #fees #courses32 #grad43 .study58 .why58 #why58{font-size:4.91vw}
+}
+#fees #courses32 #grad43 .study58 .why58 #why58{font-size:clamp(1.115rem,1.8vw,1.41rem)}
+#fees #courses32 #grad43 .why58 .chart60{margin:1.03em 0 0;padding:.93em 0 0;border-top:1px solid #57788b;color:#fff;font-size:clamp(.8rem,1.11vw,.887rem);line-height:1.55;letter-spacing:0;font-weight:600}
+#fees #courses32 #grad43 .study58 .chart60 #cap60{color:#fff;font-size:1em;line-height:1.55;padding:0;letter-spacing:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.31em .6em;margin-bottom:.61em}
+#fees #grad43 .chart60 figcaption span{display:flex;gap:.75em;align-items:center}
+#fees #grad43 .chart60 figcaption i{display:flex;align-items:center;gap:.34em;font-size:.955em;font-weight:500;color:white;font-style:normal}
+#fees #grad43 .chart60 figcaption i:before{content:"";width:.7em;height:.7em;background:#daebf4;display:block}
+#fees #grad43 .chart60 figcaption i+i:before{background:#89dccc}
+#fees #grad43 .bar60{display:grid;grid-template-columns:5.1em minmax(0,1fr);align-items:center;gap:.3em}
+#fees #grad43 .bar60 span{color:#fff;font-size:.977em}
+#fees #grad43 .bar60+.bar60{margin-top:.43em}
+#fees #grad43 .bar60>div{display:grid;grid-template-columns:48fr 24fr;gap:2px;font-variant-numeric:tabular-nums}
+#fees #grad43 .bar60+.bar60>div{grid-template-columns:44fr 28fr}
+#fees #grad43 .bar60>div b{background:#daebf4;color:#15394e;display:block;text-align:center;line-height:2.15;font-weight:700;white-space:nowrap}
+#fees #grad43 .bar60>div b+b{background:#89dccc;color:#123d3d}
+#fees #courses32 #grad43 #practice54 p.story60{font-size:clamp(.888rem,1.21vw,.96rem);line-height:1.7;margin:.62em 0 .88em;color:#21445b}
+@media(max-width:880px){
+ #fees #courses32 #grad43 .study58 .why58 #why58{font-size:clamp(.974rem,4.72vw,1.46rem)}
+ #fees #courses32 #grad43 .why58 .chart60{font-size:clamp(.804rem,3.56vw,.933rem)}
+}
+@media(max-width:370px){
+ #fees #courses32 #grad43 .study58 .chart60 #cap60{gap:.4em}
+ #fees #grad43 .chart60 figcaption span{gap:.6em}
+ #fees #grad43 .chart60 figcaption i{font-size:.957em}
+ #fees #grad43 .bar60{grid-template-columns:4.63em minmax(0,1fr)}
+}
+#fees #grad43 #cap60 b{color:#fff;letter-spacing:0}
+#fees #courses32 #grad43 #cap60 span{font-size:1em}
+@media(max-width:360px){
+ #fees #courses32 #grad43 .study58 .chart60 #cap60{font-size:.949em}
+}

@@ -1,0 +1,101 @@
+
+/* School guide — monthly comparisons */
+#school .teachers79{margin:1.2rem 0 .75rem;padding:0;border-block:1px solid #cdd8e0}
+#school .teachers79>div{display:grid;grid-template-columns:8.6rem 1fr;align-items:baseline;gap:.3rem;line-height:1.65;padding:.7rem 0}
+#school .teachers79>div+div{border-top:1px solid #e0e6ea}
+#school .teachers79 dt{color:#98204b;font-weight:650;letter-spacing:0}
+#school .teachers79 dd{font:500 1rem/1.68 var(--sans76);letter-spacing:.005em;color:#182f47;margin:0}
+#school .teachers79 small{display:block;color:#435d71;font-size:.93rem}
+#school .teachers79 strong{font-size:1.11em}
+#school #results .story79{margin-top:.3rem}
+#school .routes79{font:400 1rem/1.6 var(--sans76);color:#18354c;letter-spacing:0;min-width:0}
+#school .routes79 [hidden]{display:none!important}
+#school .grades79{border:1px solid #bccbd3;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.55fr);min-inline-size:0;border-radius:6px;margin:0 0 .72rem;background:white}
+#school .grades79 label{position:relative;min-width:0;cursor:pointer;display:block;line-height:1;font-weight:600}
+#school .grades79 label+label{border-left:1px solid #d5dfe5}
+#school .grades79 input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+#school .grades79 label span{display:grid;place-items:center;min-height:45px;line-height:1.2;color:#254560;white-space:nowrap}
+#school .grades79 label:first-of-type span{border-radius:5px 0 0 5px}
+#school .grades79 label:last-of-type span{border-radius:0 5px 5px 0}
+#school .grades79 label:hover span{color:#9a1c48;background:#fff1f5}
+#school .grades79 input:checked+span{background:#a5114a;color:white}
+#school .grades79 input:focus-visible+span{outline:3px solid #09666c;outline-offset:3px}
+#school .heading79{display:flex;align-items:baseline;justify-content:space-between;gap:.6em;flex-wrap:wrap;border-bottom:1px solid #92a7b3;padding:.35rem 0 .52rem}
+#school.oubi76 .copy76 .heading79 h3{margin:0;font-size:1.24rem;letter-spacing:.025em}
+#school .heading79 span{color:#455f73;font-size:.94rem;letter-spacing:.02em}
+#school .routes79 .item79{display:grid;grid-template-columns:minmax(10.8rem,.98fr) minmax(0,1.42fr) max-content;gap:0 .7rem;align-items:center;min-height:3.5rem;padding:.66rem 0;border-bottom:1px solid #dbe3e8;color:#18374f;text-decoration:none}
+#school .item79 .label79{font:650 1.035rem/1.6 var(--sans76);color:#12595d;text-decoration:underline;text-underline-offset:.24em;text-decoration-color:#7caaae;text-decoration-thickness:1px}
+#school .item79 .note79{font:400 .945rem/1.65 var(--sans76);color:#425c70;letter-spacing:0}
+#school .item79 .amount79{font:650 1.185rem/1.4 var(--sans76);color:#921745;white-space:nowrap;justify-self:end;letter-spacing:0;font-variant-numeric:tabular-nums}
+#school .routes79 .item79:is(:hover,:focus-visible,:active){background:#fff5f7}
+#school .routes79 .item79:is(:hover,:focus-visible) .label79{color:#9e1e50}
+#school #rowMix79{border-bottom:0}
+#school.oubi76 .routes79 #pass77{margin:0}
+#school.oubi76 .routes79 #pass77 summary{font-size:.94rem;letter-spacing:.01em;line-height:1.5;padding:9px 12px;background:#fef0f4;color:#872045}
+#school .routes79 #pass77 summary:hover{background:#fce8ef}
+#school.oubi76 .routes79 #middle79,#school.oubi76 .routes79 .fine79{font:400 .925rem/1.65 var(--sans76);color:#3e566a;letter-spacing:.005em;margin:.72rem 0 0}
+#school .routes79 .full79{margin-top:.2rem;font-size:.97rem}
+#school .routes79 #how76{margin-top:.5rem}
+#school #grad79 .item79{grid-template-columns:1fr auto;gap:.06rem .5rem}
+#school #grad79 .note79{grid-area:2/1}
+#school #grad79 .amount79{grid-area:1/2/3/3}
+#school #grad79 p{margin-top:1rem}
+@media(max-width:1060px){
+ #school .routes79 .item79{grid-template-columns:minmax(0,1fr) auto;gap:.14rem .52rem;padding:.6rem 0}
+ #school .item79 .amount79{grid-area:1/2/3/3}
+ #school .item79 .note79{grid-area:2/1}
+ #school .item79 .label79{letter-spacing:0}
+}
+@media(max-width:600px){
+ #school.oubi76 #costs h2{margin-bottom:.77rem}
+ #school .grades79{margin:0 0 .48rem}
+ #school .grades79 label span{font-size:.95rem;min-height:44px}
+ #school .heading79{padding:.23rem 0 .38rem}
+ #school.oubi76 .copy76 .heading79 h3{font-size:1.14rem}
+ #school .heading79 span{font-size:.89rem}
+ #school .routes79 .item79{gap:.14rem .28rem;padding:.53rem 0}
+ #school .item79 .note79{font-size:.89rem;line-height:1.48;font-feature-settings:"palt"}
+ #school .item79 .label79{font-size:1rem;line-height:1.48;letter-spacing:0}
+ #school .item79 .amount79{font-size:1.09rem}
+ #school #rowWeb79 .note79{grid-column:1/-1}
+ #school #rowWeb79 .amount79{grid-area:1/2;align-self:baseline}
+ #school.oubi76 .routes79 #pass77 summary{font:500 .91rem/1.5 var(--sans76);font-feature-settings:"palt";padding:8px 9px}
+ #school.oubi76 .routes79 #middle79,#school.oubi76 .routes79 .fine79{font-size:.89rem}
+ #school .teachers79>div{grid-template-columns:6.1rem minmax(0,1fr);padding:.59rem 0;gap:.22rem}
+ #school .teachers79 dt{font-size:.95rem;letter-spacing:0;font-feature-settings:"palt"}
+ #school .teachers79 dd{font-size:.98rem;letter-spacing:0;font-feature-settings:"palt";line-height:1.6}
+ #school .teachers79 small{font-size:.885rem;line-height:1.6}
+ #school #grad79 .item79{grid-template-columns:1fr max-content}
+ #school #grad79 .label79{grid-column:1/-1}
+ #school #grad79 .amount79{grid-area:2/2}
+ #school #grad79 .note79{grid-area:2/1}
+ #school #grad79 .amount79{font-size:1.03rem}
+}
+@media(max-width:375px){
+ #school .grades79 label span{font-size:.91rem}
+ #school .item79 .note79{font-size:.875rem}
+ #school .item79 .amount79{font-size:1.045rem}
+ #school .item79 .label79{font-feature-settings:"palt"}
+ #school .routes79 .item79{padding:.47rem 0}
+ #school #grad79 .amount79{font-size:1rem}
+ #school .teachers79>div{grid-template-columns:5.6rem minmax(0,1fr)}
+}
+@media(max-width:351px){
+ #school .grades79 label span{font-size:.88rem}
+ #school .item79 .label79{font-size:.945rem}
+ #school .item79 .amount79,#school #grad79 .amount79{font-size:.975rem}
+ #school .teachers79>div{grid-template-columns:5.5rem minmax(0,1fr)}
+ #school.oubi76 .routes79 #pass77 summary{font-size:.875rem;padding-inline:6px}
+ #school .teachers79 dd{font-size:.94rem}
+}
+@media(max-width:309px){
+ #school .grades79{grid-template-columns:repeat(4,1fr)}
+ #school .routes79 .item79,#school .routes79 #grad79 .item79{display:flex;flex-direction:column;align-items:flex-start}
+ #school .item79 .amount79{align-self:flex-end}
+}
+#school.oubi76 .routes79 #combined79{white-space:pre-line;line-height:1.85;font:500 1rem/1.85 var(--sans76);letter-spacing:0;font-variant-numeric:tabular-nums;border-block:1px solid #d4dfe5;margin-block:.75rem .35rem;padding:.6rem 0;color:#163851}
+#school.oubi76 .routes79 #combined79::first-line{font-size:.94rem;font-weight:600;color:#942143}
+@media(max-width:425px){
+#school.oubi76 .routes79 #combined79{font-feature-settings:"palt"}
+#school.oubi76 .routes79 #combined79::first-line{font-size:.89rem}
+}

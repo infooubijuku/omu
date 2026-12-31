@@ -1,0 +1,51 @@
+
+/* スマホでも質問と試算の区別を色だけに頼らず明示する */
+:is(#consult,#gradConsult53) .draft86 .paper86 .part87{
+ display:block;font-size:.875rem;font-weight:650;margin:0 0 .22rem;line-height:1.55;color:#315462;
+}
+:is(#consult,#gradConsult53) .draft86 .paper86 .preface86{
+ font-size:1rem;line-height:1.6;white-space:pre-line;letter-spacing:0;color:#155750;
+}
+:is(#consult,#gradConsult53) .paper86 .preface86:not([hidden]){padding-bottom:.65rem;margin-bottom:.55rem}
+:is(#consult,#gradConsult53) .draft86 .manual87{border:1px solid #315462;border-radius:4px;padding:.5rem;margin:.75rem 0}
+#consult.estimateMode87 .welcome86{margin:.35rem 0 1rem}
+#consult.estimateMode87 .welcome86 h1{margin-bottom:.42rem}
+#consult.estimateMode87 .welcome86 #note83{text-wrap:balance;line-height:1.55}
+#consult.estimateMode87 .col .draft86{padding-top:.8rem}
+#consult.estimateMode87 #estimate85{margin:.18rem 0 -.2rem}
+#consult.estimateMode87 .draft86 .paper86{margin-top:.2rem}
+#consult .quoted87 .buttons86:not(.done87) #clip,
+:is(#consult,#gradConsult53) .buttons86.done87 .proceed86{
+ width:100%;font-size:1rem;min-height:50px;padding:.7rem .35rem;letter-spacing:0;line-height:1.45;
+}
+#consult .quoted87 .buttons86:not(.done87) #clip:hover{background:#112e3f}
+:is(#consult,#gradConsult53) .draft86 .buttons86.done87 :is(#clip,#copyGrad53){
+ font-size:.9rem;letter-spacing:0;padding:.25rem 0;min-height:44px;font-weight:500;text-decoration:underline;
+ text-underline-offset:.22rem;color:#1b555e;background:transparent;
+}
+:is(#consult,#gradConsult53) .buttons86.done87 .copy86 svg{display:none}
+:is(#consult,#gradConsult53) .buttons86 .notice86{flex-basis:100%;order:2;margin:0}
+:is(#consult,#gradConsult53) .buttons86.done87 .notice86{
+ order:-2;font-size:1rem;color:#124c41;line-height:1.65;text-wrap:pretty;
+}
+:is(#consult,#gradConsult53) .buttons86.done87 .proceed86{order:-1}
+:is(#consult,#gradConsult53) .buttons86.done87 .proceed86:hover{background:#084f44}
+:is(#consult,#gradConsult53) .buttons86.done87{justify-content:center;column-gap:1.25rem}
+#school #trialfaq77 .more76 p,.consult86 .faq86 .trialInfo87 p{line-height:1.7;font-size:1rem}
+:is(#school #trialfaq77 .more76,.consult86 .faq86 .trialInfo87) .trialFees87{
+ padding:0;margin:.65rem 0 .55rem;display:block;font-size:1rem;line-height:1.55;
+}
+:is(#school #trialfaq77 .more76,.consult86 .faq86 .trialInfo87) .trialFees87 div{
+ display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;
+ gap:.1rem .45rem;padding:.5rem 0;border-bottom:1px solid #dbe5e5;
+}
+:is(#school #trialfaq77 .more76,.consult86 .faq86 .trialInfo87) .trialFees87 dt{margin:0;color:#1a3d50}
+:is(#school #trialfaq77 .more76,.consult86 .faq86 .trialInfo87) .trialFees87 dd{
+ margin:0 0 0 auto;color:#971649;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:650;
+}
+@media(max-width:365px){
+ #consult.estimateMode87 .draft86 .choices:not(.alone83){grid-template-columns:minmax(0,1fr) 6.38rem}
+ #consult.estimateMode87 .draft86 .choices label{letter-spacing:-.035em}
+ #consult .quoted87 .buttons86:not(.done87) #clip{font-size:.94rem;gap:.25rem;padding-inline:.25rem}
+}
+

@@ -1,0 +1,7 @@
+
+#fees .switch24{display:flex;gap:1.9em;border-bottom:1px solid #d6dfdf;margin:0 0 1.1rem;padding:0;align-items:center}
+#fees .switch24 a{display:block;font-size:1rem;line-height:1.45;font-weight:650;color:#486474;border-bottom:3px solid transparent;padding:.45em .42em;text-decoration:none}
+#fees:not(.onlineFirst24) .switch24 a:first-child,#fees.onlineFirst24 .switch24 a:last-child{color:#a1144e;border-color:#a1144e}
+#fees .modes24 .remote24,#fees .modes24 .tuition24{border:0!important;padding-top:0!important}
+#fees [hidden],#fees:not(.onlineFirst24) .remote24,#fees.onlineFirst24 .tuition24,#fees:not(.onlineFirst24) .choose24 [data-topic="remote"],#fees.onlineFirst24 #askFees16,#fees.onlineFirst24 .onlySchool24{display:none!important}
+#fees h1#schoolFeesR{margin-bottom:.35em}

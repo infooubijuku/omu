@@ -1,0 +1,14 @@
+
+#fees #courses32 .condition34{margin:.46em 0 .78em;font-size:.867em;line-height:1.68;letter-spacing:0;text-wrap:pretty}
+#fees #courses32 .condition34 #openRule34{display:inline;white-space:normal;line-height:inherit;font-size:1em}
+#fees #courses32 .tests36{display:grid;grid-template-columns:auto;gap:.14em;margin-top:.36em}
+#fees #courses32 .tests36>span{position:relative;padding-left:1em;line-height:1.65}
+#fees #courses32 .tests36>span:before{content:"";position:absolute;top:.68em;left:.15em;width:.32em;height:.32em;border-radius:50%;background:var(--t32)}
+#fees #courses32 .tests36 strong{display:inline-block;font-weight:700;color:var(--nav32)}
+#fees #courses32 #sheets34 #combo32 .cue36 .must36{color:var(--nav32);margin-top:.39em}
+#fees #courses32 #sheets34 #combo32 .cue36 .must36>strong{color:var(--rose32)}
+#fees #courses32 #sheets34 #combo32 .mix36 li{font-size:.96em;margin-bottom:.45em}
+@media(max-width:740px){
+#fees #courses32 .condition34{font-size:clamp(.795rem,3.42vw,.92rem);line-height:1.67}
+#fees #courses32 .tests36{gap:.29em}
+}

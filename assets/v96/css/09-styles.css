@@ -1,0 +1,164 @@
+
+.facts24{display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:1.06rem 0;border-top:1px solid #cad7d5;border-bottom:1px solid #cad7d5;color:#114b4c;margin-top:1.28rem;font-size:1.02rem;line-height:1.44;letter-spacing:.015em}
+.facts24>div+div{border-left:1px solid #cddcda;padding-left:min(2vw,2rem)}
+.facts24 strong{font-family:var(--min11);font-size:2.24em;font-weight:600;letter-spacing:.02em;font-variant-numeric:lining-nums;color:#104e50;margin-right:.12em}
+.facts24 span{display:block;font-size:.89em;font-weight:600}
+.facts24 span:last-child{font-size:.8em;font-weight:500;color:#3c555e}
+#online3 .hero23 .actions23{gap:.86em 1.2em}
+#online3 .hero23 .actions23 .text23{font-size:.94em}
+.pulse24{padding:2rem 0 2.7rem;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:start;gap:clamp(2rem,5.24vw,4.75rem);border-top:1px solid var(--rule)}
+#online3 .pulse24 h3{font-size:clamp(1.33rem,1.96vw,1.74rem);line-height:1.66;margin:.36em 0 .56em;letter-spacing:.006em}
+.band24{display:grid;grid-template-columns:15fr 60fr 45fr 20fr 10fr;gap:2px;height:9px;margin-bottom:.55rem}
+.band24 i{background:#b4d4cb}.band24 i:nth-child(2){background:#448784}.band24 i:nth-child(3){background:#12595a}.band24 i:nth-child(4){background:#d8658a}.band24 i:nth-child(5){background:#a61950}
+#online3 :is(.steps24,.agenda24) ol{margin:0 0 .68rem;padding:0;list-style:none}
+#online3 :is(.steps24,.agenda24) li{margin:0;display:grid;grid-template-columns:3.65em minmax(0,1fr);gap:.45em;padding:.56em .2em;border-bottom:1px solid #d0dddb;line-height:1.65;font-size:.94rem}
+#online3 :is(.steps24,.agenda24) b{color:#145858;font-variant-numeric:tabular-nums}
+#online3 .steps24 li:nth-child(n+4){background:#fff4f6}
+#online3 .steps24 li:nth-child(n+4) b{color:#a5174b}
+#online3 .agenda24{margin:1.2rem 0 1rem;border-block:1px solid #c9d9d8}
+.agenda24 summary{cursor:pointer;padding:.85rem .15rem;color:#104f50;font-size:.96em;font-weight:bold}
+#online3 .agenda24 p{margin-bottom:1em}
+#online3 .grades24{font-size:.98em;line-height:1.58;color:#183650;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:.54rem 0 1.3rem}
+.grades24 caption{text-align:left;color:#395666;padding-bottom:.64rem;font-size:.89em}
+#online3 .grades24 :is(th,td){vertical-align:middle;text-align:center;border-bottom:1px solid #cbdbd9;width:32%;padding:.69em .38em}
+#online3 .grades24 thead th{background:#f3f6f6;color:#164b4e;font-weight:650}
+#online3 .grades24 th:first-child{width:36%;text-align:left;padding-left:1em}
+#online3 .grades24 td:last-child{background:#f0f8f7;font-weight:650;color:#0f5151}
+#online3 .grades24 th:last-child{background:#12595a;color:white}
+#online3 .grades24 small{display:block;color:#536972;font-weight:500;font-size:.83em}
+#online3 .grades24 tr:last-child td{font-weight:650}
+#fees .duration24 td small{display:block;color:#47616b;font-size:.79em}
+#fees .duration24 td:last-child{color:#12595a;font-weight:650}
+.leaf23 .rhythm24{font-size:.93em;line-height:1.7;margin-top:.68em}
+@media(max-width:950px){.pulse24{grid-template-columns:1fr;gap:1rem}.facts24>div+div{padding-left:4vw}}
+@media(max-width:610px){
+.facts24{margin-top:1rem;font-size:clamp(.84rem,3.85vw,1rem);padding:.92em 0;letter-spacing:.001em}.facts24 strong{font-size:2em}
+.facts24>div+div{padding-left:3.1vw}
+#online3 .hero23 .actions23{gap:.5em 1.08em}
+#online3 .hero23 .actions23 .text23{font-size:clamp(.8rem,3.48vw,.95rem)}
+#online3 .hero23 .actions23 .btn23{padding-inline:.88em;font-size:clamp(.81rem,3.62vw,.95rem)}
+#online3 .pulse24 h3{font-size:clamp(1rem,4.46vw,1.32rem)}
+.pulse24{padding:1.75rem 0 1.6rem}
+#online3 :is(.steps24,.agenda24) li{font-size:clamp(.78rem,3.64vw,.96rem);grid-template-columns:3em auto;gap:.3em}
+#online3 .grades24{font-size:clamp(.8rem,3.72vw,1rem)}
+#online3 .grades24 :is(th,td){padding:.68em .18em}
+#online3 .grades24 th:first-child{padding-left:.29em}
+}
+@media(max-width:360px){#online3 .hero23 .actions23{gap:.55em}#online3 .hero23 .actions23 .btn23{padding-inline:.66em}}
+@media print{#report23 .leaf23 .letter23{margin:.76em 0 .54em}}
+
+/* 料金案内 */
+#fees .col{width:min(90%,1000px);padding:1.35rem 0 3rem}
+#fees .crumb22{margin:0 0 1.55rem}
+#fees h1#schoolFeesR{font:600 clamp(1.65rem,3.1vw,2.16rem)/1.45 var(--min11);color:#19334a;letter-spacing:.04em;margin:.2em 0 1.05em}
+.costShell24,.clean24{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:clamp(2.6rem,6vw,5rem);align-items:start}
+#fees .costShell24 section,#price23 .clean24 section{padding:0;margin:0;border:0}
+#fees .costShell24 h2,#price23 .clean24 h2{font:600 1.25rem/1.6 var(--min11);color:#16364b;letter-spacing:.035em;margin:0 0 .84em;padding:0;display:flex;align-items:center;justify-content:space-between;gap:.6em}
+#fees .costShell24 h2:before{display:none}
+#fees .costShell24 h2 small{font:500 .81rem/1.7 "Yu Gothic Medium",sans-serif;letter-spacing:0;color:#506572}
+#fees .seg8{margin:.5rem 0 .78rem}
+#fees .month24{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(.88rem,1.24vw,1.02rem);font-variant-numeric:tabular-nums;color:#18374f;line-height:1.6}
+#fees .month24 :is(th,td){border:0;border-bottom:1px solid #dbe1e0;vertical-align:middle;padding:.7em .15em;text-align:center;white-space:nowrap;font-weight:500}
+#fees .month24 th:first-child{text-align:left;width:29%}
+#fees .month24 thead th{font-size:.94em;color:#476372;font-weight:600}
+#fees .month24 thead th:last-child{color:#165959}
+#fees .month24 .now8 td{font:650 clamp(1.06rem,1.62vw,1.37rem)/1.4 "Yu Gothic Medium","Meiryo",sans-serif;letter-spacing:0;color:#163750}
+#fees .month24 .now8 th{font-weight:650}
+#fees .month24 .now8 td:last-child{color:#105650}
+#fees .meetingFee24{font-size:.92rem;font-weight:500;line-height:1.7;margin:.82rem 0 0;color:#145453}
+#fees .once24,#price23 .once24{display:block;margin:0;padding:0;border:0;border-top:1px solid #c6d2d3;font-size:1.015rem}
+:is(#fees,#price23) .once24>div{display:flex;align-items:center;justify-content:space-between;gap:.3em;border-bottom:1px solid #dbe1e0;padding:1.03em 0}
+:is(#fees,#price23) .once24 :is(dt,dd){padding:0;margin:0;border:0;line-height:1.55;color:#19364b;font-size:1em;font-weight:500}
+:is(#fees,#price23) .once24 dd{font-weight:650;font-variant-numeric:tabular-nums}
+:is(#fees,#price23) .once24 dt span{display:inline-block;margin-left:.58em;padding:.06em .5em;background:#ffedf1;color:#a21948;border-radius:2px;font-size:.8em;font-weight:650;vertical-align:.11em}
+:is(#fees,#price23) details.sum24,#fees .feeLinks24 details{padding:0;margin:0;border:0;background:transparent}
+:is(#fees,#price23) .sum24 summary,#fees .feeLinks24 summary,#fees .feeLinks24 a{display:flex;gap:.6em;align-items:center;justify-content:space-between;cursor:pointer;min-height:48px;text-decoration:none;list-style:none;font:600 .95rem/1.65 "Yu Gothic Medium","Meiryo",sans-serif;color:#155759;padding:.83em 0}
+:is(#fees,#price23) .sum24 summary:after,#fees .feeLinks24 summary:after{content:'＋';font-weight:500;color:#155759;margin-left:auto}
+:is(#fees,#price23) details.sum24[open] summary:after,#fees .feeLinks24 details[open] summary:after{content:'−'}
+:is(#fees,#price23) .sum24 p,#fees .feeLinks24 p{font-size:.92rem;color:#465d6d;margin:.1em 0 .7em;line-height:1.72}
+:is(#fees,#price23) .sum24 strong{color:#17484d;font-size:1.1em}
+#fees #sumVals24 p{display:flex;justify-content:space-between}
+#fees .paperNote24,#price23 .paperNote24{font-size:.86rem;color:#536974;line-height:1.65;margin:1.5rem 0 .5rem}
+#fees .feeLinks24{display:flex;flex-wrap:wrap;gap:0 1.6em;margin-top:1.35em;padding-top:.65em;border-top:1px solid #cdd9d9}
+#fees .feeLinks24 summary,#fees .feeLinks24 a{font-size:.91rem}
+#fees .feeLinks24 details{max-width:100%}
+#fees .feeLinks24 details[open]{flex-basis:100%}
+#fees .choose24{margin-top:1.35rem;padding:0;border:none;display:flex;align-items:center;gap:1.6em;flex-wrap:wrap}
+#fees .choose24 a{margin:0}
+#price23 .k23{margin-bottom:1.52em}
+#price23 .yen24{color:#a71a4e;margin:.17em 0 .44em;line-height:1.62;font-family:var(--min11);font-size:1.21rem;white-space:nowrap}
+#price23 .yen24 strong{font-size:clamp(2.18rem,3.35vw,2.82rem);font-weight:600;letter-spacing:.008em}
+#price23 .yen24 small{font-size:.75em}
+#price23 .unit24{color:#155958;font-weight:600;line-height:1.84;margin:.32em 0 .88em}
+#price23 .inc24{font-size:.96rem;line-height:1.87;margin:.6em 0;max-width:28em}
+#price23 .priceact23{padding-top:1.46rem;margin-top:1.3rem}
+@media(max-width:950px){#fees .col{width:min(90%,570px)}.costShell24,.clean24{grid-template-columns:1fr;gap:2.25rem}#fees .feeLinks24{display:block}#fees .feeLinks24 :is(a,details){border-bottom:1px solid #dbe1e0}}
+@media(max-width:610px){
+#fees .col{padding:.74rem 0 2rem}
+#fees .crumb22{margin:0 0 .9em}
+#fees h1#schoolFeesR{font-size:1.5rem;margin:.43em 0 .86em}
+.costShell24,.clean24{gap:1.66rem}
+#fees .costShell24 h2,#price23 .clean24 h2{font-size:1.1rem;margin:0 0 .6em}
+#fees .month24{font-size:clamp(.74rem,3.51vw,.96rem)}
+#fees .month24 :is(th,td){padding:.68em .09em}
+#fees .month24 .now8 td{font-size:clamp(.932rem,4.35vw,1.25rem)}
+#fees .seg8{margin:.3rem 0}
+#fees .meetingFee24{font-size:clamp(.78rem,3.4vw,.93rem);margin:.8em 0 0}
+#fees .once24,#price23 .once24{font-size:.93rem}
+:is(#fees,#price23) .once24>div{padding:.77em 0}
+:is(#fees,#price23) .sum24 summary,#fees .feeLinks24 summary,#fees .feeLinks24 a{font-size:.88rem}
+#fees .paperNote24,#price23 .paperNote24{margin:.65em 0 .6em;font-size:.79rem}
+#fees .choose24{gap:.58rem 1.36rem;justify-content:center}
+#price23 .yen24{font-size:1.05rem}
+#price23 .yen24 strong{font-size:clamp(1.83rem,8.6vw,2.42rem)}
+#price23 .unit24,#price23 .inc24{font-size:clamp(.85rem,3.57vw,.96rem)}
+#price23 .k23{margin-bottom:.99em}
+#price23 .priceact23{gap:.73rem 1.06rem;margin-top:.9rem;padding-top:1.12rem}
+}
+
+#fees .modes24{display:flex;flex-direction:column;margin-top:1.05em}
+#fees .modes24>section{padding:0 0 1.28em;margin:0}
+#fees .modes24 .remote24{border-top:1px solid #cad6d6;padding-top:1.2em}
+#fees.onlineFirst24 .modes24 .remote24{order:-1;border:0;padding-top:0}
+#fees.onlineFirst24 .modes24 .tuition24{border-top:1px solid #cad6d6;padding-top:1.19em}
+#fees .rate24,#fees .hours24{display:flex;align-items:baseline;justify-content:space-between;gap:.6em;flex-wrap:wrap}
+#fees .rate24 h3{font:650 1.23rem/1.5 var(--min11);margin:0;letter-spacing:.035em;color:#163750}
+#fees .rate24 h3 span{display:inline-block;margin-left:.76em;letter-spacing:0;font:500 .86rem/1.5 "Yu Gothic Medium",sans-serif;color:#475e6d}
+#fees .rate24 p{font-size:.94em;line-height:1.4;margin:0;white-space:nowrap}
+#fees .rate24 p strong{font-size:1.34em;font-weight:650;letter-spacing:.01em;color:#143652}
+#fees .remote24 .rate24 :is(h3,strong){color:#145755}
+#fees .scope24,#fees .remoteTerms24,#fees .meetingFee24{font-size:.96rem;line-height:1.76;color:#253e52;margin:.52em 0 0}
+#fees .meetingFee24{margin-top:.16em}
+#fees .typical24{padding:.95em 1.18em;margin-top:.9em;background:#f3f6f6;border-left:3px solid #95b1b1;line-height:1.69}
+#fees .typical24 b{font-size:.89rem;color:#165754;font-weight:600;display:block}
+#fees .hours24{font-size:1rem;margin:.19em 0;letter-spacing:0}
+#fees .hours24 strong{font-size:1.04em;font-weight:650}
+#fees .typical24 small{font-size:.84rem;color:#4a6270;display:block}
+#fees .paperNote24{margin:.6rem 0 0}
+#fees .feeLinks24{margin-top:.85rem}
+#fees .choose24{margin-top:1.2rem}
+#school .pair8 a strong{font-size:clamp(.8rem,2vw,.97rem);line-height:1.7}
+@media(min-width:951px){
+#fees .costShell24{gap:clamp(2.6rem,5vw,4.6rem);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#fees .join24 .once24>div{padding:1.22em 0}
+#fees .paperNote24{margin-top:.2em}
+}
+@media(max-width:610px){
+#fees .costShell24{gap:.55em}
+#fees .join24{border-top:1px solid #cad6d6;padding-top:1.15em}
+#fees .scope24,#fees .remoteTerms24,#fees .meetingFee24{font-size:clamp(.82rem,3.72vw,.97rem);line-height:1.72}
+#fees .typical24{padding:.76em .88em;margin-top:.62em}
+#fees .typical24 b{font-size:clamp(.75rem,3.53vw,.88rem)}
+#fees .typical24 small{font-size:clamp(.7rem,3.25vw,.83rem)}
+#fees .hours24{font-size:clamp(.78rem,3.8vw,.97rem);gap:.22em}
+#fees .rate24 h3{font-size:1.1rem}
+#fees .rate24 p{font-size:.86rem}
+#fees .rate24 p strong{font-size:1.29em}
+#fees .modes24>section{padding-bottom:.87em}
+#fees .modes24 .remote24,#fees.onlineFirst24 .modes24 .tuition24{padding-top:1em}
+#fees .modes24{margin-top:.96em}
+#fees h1#schoolFeesR{margin-bottom:.6em}
+#fees .costShell24 .plans24>h2{display:none}
+#fees .crumb22{margin-bottom:.48em}
+#fees .choose24 .cta{font-size:.92em}
+}

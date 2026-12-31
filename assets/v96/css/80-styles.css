@@ -1,0 +1,53 @@
+
+/* 第91案　保護者向けの入口と教科書 */
+header.sitebar .ask11 .askParent91{white-space:nowrap;display:block;text-align:center;letter-spacing:.025em}
+@media(max-width:1090px){
+ header.sitebar .ask11 .askParent91{font-size:14px;line-height:1.2}
+ header.sitebar .ask11 .askParent91>span{display:block;font-size:12px;margin-bottom:1px}
+ header.sitebar a.ask11 svg.bubble69{display:none!important}
+ header.sitebar .hd a.ask11{padding:5px 11px!important;min-height:44px!important;border-radius:10px!important}
+}
+@media(max-width:359px){header.sitebar .hd a.ask11{padding:5px 7px!important}}
+#tuition .budget91{font:400 1rem/1.8 var(--guidefont);letter-spacing:.015em;color:#213951;margin:0 0 1.8rem}
+#tuition .budget91 table{border-spacing:0;border-collapse:separate;width:100%;table-layout:fixed;margin:0;letter-spacing:0;text-align:center;font:500 1.02rem/1.5 var(--guidefont);font-variant-numeric:tabular-nums}
+#tuition .budget91 caption{color:#152f49;text-align:left;font-weight:650;font-size:1.18rem;line-height:1.55;margin:0 0 .75rem}
+#tuition .budget91 caption span{font-size:.9rem;display:block;font-weight:400;color:#475b6b;margin-top:.18rem}
+#tuition .budget91 :is(th,td){padding:.65rem .15rem;border:0;border-bottom:1px solid #d5dfe5;vertical-align:middle;text-align:center;background:#fff;color:#19334b}
+#tuition .budget91 th:first-child{width:27%}
+#tuition .budget91 thead th{background:#eaf0f4;font-size:.94rem;font-weight:600;line-height:1.4}
+#tuition .budget91 thead th:first-child{border-radius:8px 0 0}
+#tuition .budget91 thead th:last-child{border-radius:0 8px 0 0}
+#tuition .budget91 tbody th{font-weight:550;font-size:.95rem}
+#tuition .budget91 tbody th span{font-size:.84em;display:block}
+#tuition .budget91 tbody td{white-space:nowrap}
+#tuition .budget91 tbody tr:last-child>*{background:#fff2f5;color:#972046;font-weight:700;border-color:#eacbd6}
+#tuition .budget91 p{font:400 1rem/1.8 var(--guidefont);color:#223951;margin:.7rem 0 1rem;text-align:left;letter-spacing:.015em}
+#tuition .budget91 #note91,#tuition .budget91 .source91{color:#475b6b;font-size:.91rem;line-height:1.65;margin:.65rem 0 1.12rem}
+#tuition .budget91 p.first91{margin:1rem 0 1.3rem}
+#tuition .first91 b{color:#19334b;font-weight:650}
+#tuition .budget91 details{border:0;border-top:1px solid #ccd7e0;padding:0;margin:0;background:transparent;border-radius:0}
+#tuition .budget91 details:last-of-type{border-bottom:1px solid #ccd7e0}
+#tuition .budget91 summary{padding:1em 0;color:#19334b;display:flex;align-items:center;justify-content:space-between;gap:.7em;cursor:pointer;font:600 1rem/1.6 var(--guidefont);list-style:none;background:transparent;text-align:left}
+#tuition .budget91 summary::-webkit-details-marker{display:none}
+#tuition .budget91 summary::after{content:"＋";color:#ae154b;font-size:1.24rem;line-height:1}
+#tuition .budget91 [open] summary::after{content:"−"}
+#tuition .budget91 [open]{padding-bottom:1em}
+#tuition .budget91 [open] summary{color:#9a1845;padding-bottom:.15em}
+#tuition .budget91 .ref75{display:block;margin:.6em 0;font:500 .94rem/1.8 var(--guidefont);color:#295579;text-decoration:underline;text-underline-offset:.22em}
+#tuition .budget91 .source91{margin-top:1.5em}
+#tuition .budget91 .source91 a{margin-top:.15em}
+#tuition .budget91 details,.info .jump91,#dates75,#exam91{scroll-margin-top:105px}
+#admission .calendar75 .exam91{margin-top:1.2rem}
+@media(max-width:560px){
+ #tuition .budget91 table{font-size:clamp(.84rem,4.02vw,1rem)}
+ #tuition .budget91 table :is(thead th,tbody th){font-size:.86rem}
+ #tuition .budget91 caption span{font-size:.84rem}
+ #tuition .budget91 summary{font-size:.97rem}
+ #tuition .budget91 details,.info .jump91,#dates75,#exam91{scroll-margin-top:78px}
+ #admission .calendar75 dl.examlist91 div{grid-template-columns:6.8em 1fr}
+}
+@media(max-width:360px){
+ #home .direct90>h2{font-size:.81rem;gap:6px;letter-spacing:.02em}
+ #tuition .budget91 table{font-size:.8rem}
+ #tuition .budget91 table :is(thead th,tbody th){font-size:.8rem}
+}

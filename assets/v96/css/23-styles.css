@@ -1,0 +1,11 @@
+
+#fees #courses32:has(.sheet34:not([hidden])) .condition34{display:none}
+#fees #courses32 .condition34{margin-top:.2em}
+#fees #courses32 .condition34 #openRule34{white-space:nowrap}
+#fees #courses32 #hint34{margin-top:.8em}
+#fees #courses32 #enroll32 summary{min-height:48px}
+@media (max-width:430px){
+#fees #courses32 .condition34{font-size:clamp(.755rem,3.25vw,.842rem);letter-spacing:0}
+#fees #courses32 .hint34{font-size:clamp(.76rem,3.26vw,.85rem);letter-spacing:0}
+#fees #courses32 .when34 dd{letter-spacing:0}
+}

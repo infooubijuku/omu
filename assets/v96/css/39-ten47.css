@@ -1,0 +1,25 @@
+
+#fees #courses32 #hint34 .choices46{padding:.4em 0 .15em;align-items:center;column-gap:.3em}
+#fees #courses32 #hint34 #compareBtn46{display:inline-flex;align-items:center;gap:.86em;background:var(--rose32);color:white;letter-spacing:.01em;text-decoration:none;font-weight:700;font-size:1.045em;min-height:2.75em;line-height:1.5;border-radius:4px;padding:.34em 1.12em}
+#fees #courses32 #hint34 #compareBtn46:hover,#fees #courses32 #hint34 #compareBtn46[aria-expanded=true]{background:var(--nav32)}
+#fees #courses32 #hint34 #compareBtn46:focus-visible,#fees .grade38 .selector38 button:focus-visible{outline:3px solid #187771;outline-offset:3px}
+#fees #courses32 #hint34 #compareBtn46 span{height:.81em;width:.81em}
+#fees #courses32 #hint34 #compare46{margin-top:.48em}
+#fees .ten32 #gradeStart38{padding-block:1.6em 1.28em}
+#fees .ten32 #gradeStart38 #yearHead37{margin:0 0 .65em;line-height:1.5;font-size:clamp(1.27rem,2.17vw,1.65rem)}
+#fees .ten32 #gradeStart38 .selector38{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#fees .ten32 #gradeStart38 .selector38 button{line-height:1.5;min-width:0;font-size:1em}
+#fees .ten32 #gradeStart38 .exhead38{margin:1em 0 .85em}
+@media(max-width:970px){
+}
+@media(max-width:780px){
+ #fees .ten32 #gradeStart38{padding-block:1.15em .94em}
+ #fees .ten32 #gradeStart38 .selector38{gap:3px}
+ #fees .ten32 #gradeStart38 .selector38 button{font-size:clamp(.84rem,3.81vw,1rem);min-height:44px;padding-block:.58em}
+ #fees #courses32 #hint34 #compareBtn46{gap:.64em;font-size:1.055em;min-height:2.9em;padding:.28em .91em}
+}
+@media(max-width:360px){
+ #fees #courses32 #hint34 .choices46>span{font-size:.96em}
+ #fees #courses32 #hint34 #compareBtn46{padding:.32em .73em;gap:.53em}
+ #fees .ten32 #gradeStart38 .selector38{gap:2px}
+}

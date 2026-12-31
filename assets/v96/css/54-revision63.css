@@ -1,0 +1,102 @@
+
+#fees #courses32 #grad43 .transfer62{padding:1.37em 0 .9em;margin-bottom:0;border-bottom:0}
+#fees #courses32 #grad43 #change63{border-top:1px solid #b6cdd3;margin:0 0 1.75em;padding-top:1.23em}
+#fees #courses32 #grad43 #change63 #changeTitle63{font:700 clamp(1.19rem,1.92vw,1.51rem)/1.55 var(--ser32);color:#17364d;margin:0 0 .66em;padding:0;letter-spacing:.01em}
+#fees #courses32 #grad43 #change63 .compare63{width:100%;table-layout:fixed;border-collapse:collapse;line-height:1.66;font-size:clamp(.903rem,1.18vw,.965rem);margin:0;border-top:2px solid #1b5860;border-bottom:1px solid #a5bdc3;background:white;letter-spacing:0}
+#fees #courses32 #grad43 #change63 .compare63 col:first-child{width:34%}
+#fees #courses32 #grad43 #change63 .compare63 th,#fees #courses32 #grad43 #change63 .compare63 td{position:relative;text-align:left;vertical-align:middle;border:0;border-bottom:1px solid #d0dfe1;padding:.79em 1.16em;font-size:1em;font-weight:500;line-height:1.61;word-break:normal;line-break:strict;white-space:normal;overflow-wrap:anywhere;color:#19394e}
+#fees #courses32 #grad43 #change63 .compare63 thead th{font-weight:700;background:#eaf1f5;line-height:1.51;padding-block:.69em}
+#fees #courses32 #grad43 #change63 .compare63 thead th+th{color:#0e514b;background:#dff0ec}
+#fees #courses32 #grad43 #change63 .compare63 th:first-child{padding-right:1.28em}
+#fees #courses32 #grad43 #change63 .compare63 tbody th{background:#f7f9fb;color:#385164}
+#fees #courses32 #grad43 #change63 .compare63 tbody th:after{position:absolute;content:"";top:50%;right:.41em;transform:translateY(-50%) rotate(45deg);border-top:2px solid #678d8e;border-right:2px solid #678d8e;width:.45em;height:.45em;z-index:1}
+#fees #courses32 #grad43 #change63 .compare63 tbody td{background:#fff}
+#fees #courses32 #grad43 #change63 .compare63 tbody td strong{font:inherit;font-weight:700;font-size:1em;line-height:inherit;color:#095650;white-space:normal;display:inline;margin:0;letter-spacing:0}
+#fees #courses32 #grad43 #change63 .compare63 tr:last-child>*{border-bottom:0}
+#fees #courses32 #grad43 .study58 .cause63{border-left:3px solid #a11850;padding:.07em 0 .06em .89em;line-height:1.69;margin:.96em 0 1.26em}
+#fees #courses32 #grad43 .study58 .cause63 h4{font:700 clamp(.975rem,1.28vw,1.035rem)/1.58 var(--ser32);margin:0 0 .31em;color:#822344}
+#fees #courses32 #grad43 .study58 .cause63 p{font-size:clamp(.877rem,1.12vw,.936rem);color:#234254;line-height:1.7}
+#fees #courses32 #grad43 #day63{scroll-margin-top:12px;border-top:2px solid #1e6c68;padding:1.04em 0 0;font-size:clamp(.898rem,1.18vw,.957rem)}
+#fees #courses32 #grad43 #day63 .pre62{font-size:.893rem;line-height:1.5;color:#0b5955}
+#fees #courses32 #grad43 #day63 #seatTitle55{font:700 clamp(1.18rem,1.73vw,1.36rem)/1.52 var(--ser32);letter-spacing:0;color:#17364d}
+#fees #courses32 #grad43 #day63 .unit63{color:#2a485b;line-height:1.66;margin:.36em 0 .96em}
+#fees #courses32 #grad43 #day63 .steps63{margin:0;padding:0;list-style:none}
+#fees #courses32 #grad43 #day63 .steps63 li{position:relative;display:block;padding:0 0 .88em 5.3em;line-height:1.66}
+#fees #courses32 #grad43 #day63 .steps63 li:last-child{padding-bottom:0}
+#fees #courses32 #grad43 #day63 .steps63 li:before{position:absolute;left:3.95em;top:.57em;width:.6em;height:.6em;border-radius:50%;background:#247971;content:"";z-index:1}
+#fees #courses32 #grad43 #day63 .steps63 li:not(:last-child):after{position:absolute;left:4.23em;top:.77em;bottom:-.64em;width:1px;background:#acd0c9;content:""}
+#fees #courses32 #grad43 #day63 .steps63 time,#fees #courses32 #grad43 #day63 .steps63 .noon63{position:absolute;left:0;top:.06em;display:block;font-size:1.06em;font-weight:700;color:#125651;font-family:inherit;width:3.13em;line-height:1.63;text-align:right;font-variant-numeric:tabular-nums}
+#fees #courses32 #grad43 #day63 .steps63 .noon63{font-size:.947em;line-height:1.8;width:3.45em}
+#fees #courses32 #grad43 #day63 .steps63 h4{font-size:1.045em;font-family:inherit;line-height:1.64;font-weight:700;color:#104f50;padding-top:.04em;border:0;margin:0 0 .15em}
+#fees #courses32 #grad43 #day63 .steps63 p{font-size:.987em;color:#213f53;line-height:1.67;letter-spacing:0}
+#fees #courses32 #grad43 #day63 .load63{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.18em .32em;font-size:.913em;line-height:1.65;color:#264959;padding:.71em .81em;margin-top:1.08em;background:#eef6f4}
+#fees #courses32 #grad43 #day63 .load63 b{font-weight:700;color:#125752}
+#fees #courses32 #grad43 #practice54 #review62 .marks62 dd strong{color:#0c5650;font-weight:700}
+#fees #courses32 #grad43 #practice54 #review62 .marks62>div+div dd strong{color:#872446}
+#fees #courses32 #grad43 .team58 dl>div{line-height:1.66}
+#fees #courses32 #grad43 .team58 dl>div+div{margin-top:.54em;padding-top:.54em}
+#fees #courses32 #grad43 .ask53 h3{text-wrap:balance}
+@media(max-width:1030px){
+#fees #courses32 #grad43 #change63 .compare63 col:first-child{width:32%}
+#fees #courses32 #grad43 #change63 .compare63 :is(th,td){padding-inline:1em}
+}
+@media(max-width:880px){
+#fees #courses32 #grad43 .inside53 .nav58{align-items:stretch;margin:.24em 0 .41em;gap:0}
+#fees #courses32 #grad43 .inside53 .nav58 button{font-size:clamp(.82rem,3.5vw,.938rem);min-height:44px}
+#fees #courses32 #grad43 .transfer62{padding:.83em 0 1.21em}
+#fees #courses32 #grad43 #change63{padding-top:1.13em;margin-bottom:1.26em}
+#fees #courses32 #grad43 #change63 .compare63 :is(th,td){font-size:clamp(.875rem,3.56vw,.942rem)}
+#fees #courses32 #grad43 #change63 #changeTitle63{font-size:clamp(1.06rem,4.73vw,1.4rem)}
+#fees #courses32 #grad43 #change63 .compare63 col:first-child{width:35%}
+#fees #courses32 #grad43 #day63{font-size:clamp(.884rem,3.72vw,.957rem);padding-top:1.09em}
+#fees #courses32 #grad43 #day63 #seatTitle55{font-size:clamp(1.084rem,4.78vw,1.37rem)}
+#fees #courses32 #grad43 #day63 .load63{padding:.82em 1em}
+}
+@media(max-width:600px){
+#fees #courses32 #grad43 #change63 .compare63 col:first-child{width:36%}
+#fees #courses32 #grad43 #change63 .compare63 th,#fees #courses32 #grad43 #change63 .compare63 td{padding:.83em .68em;line-height:1.61}
+#fees #courses32 #grad43 #change63 .compare63 th:first-child{padding:.83em 1.18em .83em .59em}
+#fees #courses32 #grad43 #change63 .compare63 td,#fees #courses32 #grad43 #change63 .compare63 thead th+th{padding-left:1em}
+#fees #courses32 #grad43 #change63 .compare63 thead th{padding-block:.61em}
+#fees #courses32 #grad43 #change63 .compare63 tbody th{font-size:clamp(.851rem,3.53vw,.913rem)}
+#fees #courses32 #grad43 #change63 #changeTitle63{font-size:clamp(1rem,4.55vw,1.249rem);letter-spacing:0}
+#fees #courses32 #grad43 .study58 .cause63{margin:1em 0 1.2em}
+}
+@media(max-width:360px){
+#fees #courses32 #grad43 .inside53 .nav58 button{font-size:.778rem}
+#fees #courses32 #grad43 #change63 #changeTitle63{font-size:4.49vw}
+#fees #courses32 #grad43 #change63 .compare63 thead th{font-size:.825rem}
+#fees #courses32 #grad43 #change63 .compare63 tbody td{font-size:.851rem}
+#fees #courses32 #grad43 #change63 .compare63 tbody th{font-size:.824rem}
+#fees #courses32 #grad43 #day63 .steps63 h4{font-size:1em}
+}
+#fees #courses32 #grad43 #journal63{display:grid;grid-template-columns: .86fr 1.17fr;align-items:center;gap:clamp(1em,3vw,2.42em);padding:1.3em 0 1.7em;margin:0 0 1em;border-bottom:1px solid #b4cbd3;font-size:clamp(.9rem,1.12vw,.974rem);color:#1f3a4d}
+#fees #courses32 #grad43 #journal63 .logIntro63 p{line-height:1.88;color:#253f50;margin:0;font-size:1em}
+#fees #courses32 #grad43 #journal63 .logIntro63 .pre62{font-size:.92em;color:#115d56;letter-spacing:.05em;font-weight:700}
+#fees #courses32 #grad43 #journal63 #logTitle63{color:#17364d;font:700 clamp(1.29rem,2vw,1.68rem)/1.52 var(--ser32);margin:.33em 0 .54em;letter-spacing:.009em}
+#fees #courses32 #grad43 #journal63 #logTitle63 span{display:inline-block}
+#fees #courses32 #grad43 #journal63 strong{color:#09544e}
+#fees #courses32 #grad43 #journal63 .logPaper63{background:#f4f8f8;border-top:3px solid #1b625d;padding:.93em 1.28em .91em;font-size:.95em}
+#fees #courses32 #grad43 #journal63 .logPaper63 h4{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:.3em;margin:0 0 .3em;font-size:1.06em;font-weight:700;line-height:1.61;color:#104f4d;font-family:inherit}
+#fees #courses32 #grad43 #journal63 .logPaper63 h4 span{font-size:.87em;color:#41616b;font-weight:600}
+#fees #courses32 #grad43 #journal63 .logPaper63 dl{margin:0}
+#fees #courses32 #grad43 #journal63 .logPaper63 dl>div{display:grid;grid-template-columns:5.9em 1fr;border-top:1px solid #ccdedd;padding:.52em 0;line-height:1.65}
+#fees #courses32 #grad43 #journal63 .logPaper63 dt,#fees #courses32 #grad43 #journal63 .logPaper63 dd{margin:0;font-size:1em;line-height:1.67;font-weight:500;color:#1d3b4f}
+#fees #courses32 #grad43 #journal63 .logPaper63 dt{font-weight:700;color:#0e5350}
+#fees #courses32 #grad43 #journal63 .logPaper63 p{border-top:1px solid #a2bcba;margin:.11em 0 0;padding:.58em 0 0;font-size:1em;line-height:1.68;color:#193a4d}
+#fees #courses32 #grad43 #journal63 .logPaper63 p b{font-weight:700;color:#872444;margin-right:.9em}
+@media(max-width:880px){
+#fees #courses32 #grad43 #journal63{grid-template-columns:1fr;gap:1.07em;padding:1em 0 1.52em;font-size:clamp(.91rem,3.8vw,.981rem)}
+#fees #courses32 #grad43 #journal63 .logIntro63 p{line-height:1.74}
+#fees #courses32 #grad43 #journal63 #logTitle63{font-size:clamp(1.21rem,5.2vw,1.48rem);margin:.18em 0 .37em}
+#fees #courses32 #grad43 #journal63 .logPaper63{padding:.74em .94em .89em;font-size:clamp(.888rem,3.67vw,.95rem)}
+#fees #courses32 #grad43 #journal63 .logPaper63 dl>div{grid-template-columns:5.72em 1fr}
+}
+@media(max-width:375px){
+#fees #courses32 #grad43 #journal63 .logPaper63{padding:.77em}
+#fees #courses32 #grad43 #journal63 .logPaper63 dl>div{grid-template-columns:1fr;gap:.1em}
+}
+
+#fees #courses32 #grad43 #change63 .compare63 tbody th span{font:inherit;display:inline-block;color:inherit;padding:0;margin:0;letter-spacing:0;line-height:inherit}
+@media(max-width:359px){#fees #courses32 #grad43 #change63 .compare63 col:first-child{width:38%}}
+

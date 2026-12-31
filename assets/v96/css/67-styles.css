@@ -1,0 +1,163 @@
+
+/* 桜灯塾のご案内 */
+body:has(#school:target,#school :target){background:white;--fl76:#ab1750;--ink76:#162f49;--rule76:#d6dfe4;--ser76:"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;--sans76:"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo","Noto Sans CJK JP",sans-serif}
+body:has(#school:target,#school :target) header.sitebar .hd.wrap{display:flex;width:min(92%,1300px);gap:clamp(14px,2.4vw,36px);justify-content:space-between;align-items:center;height:78px}
+body:has(#school:target,#school :target) header.sitebar :is(.wide,.modes11,.topnav69,#menu nav:not(.menu76),#menu){display:none!important}
+body:has(#school:target,#school :target) header.sitebar .nav76{display:flex;flex:1;justify-content:flex-end;gap:clamp(13px,2.4vw,38px);font:600 .94rem/1.5 var(--sans76);letter-spacing:.02em;color:var(--ink76);white-space:nowrap}
+body:has(#school:target,#school :target) header.sitebar .nav76 a:is(:hover,[aria-current]){color:var(--fl76)}
+body:has(#school:target,#school :target) header.sitebar .ask11{display:flex;color:white;background:#b50d51;text-decoration:none;font:600 .94rem/1.3 var(--sans76);letter-spacing:.025em;align-items:center;justify-content:center;padding:12px 20px;border-radius:5px;min-height:44px;white-space:nowrap}
+body:has(#school:target,#school :target) header.sitebar .ask11:hover{background:#901040}
+#school.oubi76{width:100%;max-width:none;margin:0;padding:0;background:white;color:var(--ink76);font:400 1rem/1.85 var(--sans76);letter-spacing:.02em}
+#school.oubi76 :is(p,figure,h1,h2,h3,dl,dd,ul){margin:0;padding:0}
+#school.oubi76 :is(a,summary):focus-visible{outline:2px solid #0c6670;outline-offset:2px}
+#school.oubi76 :is(a,summary){-webkit-tap-highlight-color:#b02b5415;touch-action:manipulation}
+#school.oubi76 :is(h1,h2,h3){font-family:var(--ser76);color:var(--ink76);letter-spacing:.035em;line-height:1.58;font-weight:650;text-wrap:pretty}
+#school .cover76{background:linear-gradient(135deg,#fff9fa,#fffdfd 55%,#fff8f9);border-bottom:1px solid #eadfe2}
+#school .wrap76{width:min(88%,1090px);margin:auto;display:grid;grid-template-columns:1.07fr 1fr;gap:clamp(28px,3.2vw,52px) 6%;align-items:center;padding:clamp(30px,3.5vw,56px) 0 clamp(35px,3.5vw,56px)}
+#school .eyebrow76{display:flex;align-items:center;gap:.56em;font:600 1.04rem/1.6 var(--ser76);letter-spacing:.12em;color:var(--fl76)}
+#school .eyebrow76 svg{width:1.34em;height:1.34em;color:#e89db8}
+#school.oubi76 h1{font-size:clamp(1.7rem,2.74vw,2.35rem);margin:.32em 0 .48em;letter-spacing:.035em;line-height:1.52;font-feature-settings:"palt"}
+#school .intro76 .lead76{font:500 1.02rem/1.95 var(--sans76);letter-spacing:.03em;color:#253d54;text-wrap:pretty;max-width:30em}
+#school.oubi76 strong{color:#a81148;font-weight:650}
+#school.oubi76 .image76{min-width:0;position:relative}
+#school .image76 img{display:block;border-radius:52px 4px 4px 4px;object-fit:cover;width:100%;height:clamp(240px,21vw,290px);object-position:52% 58%}
+#school .image76 figcaption{color:#fff;position:absolute;bottom:0;right:0;font:500 .875rem/1.6 var(--sans76);letter-spacing:.055em;padding:4px 14px;background:#15293fce;border-radius:4px 0 4px 0}
+#school nav.index76{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:white;border-top:2px solid #b13a65;border-bottom:1px solid #dfd5d9;box-shadow:0 5px 18px #47203306;font:inherit}
+#school .index76 a{display:flex;align-items:center;justify-content:flex-start;gap:clamp(12px,1.54vw,24px);color:var(--ink76);padding:clamp(17px,1.6vw,25px) 5% clamp(17px,1.6vw,25px) 9%;text-decoration:none;position:relative;line-height:1.4;transition:background .14s}
+#school .index76 a:nth-child(n+4){border-top:1px solid #e8dfe2}
+#school .index76 a:not(:nth-child(3n)):after{position:absolute;content:"";inset:21% 0 21% auto;width:1px;background:#e4dce0}
+#school .index76 svg{width:clamp(31px,3vw,42px);height:auto;flex:none;stroke:var(--fl76);fill:none;stroke-width:1.82;stroke-linecap:round;stroke-linejoin:round}
+#school .index76 :is(b,small){display:block}
+#school .index76 b{font:650 clamp(1.03rem,1.42vw,1.21rem)/1.5 var(--ser76);letter-spacing:.045em}
+#school .index76 small{font:400 .89rem/1.65 var(--sans76);letter-spacing:.01em;color:#48586a;margin-top:.21rem}
+#school .index76 a:is(:hover,:focus-visible,:active),#school .routes76 a:is(:hover,:focus-visible),#school .open76 summary:is(:hover,:focus-visible){background:#fff3f6;color:#a01346}
+#school .body76{width:min(87%,1000px);margin:auto;padding:10px 0 0}
+#school .part76{display:grid;grid-template-columns:24% minmax(0,1fr);gap:0 5%;align-items:start;padding:clamp(38px,4.1vw,64px) 0;border-bottom:1px solid var(--rule76);scroll-margin-top:0}
+#school .part76:first-child{border-top:0}
+#school .part76:last-child{border-bottom:0}
+#school .part76 .from8{grid-column:1/-1}
+#school.oubi76 .part76 h2{font-size:clamp(1.17rem,1.85vw,1.43rem);color:var(--fl76);padding-left:.8em;border-left:3px solid #be3064;line-height:1.5}
+#school.oubi76 .copy76 h3{font-size:clamp(1.2rem,1.85vw,1.46rem);margin-bottom:.52em}
+#school.oubi76 .copy76 p{font:400 1rem/1.9 var(--sans76);letter-spacing:.025em;color:#243c53;margin:.6em 0;text-wrap:pretty}
+#school.oubi76 .copy76 :is(p:first-child,details:first-child){margin-top:0}
+#school.oubi76 .copy76 p:last-child{margin-bottom:0}
+#school.oubi76 .rows76{margin:1rem 0}
+#school .rows76>div{border-top:1px solid #dbe3e9;display:grid;grid-template-columns:7.6em 1fr;padding:14px 0;align-items:baseline;line-height:1.8}
+#school .rows76 dt{font:650 1.06rem/1.7 var(--ser76);color:#922047}
+#school.oubi76 .open76{padding:0;border:0;margin:1.15rem 0 0;color:#163b51;scroll-margin-top:11px}
+#school.oubi76 .open76+.open76{margin-top:.55rem}
+#school.oubi76 .open76 summary{background:#f4f7f9;font:600 1rem/1.7 var(--sans76);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;list-style:none}
+#school .open76 summary::-webkit-details-marker{display:none}
+#school .open76 summary:after{content:"＋";font:500 1.2rem/1 var(--sans76);color:var(--fl76);flex:none}
+#school .open76[open] summary:after{content:"−"}
+#school .open76 .more76{padding:18px 10px 16px}
+#school .more76 .omu17{margin:0;padding:0;border:0}
+#school .copy76 .owner76{display:flex;align-items:center;gap:22px;margin-bottom:1rem}
+#school .owner76 img{border-radius:50%;width:98px;height:98px}
+#school.oubi76 .owner76 h3{margin-bottom:0}
+#school.oubi76 .owner76 p{margin-top:.25em}
+#school .copy76 .note76{margin-top:1.15rem}
+#school .copy76 .under76,#school .trail76 a,#school .copy76 .link8{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-decoration-color:#8bafb0;text-underline-offset:.34em;font:600 1rem/1.7 var(--sans76);color:#125a60}
+#school .copy76 .link8:after{display:none}
+#school .wins76{list-style:none}
+#school .wins76 li,#school .routes76 a{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:1px solid var(--rule76);padding:15px 0}
+#school .wins76 li:last-child,#school .routes76 a:last-child{border-bottom:1px solid var(--rule76)}
+#school .copy76 :is(.routes76,.wins76) small{font:400 .93rem/1.7 var(--sans76);color:#41586d;display:block;letter-spacing:.01em}
+#school .copy76 :is(.routes76,.wins76) b{font:650 1.09rem/1.7 var(--ser76);display:block}
+#school .wins76 strong{font:500 1.86rem/1.2 Georgia,serif;white-space:nowrap}
+#school .wins76 strong span{font:500 .94rem/1.5 var(--sans76);margin-left:.28rem}
+#school .routes76 a{text-decoration:none;color:#132e48}
+#school .routes76 em{color:#a1124a;font:600 .95rem/1.7 var(--sans76);text-decoration:underline;text-underline-offset:.32em;white-space:nowrap}
+#school .gallery76{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 6px}
+#school .gallery76 img{display:block;width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;border-radius:3px}
+#school .gallery76 figcaption{font:500 .94rem/1.6 var(--sans76);color:#485975;margin-top:6px}
+#school .close76{text-align:center;background:#faf5f7;padding:48px 20px 32px}
+#school .close76 h2{font-size:clamp(1.3rem,2.2vw,1.7rem)}
+#school.oubi76 .close76 p{margin:.85rem auto;text-wrap:pretty}
+#school .consult76{display:inline-flex;align-items:center;justify-content:center;padding:14px 40px;color:white;background:#b50d51;text-decoration:none;font-weight:600;border-radius:5px;margin:12px auto 26px}
+#school .consult76:hover{background:#8e0e43}
+#school .trail76{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+
+@media(max-width:1090px){
+body:has(#school:target,#school :target) header.sitebar .nav76 a:nth-child(n+4){display:none}
+body:has(#school:target,#school :target) header.sitebar .hd.wrap details#menu{display:block!important;flex:none;margin:0}
+body:has(#school:target,#school :target) header.sitebar .hd.wrap details#menu[open] nav.menu76{display:block!important;max-height:calc(100dvh - 78px);overflow:auto}
+body:has(#school:target,#school :target) header.sitebar .hd.wrap{gap:14px}
+#school .wrap76{width:91%;column-gap:4%;grid-template-columns:1.15fr 1fr}
+#school .index76 a{padding-left:6%;gap:10px}
+#school .index76 small{font-size:.875rem}
+#school .body76{width:90%}
+#school .part76{grid-template-columns:22% minmax(0,1fr);column-gap:4%}
+}
+@media(max-width:830px){
+body:has(#school:target,#school :target) header.sitebar .nav76 a:not(:nth-child(2)){display:none}
+body:has(#school:target,#school :target) header.sitebar .hd.wrap{height:68px;gap:10px;width:94%}
+body:has(#school:target,#school :target) header.sitebar .nav76{font-size:.9rem}
+#school .wrap76{grid-template-columns:1fr;gap:22px;width:min(89%,635px);padding:26px 0}
+#school .intro76 .lead76{max-width:none;font-size:1rem;line-height:1.8}
+#school.oubi76 h1{font-size:clamp(1.44rem,5.9vw,2.08rem);line-height:1.5;margin:.36em 0 .45em}
+#school .eyebrow76{font-size:.94rem}
+#school .image76{order:3}
+#school .image76 img{height:auto;aspect-ratio:2.62;border-radius:26px 2px 2px}
+#school .image76 figcaption{font-size:.8125rem;padding:3px 10px}
+#school nav.index76{grid-template-columns:1fr 1fr}
+#school .index76 a{gap:10px;padding:15px 3% 15px 9%;min-height:62px}
+#school .index76 a:after{content:none!important}
+#school .index76 a:nth-child(odd){border-right:1px solid #e7dfe1}
+#school .index76 a:nth-child(3){border-top:1px solid #e8dfe2}
+#school .index76 svg{width:28px}
+#school .index76 b{font-size:1.06rem;letter-spacing:0}
+#school .body76{width:min(89%,635px);padding:0}
+#school.oubi76 .part76{grid-template-columns:1fr;padding:28px 0 32px;scroll-margin-top:0}
+#school.oubi76 .part76 h2{font-size:1.21rem;margin-bottom:.95em;line-height:1.35}
+#school.oubi76 .copy76 h3{font-size:1.13rem;letter-spacing:.01em}
+#school.oubi76 .copy76 p,#school .rows76>div{line-height:1.8}
+#school .rows76>div{grid-template-columns:6.85em 1fr}
+#school .copy76 .owner76{gap:16px;align-items:start}
+#school .owner76 img{width:80px;height:80px}
+#school .gallery76{gap:11px}
+#school .gallery76 img{aspect-ratio:1.28}
+}
+@media(max-width:610px){
+body:has(#school:target,#school :target) header.sitebar .hd.wrap{gap:9px}
+body:has(#school:target,#school :target) header.sitebar .ask11{padding:9px 12px;min-height:40px;font-size:.875rem}
+body:has(#school:target,#school :target) header.sitebar .word11{display:flex;flex-direction:row;align-items:center;gap:5px;min-width:0;flex-shrink:1;margin:0}
+body:has(#school:target,#school :target) header.sitebar .word11 img{width:71px;height:auto}
+body:has(#school:target,#school :target) header.sitebar .word11>span{display:none}
+#school .index76 small{display:none}
+#school .index76 a{padding:13px 2% 13px 6%;gap:clamp(5px,1.8vw,10px);min-height:60px}
+#school .index76 b{font-size:clamp(.94rem,3.95vw,1.07rem);font-feature-settings:"palt";letter-spacing:.015em}
+#school .index76 svg{width:clamp(22px,6.3vw,28px)}
+#school .rows76>div{grid-template-columns:1fr;gap:3px;padding:11px 0}
+#school .routes76 a{flex-direction:column;align-items:start;gap:6px;padding:14px 2px}
+#school .copy76 .owner76{display:block}
+#school .owner76 img{float:left;width:69px;height:69px;margin:0 15px 7px 0}
+#school .copy76 .owner76:after{display:block;content:"";clear:both}
+#school.oubi76 .open76 summary{padding:13px 11px;gap:8px;letter-spacing:0}
+#school .open76 .more76{padding:15px 0}
+#school .wins76 li{gap:8px}
+#school .copy76 .wins76 b{font-size:1rem;letter-spacing:0}
+#school .wins76 strong{font-size:1.6rem}
+#school .close76{padding:32px 5% 20px}
+}
+@media(max-width:370px){
+#school .wrap76{width:91%;gap:17px;padding-top:20px}
+#school.oubi76 h1{font-size:clamp(1.24rem,6.35vw,1.45rem)}
+#school .index76 b{font-size:.875rem;letter-spacing:0}
+#school .index76 a{min-height:56px;padding-left:5%}
+body:has(#school:target,#school :target) header.sitebar .hd.wrap{gap:6px}
+body:has(#school:target,#school :target) header.sitebar .word11 img{width:60px}
+body:has(#school:target,#school :target) header.sitebar .ask11{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){#school.oubi76 *{transition:none}}
+
+#school.oubi76 .keep76{display:inline-block}
+#school .copy76 .routes76 small{line-height:1.67}
+#school .copy76 .routes76 b{margin-bottom:.2rem}
+#school .copy76 .note76{border-left:2px solid #b4c8cb;padding-left:.75rem}
+#school .copy76 .wins76 small{letter-spacing:0}
+body:has(#school:target,#school :target) header.sitebar #menu .menu76 a{font:550 1rem/1.55 var(--sans76);padding-block:11px}
+@media(max-width:410px){#school .open76 summary{font-feature-settings:"palt"}}
+@media(max-width:350px){#school.oubi76 .open76 summary{font-size:.94rem;gap:5px;padding-inline:8px}}
+@media(min-width:831px) and (max-width:938px){#school .index76 a{gap:6px;padding-left:4%}#school .index76 small{font-feature-settings:"palt";letter-spacing:0}}
+

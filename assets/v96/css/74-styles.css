@@ -1,0 +1,74 @@
+
+/* Follow the selected school year, including shared cells for grades 1 and 2. */
+#online3 #price23 table.ratesR[data-year83] thead th{background:#1a354d}
+#online3 #price23 table.ratesR[data-year83] thead th.year83{background:#92234a;box-shadow:inset 0 -3px #e5a3b8}
+#online3 #price23 table.ratesR[data-year83] tbody td{background:#fff}
+#online3 #price23 table.ratesR[data-year83] tbody :is(.priceR,.month30) td{color:#142e47}
+#online3 #price23 table.ratesR[data-year83] tbody .month30 td{background:#f2f7f9}
+#online3 #price23 table.ratesR[data-year83] tbody td.year83{background:#fcf3f5}
+#online3 #price23 table.ratesR[data-year83] tbody :is(.priceR,.month30) td.year83{background:#faecf1;color:#8f2149}
+#fees #courses32 #sheets34 #soloFees35 table .picked82{background:#fceff3;color:#8b1241;font-weight:650}
+#fees #courses32 #sheets34 #combo32 #passFees35 tbody tr :is(td,th).picked82{background:#fceff3;color:#8b1241;box-shadow:inset 0 -2px #a72f5b;font-weight:700}
+#fees #courses32 #sheets34 #revisit82{min-height:44px;text-decoration:underline}
+#fees #courses32 #sheets34 #combo32 #initialMix83[hidden],#fees #courses32 #sheets34 #combo32 #only51[hidden]{display:none!important}
+#fees #initialMix83{margin:1rem 0;padding:.85rem .9rem;border-top:2px solid #9c244e;background:#fcf6f7;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .75rem;justify-content:space-between}
+#fees #courses32 #combo32 #initialMix83 h3{font:650 1rem/1.5 var(--sans76,sans-serif);letter-spacing:0;color:#17364b;margin:0;padding:0;border:0}
+#fees #courses32 #combo32 #initialMix83 strong{color:#921444;white-space:nowrap;font-size:1.12rem}
+#fees #courses32 #combo32 #initialMix83 p{font-size:.9rem;line-height:1.55;flex-basis:100%;margin:.25rem 0 0;color:#405569}
+@media(max-width:460px){
+ #school #costs a.trial81,#fees #courses32 #compare46 .trial81{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.1em .5em}
+ #school #costs a.trial81 .time81,#fees #courses32 #compare46 .trial81 .time81{display:block;margin:0;line-height:1.45}
+ #school #costs a.trial81 .title82,#fees #courses32 #compare46 .trial81 .title82{font-size:.94rem;line-height:1.6}
+ #school #costs a.trial81 b,#fees #courses32 #compare46 .trial81 b{white-space:nowrap}
+ #school #firstList82>.saved82{padding-inline:.22em}
+}
+
+#school.oubi76 .entry83{display:flex;flex-direction:column;align-items:center;margin:1.1rem auto 1.35rem}
+#school.oubi76 .entry83 .consult76{margin:0 auto}
+#school .pupil83{color:#12595e;font-size:.96rem;font-weight:600;padding:.76rem .1rem;line-height:1.6;text-underline-offset:.22em;min-height:44px}
+#consult .who83{display:grid;grid-template-columns:1fr 1fr;width:min(100%,26rem);border:1px solid #acbec7;margin:1rem 0 .8rem;padding:0;border-radius:5px;overflow:hidden;min-width:0;background:white}
+#consult .who83 label{position:relative;display:flex;cursor:pointer;min-width:0;margin:0;padding:0}
+#consult .who83 input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
+#consult .who83 span{display:flex;width:100%;align-items:center;justify-content:center;color:#16344a;font-size:1rem;font-weight:650;min-height:46px;line-height:1.4;padding:.55rem .1rem;letter-spacing:0}
+#consult .who83 label:hover span{background:#fbf0f4}
+#consult .who83 input:checked+span{color:white;background:#a7134e}
+#consult .who83 input:focus-visible+span{outline:2px solid #0d6064;outline-offset:-4px}
+#consult .who83 input:checked:focus-visible+span{outline-color:white}
+#consult #gradeLabel83[hidden]{display:none}
+#consult .choices.alone83{grid-template-columns:1fr}
+#consult .col #note83{margin:0 0 1.2rem;font-size:1rem;line-height:1.8;text-wrap:pretty}
+#consult .col .notice8{margin-block:1rem}
+#consult .col .draft{margin-top:1.75rem}
+#consult .col #message{font-size:1rem;line-height:1.8;text-wrap:pretty}
+@media(max-width:600px){
+ #consult .col .draft{padding:1rem .92rem;margin-top:1rem}
+ #consult .col .draft h2{font-size:1.15rem}
+ #consult .col #message{padding:.9rem;margin-block:1rem}
+ #consult .col .notice8{padding:.85rem 1rem}
+ #consult .col #note83{line-height:1.68}
+ #consult .who83{margin-block:.85rem}
+ #school .entry83 .pupil83{font-size:.91rem;letter-spacing:0}
+}
+
+#consult .col>#note83{margin-bottom:.7rem}
+#consult .col .draft{margin-top:.7rem}
+#consult .col .draft #help83{margin:.25rem 0 .9rem;font-size:.95rem;line-height:1.6}
+#consult #help83[hidden]{display:none}
+#consult #write83{line-height:1.5}
+#consult .col .draft .cta{min-height:46px}
+#fees #courses32 #sheets34 #combo32 #initialMix83 p span{display:inline-block}
+@media(max-width:600px){
+ #consult .col>.tag{display:none}
+ #consult .return16row{margin-bottom:.4rem}
+ #consult .col .draft h2{font-size:1.075rem;gap:.4rem;letter-spacing:0;margin-bottom:.52rem}
+ #consult .col .draft #help83{font-size:.9rem;margin-bottom:.75rem}
+ #consult .col .draft #message{line-height:1.68;padding:.76rem;margin:.75rem 0}
+ #consult .col .draft{padding:.87rem}
+ #consult .col .draft #msg{font-size:.875rem}
+ #consult .col .draft .choices{row-gap:.5rem}
+ #consult .col .draft .choices select{min-height:44px;line-height:1.32;padding-block:.6rem}
+ #fees #courses32 #combo32 #initialMix83{margin-top:.6rem;padding:.72rem}
+ #fees #courses32 #combo32 #initialMix83 p{letter-spacing:0;text-wrap:pretty}
+}
+
+

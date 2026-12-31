@@ -1,0 +1,96 @@
+
+/* 桜灯塾のご案内 第88案 */
+#school .wrap76{row-gap:clamp(26px,2.4vw,39px);padding-block:clamp(30px,3vw,51px) 18px}
+#school .intro76 .lead76{line-height:1.84}
+#school .welcome77{grid-column:1/-1;display:flex;gap:12px 26px;align-items:center;justify-content:center;line-height:1.7;color:#273e56;margin-top:-12px;font-weight:500}
+#school .welcome77 a,#school .shortcut77 a{min-height:44px;display:inline-flex;align-items:center;color:#12595d;font-weight:600;text-decoration:underline;text-underline-offset:.31rem;text-decoration-color:#75a2a4}
+#school .welcome77 a:hover,#school .shortcut77 a:hover,#school .under76:hover{color:#9b1848;text-decoration-color:#bb5b79}
+#school .shortcut77{display:flex;flex-wrap:wrap;gap:0 1.35rem;margin:.7rem 0 0}
+#school.oubi76 .copy76 p.bio77{border-left:2px solid #c64972;padding-left:1em;color:#8d1d49}
+#school .body76 .copy76 .list77>div{padding:1rem 0;border-bottom:1px solid #dce4e8}
+#school .body76 .copy76 .list77>div:first-child{padding-top:0}
+#school .body76 .copy76 .list77>div:last-child{padding-bottom:.3rem;border:0}
+#school .body76 .copy76 .list77 dt{font-weight:650;color:#183855;line-height:1.65;margin-bottom:4px}
+#school .body76 .copy76 .list77 dd{color:#2e455c;line-height:1.8}
+#school .body76 .copy76 .lesson77{width:100%;max-width:none;table-layout:fixed;margin:1.1em 0 1em;font:500 1rem/1.6 var(--sans76);letter-spacing:.01em;color:var(--ink76);border-collapse:collapse;font-variant-numeric:tabular-nums}
+#school .lesson77 :is(th,td){text-align:left;padding:11px 13px;border:0;border-bottom:1px solid #dae3e9;vertical-align:middle}
+#school .lesson77 thead th{color:#2d4154;background:#f2f6f8;font-weight:600}
+#school .lesson77 thead th:first-child{width:33%}
+#school .lesson77 thead th:nth-child(2){width:23%}
+#school .lesson77 tbody th{color:#142e46;font-weight:650}
+#school .lesson77 small{display:block;font:400 .89rem/1.55 var(--sans76);color:#4c6073}
+#school.oubi76 .copy76 .books77 b{margin-right:.82em;color:#98214c;font-weight:650}
+#school .copy76 .feeTitle77{display:flex;gap:.4em .85em;align-items:baseline;flex-wrap:wrap}
+#school .copy76 .feeTitle77 span{font:500 .92rem/1.7 var(--sans76);color:#486074}
+#school .routes76 a.route77{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,1.16fr);align-items:start;padding:18px 6px;gap:.22rem 4%;color:#19344f}
+#school .routes76 .route77 .cap77{grid-column:1;grid-row:1}
+#school .routes76 .route77 .cap77 b{font:650 1.15rem/1.5 var(--ser76);color:#17344e;margin:0 0 3px}
+#school .routes76 .route77 .cap77 small{font-size:.94rem;color:#41566b}
+#school .routes76 .route77 .numbers77{grid-column:2;grid-row:1/3;align-self:center;font-size:1rem;line-height:1.7}
+#school .routes76 .route77 .numbers77>span{display:flex;align-items:baseline;justify-content:space-between;gap:2px 7px;padding-block:.17rem;flex-wrap:wrap}
+#school .routes76 .route77 .numbers77 strong{font:650 1.08rem/1.45 var(--sans76);letter-spacing:0;white-space:nowrap;color:#932049;font-variant-numeric:tabular-nums;margin-left:auto}
+#school .routes76 .route77 em{grid-column:1;grid-row:2;color:#135a60;text-decoration-color:#8bafb0;font-size:.94rem;line-height:1.85}
+#school.oubi76 .copy76 p.terms77{margin:.88rem 0;font-size:.94rem}
+#school #faq77 .copy76 .open76{margin:0;border-bottom:1px solid var(--rule76)}
+#school #faq77 .open76:first-child{border-top:1px solid var(--rule76)}
+#school #faq77 .open76:not([open]) summary{background:white}
+#school #faq77 .open76:not([open]) summary:hover{background:#fff7f9}
+#school #faq77 .open76 summary{padding:1.06rem .5em;line-height:1.73}
+#school #faq77 .more76 .under76{display:flex;width:fit-content;margin-top:.35rem}
+#school.oubi76 .copy76 details[open] .more76{padding-inline:.65rem}
+#school .body76 .open76 summary{text-wrap:pretty}
+#school .close76{scroll-margin-top:10px}
+@media (max-width:1030px) and (min-width:831px){#school .routes76 a.route77{grid-template-columns:minmax(0,.83fr) minmax(255px,1.22fr);column-gap:2%}#school .routes76 .route77 .numbers77 strong{font-size:1rem}}
+@media (max-width:830px){
+ #school .wrap76{row-gap:19px;padding:24px 0}
+ #school .intro76 .lead76{line-height:1.77}
+ #school .welcome77{order:2;margin:-8px 0;gap:0 14px;font-size:.94rem}
+ #school .lesson77 :is(th,td){padding:10px}
+ #school .body76 .open76 summary{line-height:1.55}
+ #school .copy76 .feeTitle77{margin-bottom:.72em}
+}
+@media(max-width:645px){
+ #school .welcome77{justify-content:space-between;flex-wrap:wrap;letter-spacing:0;font-size:.89rem;gap:0 7px}
+ #school .welcome77 a{font-size:.9rem}
+ #school .routes76 a.route77{display:flex;flex-flow:column;align-items:stretch;padding:14px 0 11px;gap:4px}
+ #school .routes76 a.route77 .cap77{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+ #school .routes76 .route77 .cap77 b{font-size:1.1rem;margin:0}
+ #school .routes76 .route77 .cap77 small{font-size:.89rem;letter-spacing:0}
+ #school .routes76 .route77 .numbers77{align-self:stretch;font-size:.96rem;letter-spacing:0}
+ #school .routes76 .route77 .numbers77>span{padding:1px 0}
+ #school .routes76 .route77 .numbers77 strong{font-size:1.04rem}
+ #school .routes76 .route77 em{font-size:.93rem}
+ #school .copy76 .lesson77 thead th:first-child{width:32%}
+ #school .copy76 .lesson77 thead th:nth-child(2){width:23%}
+ #school .body76 .copy76 .lesson77{font-size:.96rem;letter-spacing:0;margin:.8em 0;line-height:1.54}
+ #school .lesson77 :is(th,td){padding:8px 3px}
+ #school .lesson77 small{font-size:.875rem;line-height:1.55}
+ #school .lesson77 tbody th{font-feature-settings:"palt"}
+ #school.oubi76 .copy76 details[open] .more76{padding-inline:.18rem}
+ #school #faq77 .open76 summary{padding-inline:3px}
+ #school .copy76 .shortcut77{gap:0 1rem}
+}
+@media(max-width:419px){
+ #school .welcome77{justify-content:center;flex-direction:column;line-height:1.55;margin:0 0 -10px;gap:0}
+ #school .welcome77 a{min-height:40px}
+ #school .body76 .copy76 .lesson77{font-size:.91rem}
+ #school .lesson77 :is(td,th){font-feature-settings:"palt"}
+ #school .routes76 .route77 .numbers77>span{font-size:.93rem}
+}
+@media(max-width:370px){
+ #school .wrap76{padding-top:18px;row-gap:15px}
+ #school.oubi76 h1{font-size:clamp(1.2rem,6.12vw,1.42rem);letter-spacing:.005em}
+ #school .intro76 .lead76{letter-spacing:.01em;line-height:1.69}
+ #school .routes76 .route77 .numbers77 strong{font-size:.94rem}
+ #school .routes76 .route77 .numbers77>span{font-size:.875rem}
+ #school .body76 .copy76 .lesson77{font-size:.875rem}
+ #school .copy76 .lesson77 thead th:first-child{width:31%}
+ #school .copy76 .lesson77 thead th:nth-child(2){width:22%}
+ #school .copy76 .lesson77 :is(th,td){padding:7px 2px}
+}
+
+#school .criteria77{list-style:disc;margin:.7em 0 .7em 1.25em;padding:0;line-height:1.85;color:var(--ink76)}
+#school .criteria77 li::marker{color:#aa2856}
+
+#school #pass77 strong{white-space:nowrap}
+

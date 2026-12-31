@@ -1,0 +1,128 @@
+
+#fees #courses32 #grad43>summary{position:relative;display:block;padding:1.1em 2.1em 1.1em 0;cursor:pointer}
+#fees #courses32 #grad43>summary:after{position:absolute;top:50%;right:.06em;transform:translateY(-50%);color:var(--rose32)}
+#fees #grad43 .brief58{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.11fr);align-items:center;column-gap:1.6em;letter-spacing:0}
+#fees #grad43 .lead58{display:grid;row-gap:.38em;line-height:1.5}
+#fees #grad43 .lead58>span:first-child{display:flex;align-items:baseline;flex-wrap:wrap;gap:.24em 1em}
+#fees #grad43 .lead58 b{font-size:1.1em;letter-spacing:.01em;color:var(--nav32)}
+#fees #grad43 .lead58 strong{font-weight:700;font-size:.962em;color:var(--t32)}
+#fees #grad43 .support58{display:flex;flex-wrap:wrap;align-items:center;color:#394f60;font-size:.91em;font-weight:550;line-height:1.45;gap:.25em 0}
+#fees #grad43 .support58 span+span:before{content:"";display:inline-block;height:.94em;width:1px;margin:0 .7em;background:#a3b7be;vertical-align:-.06em}
+#fees #grad43 .rates58{display:grid;row-gap:.2em;font-size:.952em;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.5}
+#fees #grad43 .rates58>span{display:grid;grid-template-columns:34% 22% 44%;align-items:baseline;white-space:nowrap}
+#fees #grad43 .rates58>span>:nth-child(2){text-align:center}
+#fees #grad43 .rates58>span>:last-child{text-align:right}
+#fees #grad43 .rates58 b{font-weight:700;color:var(--rose32);font-size:1.176em}
+#fees #grad43 .rates58 .fields58{font-size:.878em;color:#526a78;border-bottom:1px solid #c8d7df;padding-bottom:.38em;margin-bottom:.12em;line-height:1.36}
+#fees #grad43 .nav58{display:none}
+#fees #grad43 .opening54{display:grid;grid-template-columns:minmax(0,.99fr) minmax(0,1.07fr);grid-template-rows:auto;grid-template-areas:none;align-items:start;column-gap:clamp(1.25em,2.5vw,2.08em)}
+#fees #grad43 .study58,#fees #grad43 .fees58{min-width:0}
+#fees #grad43 .why58{padding:1.2em 1.28em 1.25em;background:#17364d;color:#fff}
+#fees #grad43 .why58 .time58{font-weight:650;font-size:.846em;line-height:1.56;color:#ffcad9}
+#fees #grad43 .why58 #why58{font-size:clamp(1.1rem,1.8vw,1.4rem);margin:.16em 0 .24em;line-height:1.44;color:white;letter-spacing:0}
+#fees #grad43 .why58 #why58 strong{font:600 1.39em/1.08 Georgia,serif;letter-spacing:-.025em;margin:0 .07em;color:white}
+#fees #grad43 .why58 .ratio58{font-size:.842em;line-height:1.58;color:#def0f3}
+#fees #grad43 .why58 h4{margin:.91em 0 .28em;border-top:1px solid #547084;padding:.87em 0 0;color:#ffcfdb;font-size:1em;font-weight:700;line-height:1.56}
+#fees #grad43 .why58 p:last-child{line-height:1.7;font-size:.928em;color:#fff}
+#fees #grad43 .why58 .ratio58 span{display:inline-block}
+#fees #grad43 .team58 .subject58{color:#385567;font-size:clamp(.818rem,1.08vw,.88rem);line-height:1.63}
+#fees #grad43 .team58 dl dd{color:var(--nav32)}
+#fees #grad43 .rates58 .fields58>span:last-child{letter-spacing:-.02em}
+#fees #grad43 .study58 .intro53{margin-top:1.28em}
+#fees #grad43 .study58 #headline53{font-size:clamp(1.23rem,1.95vw,1.53rem);line-height:1.47;letter-spacing:0}
+#fees #grad43 .study58 #headline53 em{display:inline-block}
+#fees #grad43 .study58 .flow57 h4{font-size:clamp(.924rem,1.22vw,.984rem);letter-spacing:0}
+#fees #grad43 .study58 .flow57 li{padding-bottom:.82em}
+#fees #grad43 .study58 .flow57 li:last-child{padding:0}
+#fees #grad43 .fees58 .base58{background:#eff6f5;padding:1.1em 1.15em;margin:1.15em 0 0;border-top:2px solid var(--sea53)}
+#fees #grad43 .base58 #seatTitle55{font-size:1.13rem;color:#0b514f;line-height:1.52}
+#fees #grad43 .base58 .unit58{color:#243f53;font-size:.881em;font-weight:650;margin:.23em 0 .46em;line-height:1.56}
+#fees #grad43 .base58 p:last-child{font-size:.913em;line-height:1.7}
+#fees #grad43 .team58{display:grid;margin-top:1.56em;padding:1.31em 0;grid-template-columns:minmax(0,1fr) minmax(0,1.93fr);gap:1.5em;align-items:center;border-block:1px solid #b1c9d1}
+#fees #grad43 .team58 h3{font-size:clamp(1.02rem,1.51vw,1.22rem);letter-spacing:0;line-height:1.45;color:var(--nav32)}
+#fees #grad43 .team58 h3 span{color:var(--wine53);font:600 1.47em/1 Georgia,serif;letter-spacing:-.02em;margin:0 .1em}
+#fees #grad43 .team58 p{color:var(--mut53);font-size:.893em;line-height:1.66;margin-top:.45em}
+#fees #grad43 .team58 dl>div{display:grid;grid-template-columns:3.18em minmax(0,1fr);column-gap:1.04em;align-items:start;line-height:1.68;font-size:clamp(.894rem,1.18vw,.956rem)}
+#fees #grad43 .team58 dl>div+div{border-top:1px solid #d4e1e6;margin-top:.68em;padding-top:.68em}
+#fees #grad43 .team58 dt{font-weight:700;color:var(--sea53);border-right:2px solid #7db6ac}
+#fees #grad43 #practice54{scroll-margin-top:88px}
+#fees #grad43 #practice54:focus{outline:none}
+#fees #courses32 #grad43 #goals57 .metric58{display:inline-block;font-weight:700;color:#07574d}
+#fees #courses32 #grad43 #goals57 td .metric58:before{content:"";margin-left:.6em}
+#fees #courses32 #grad43 #goals57 tbody th{width:auto}
+#fees #courses32 #grad43 #goals57 :is(th,td):first-child{width:13%}
+#fees #courses32 #grad43 #goals57 :is(th,td):nth-child(2){width:30%}
+#fees #courses32 #grad43 #goals57 :is(th,td):nth-child(3){width:57%}
+#fees #courses32 #grad43 #practice54 .next57 strong{display:inline;margin-top:0}
+@media(max-width:1050px){
+ #fees #grad43 .brief58{column-gap:1.28em;grid-template-columns:minmax(0,1fr) minmax(0,1.19fr)}
+ #fees #grad43 .support58{font-size:.864em}
+ #fees #grad43 .support58 span+span:before{margin-inline:.48em}
+ #fees #grad43 .why58{padding:1.03em}
+ #fees #grad43 .team58{gap:1em;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+ #fees #grad43 .opening54{grid-template-columns:minmax(0,.935fr) minmax(0,1.105fr);column-gap:1.21em}
+ #fees #courses32 #grad43 #goals57 .metric58{display:block}
+ #fees #courses32 #grad43 #goals57 td .metric58:before{display:none}
+}
+@media(max-width:880px){
+ #fees #courses32 #grad43>summary{padding:1em 0}
+ #fees #courses32 #grad43>summary:after{top:.7em;transform:none}
+ #fees #grad43 .brief58{display:block}
+ #fees #grad43 .lead58>span:first-child{padding-right:2em}
+ #fees #grad43 .lead58{gap:.32em}
+ #fees #grad43 .support58{font-size:.95em}
+ #fees #grad43 .support58 span+span:before{margin-inline:.87em}
+ #fees #grad43 .rates58{margin-top:.77em;row-gap:.24em;font-size:1em}
+ #fees #grad43 .rates58>span{grid-template-columns:32% 24% 44%}
+ #fees #grad43 .inside53{padding-top:.22em}
+ #fees #grad43 .nav58{display:flex;justify-content:space-between;align-items:center;gap:.25em;margin:0 0 .38em}
+ #fees #grad43 .nav58 button{color:var(--wine53);min-height:43px;text-decoration:underline;text-underline-offset:.24em;cursor:pointer;font-weight:650;font-size:clamp(.79rem,3.48vw,.941rem);letter-spacing:0;line-height:1.53}
+ #fees #grad43 .opening54{display:block}
+ #fees #grad43 .study58 .intro53{margin-top:1.14em}
+ #fees #grad43 .study58 #headline53{font-size:clamp(1.245rem,5.36vw,1.49rem)}
+ #fees #grad43 .study58 .flow57 h4{font-size:clamp(.927rem,3.91vw,1.02rem)}
+ #fees #grad43 .why58{padding:1.15em 1.25em}
+ #fees #grad43 .why58 #why58{font-size:clamp(1.079rem,4.73vw,1.45rem)}
+ #fees #grad43 .why58 .ratio58{font-size:clamp(.816rem,3.48vw,.944rem)}
+ #fees #grad43 .why58 p:last-child,#fees #grad43 .base58 p:last-child{font-size:clamp(.878rem,3.68vw,.95rem)}
+ #fees #grad43 .opening54 .fees58{margin-top:1.22em;padding-top:1.11em;border-top:1px solid #b6cdd3}
+ #fees #courses32 #grad43 .opening54 #cost53{scroll-margin-top:86px}
+ #fees #grad43 .team58{grid-template-columns:minmax(0,1fr);gap:.82em;margin-top:1em;padding:1.18em 0}
+ #fees #grad43 .team58 p br{display:none}
+ #fees #grad43 .team58 p{margin-top:.34em}
+ #fees #grad43 .team58 dl>div{font-size:clamp(.882rem,3.61vw,.952rem)}
+}
+@media(max-width:560px){
+ #fees #grad43 .lead58>span:first-child{column-gap:.8em}
+ #fees #grad43 .lead58 b{font-size:1.056em}
+ #fees #grad43 .lead58 strong{font-size:.942em}
+ #fees #grad43 .support58{font-size:clamp(.772rem,3.41vw,.93rem)}
+ #fees #grad43 .support58 span+span:before{margin-inline:.48em}
+ #fees #grad43 .rates58{font-size:clamp(.789rem,3.52vw,.942rem);grid-template-columns:minmax(0,1fr)}
+ #fees #grad43 .rates58 .fields58{font-size:.92em}
+ #fees #grad43 .rates58 b{font-size:1.086em}
+ #fees #grad43 .why58{padding:.96em 1.035em 1.02em}
+ #fees #grad43 .why58 h4{margin-top:.64em;padding-top:.62em}
+ #fees #grad43 .study58 #headline53 em{display:block}
+ #fees #grad43 .why58 .ratio58 span{display:block}
+ #fees #grad43 .fees58 .base58{padding:1em}
+ #fees #grad43 .base58 .unit58{font-size:clamp(.786rem,3.46vw,.923rem)}
+ #fees #grad43 .team58 h3{font-size:1.139rem}
+ #fees #grad43 .team58 p{font-size:clamp(.81rem,3.59vw,.93rem)}
+ #fees #grad43 .team58 dl>div{column-gap:.84em}
+ #fees #courses32 #grad43 #goals57 :is(th,td):first-child{width:14%}
+ #fees #courses32 #grad43 #goals57 :is(th,td):nth-child(2){width:32%}
+ #fees #courses32 #grad43 #goals57 :is(th,td):nth-child(3){width:54%}
+ #fees #courses32 #grad43 #goals57 :is(th,td){padding:.59em .45em}
+}
+@media(max-width:360px){
+ #fees #grad43 .rates58{font-size:3.69vw}
+ #fees #grad43 .rates58 .fields58{font-size:.957em}
+ #fees #grad43 .support58{font-size:3.51vw}
+ #fees #grad43 .why58{padding:.89em}
+ #fees #grad43 .why58 .time58{font-size:.802rem}
+ #fees #grad43 .study58 .flow57 h4{font-size:.895rem}
+ #fees #grad43 .rates58 .fields58>span:last-child{letter-spacing:-.052em}
+ #fees #grad43 .base58 .unit58{font-size:.767rem}
+ #fees #courses32 #grad43 #goals57 :is(th,td){padding-inline:.32em}
+}

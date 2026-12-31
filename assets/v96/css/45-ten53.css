@@ -1,0 +1,133 @@
+
+#fees #grad43 .inside53{--wine53:#952046;--sea53:#105854;--mut53:#405e70;--grid53:#cddde2;color:var(--nav32);border-top:1px solid #cddde2;letter-spacing:0;font-weight:500;line-height:1.78;padding:1.4em 0 1.6em}
+#fees #grad43 .inside53 :is(h3,h4,ol,li,p,dt,dd,dl){margin:0;padding:0;text-align:left}
+#fees #grad43 .inside53 :is(p,dd,li){text-wrap:pretty;line-break:strict}
+#fees #grad43 .inside53 h3{font:700 clamp(1.07rem,1.7vw,1.3rem)/1.53 var(--ser32);letter-spacing:.01em;color:var(--nav32)}
+#fees #grad43 .inside53 strong{font-weight:700;color:var(--sea53)}
+#fees #grad43 .duo53{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.12fr);align-items:start;gap:clamp(1.5em,3vw,2.25em)}
+#fees #grad43 .nav53{display:flex;align-items:center;justify-content:space-between;gap:.25em;font-size:.855em;font-weight:700;color:var(--wine53);margin:0 0 .55em}
+#fees #grad43 .nav53>span{display:flex;align-items:center;gap:.65em;line-height:1.5}
+#fees #grad43 .nav53>span:before{content:"";height:2px;width:1.65em;background:var(--wine53)}
+#fees #grad43 .nav53 button{display:none}
+#fees #grad43 #headline53{font-size:clamp(1.32rem,2.2vw,1.87rem);letter-spacing:.02em;line-height:1.47}
+#fees #grad43 #headline53 em{font-style:normal;color:var(--wine53)}
+#fees #grad43 .lead53{margin-top:.71em;font-size:.95em;line-height:1.82}
+#fees #grad43 .case53{margin-top:1.1em;border-top:2px solid #213f51;padding-top:.78em}
+#fees #grad43 .case53 h4{font-family:inherit;font-size:.869em;font-weight:700;line-height:1.55;letter-spacing:.015em}
+#fees #grad43 .case53 .past53{display:grid;grid-template-columns:4.98em 1fr;gap:.6em;color:#822348;font-size:.982em;font-weight:650;line-height:1.64;background:#fbf2f3;padding:.67em .84em;margin:.55em 0 .22em}
+#fees #grad43 .case53 ol{list-style:none}
+#fees #grad43 .case53 li{display:grid;grid-template-columns:5.27em minmax(0,1fr);gap:.66em;padding:.68em .87em;line-height:1.73;font-size:.916em}
+#fees #grad43 .case53 li+li{border-top:1px solid var(--grid53)}
+#fees #grad43 .case53 li b{color:var(--sea53);white-space:nowrap}
+#fees #grad43 .case53 li:last-child{padding-bottom:0}
+#fees #courses32 #grad43 #cost53{scroll-margin-top:14px;min-width:0;outline:none}
+#fees #courses32 #grad43 #cost53 .duration52{font-size:.91em;line-height:1.71;margin:.6em 0 .83em}
+#fees #courses32 #grad43 #rates52 :is(th,td){padding-block:.49em}
+#fees #courses32 #grad43 #rates52 th:first-child{width:27.5%;padding-left:.59em}
+#fees #courses32 #grad43 #rates52 .once53 :is(th,td){background:#ecf5f4;color:var(--sea53);line-height:1.38}
+#fees #courses32 #grad43 #rates52 .once53 th{font-size:.955em}
+#fees #courses32 #grad43 #rates52 .once53 br{display:none}
+#fees #courses32 #grad43 #cost53 :is(#terms52,#extras53),#fees #courses32 #grad43 #byTime53 p{color:var(--mut53);font-size:clamp(.805rem,1.07vw,.85rem);line-height:1.66;margin-top:.53em}
+#fees #courses32 #grad43 #cost53 #extras53{margin-top:.74em}
+#fees #courses32 #grad43 #extras53 span{font-weight:600;color:var(--nav32);white-space:nowrap}
+#fees #courses32 #grad43 #byTime53{border-block:1px solid #b4cad0;margin-top:.9em}
+#fees #courses32 #grad43 #byTime53 summary{min-height:48px;font-weight:700;font-size:.905em;letter-spacing:0;color:var(--wine53);line-height:1.5;padding:.72em 0;cursor:pointer}
+#fees #courses32 #grad43 #byTime53 summary:after{content:"＋";font-size:1.19rem}
+#fees #courses32 #grad43 #byTime53[open] summary:after{content:"−"}
+#fees #courses32 #grad43 #byTime53 table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(.78rem,1.06vw,.922rem);color:var(--nav32);font-variant-numeric:tabular-nums}
+#fees #courses32 #grad43 #byTime53 :is(th,td){font:inherit;line-height:1.48;font-weight:600;background:white;border:1px solid #bdcfd8;padding:.52em .15em;text-align:center}
+#fees #courses32 #grad43 #byTime53 thead th{background:#e6eef2;font-weight:700;font-size:.926em}
+#fees #courses32 #grad43 #byTime53 th:first-child{width:23%}
+#fees #courses32 #grad43 #byTime53 small{display:block;font-size:.9em;color:var(--mut53);font-weight:500}
+#fees #courses32 #grad43 #byTime53 td{color:var(--wine53)}
+#fees #courses32 #grad43 #byTime53 td:last-child{color:var(--sea53)}
+#fees #courses32 #grad43 #byTime53 td span{display:inline-block;white-space:nowrap}
+#fees #courses32 #grad43 #byTime53 p{margin:.77em 0 .85em}
+#fees #grad43 .inside53 .why53{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.49fr);background:#19354b;color:#fff;padding:1.38em 1.66em;align-items:center;gap:1.6em;margin-top:1.55em}
+#fees #grad43 .why53 .focus53 p{color:#ffccdb;font-size:.84em;font-weight:700;margin-bottom:.48em;line-height:1.5}
+#fees #grad43 .why53 .focus53 h3{color:white;font-size:clamp(1.11rem,1.77vw,1.38rem);line-height:1.55}
+#fees #grad43 .why53>p{font-size:.94em;color:#fff;line-height:1.8}
+#fees #grad43 .why53 strong{color:#ffccdb}
+#fees #grad43 .support53{padding:1.48em 0 1.34em}
+#fees #grad43 .support53 dl{display:grid;grid-template-columns:1fr 1fr 1fr;margin:1.03em 0 0}
+#fees #grad43 .support53 dl>div{padding:0 1.3em;min-width:0}
+#fees #grad43 .support53 dl>div:first-child{padding-left:0}
+#fees #grad43 .support53 dl>div:last-child{padding-right:0}
+#fees #grad43 .support53 dl>div+div{border-left:1px solid var(--grid53)}
+#fees #grad43 .support53 dt{font-size:1.04em;font-weight:700;line-height:1.59;color:var(--sea53)}
+#fees #grad43 .support53 dt span{display:block;color:var(--mut53);font-weight:600;font-size:.82em;margin-top:.13em}
+#fees #grad43 .support53 dd{margin-top:.62em;line-height:1.72;font-size:.907em}
+#fees #grad43 .ask53{border-top:1px solid var(--grid53);display:flex;gap:1.2em;justify-content:space-between;align-items:center;padding-top:1.24em}
+#fees #grad43 .ask53 h3{font-size:clamp(1rem,1.45vw,1.18rem);letter-spacing:0}
+#fees #grad43 .ask53 p{font-size:.864em;line-height:1.65;color:var(--mut53);margin-top:.36em}
+#fees #grad43 #askGrad53{display:flex;align-items:center;justify-content:center;gap:1.3em;min-height:49px;flex:none;background:var(--rose32);border-radius:3px;color:white;text-decoration:none;font-size:.929em;font-weight:700;padding:.7em 1.42em;line-height:1.6;letter-spacing:0}
+#fees #grad43 #askGrad53:hover{background:#7c173e}
+#fees #grad43{scroll-margin-top:6px}
+body:has(#gradConsult53:target) .sitebar .modes11 a:first-child{color:#fff!important;background-color:#ae1454!important;border-color:#ae1454!important}
+body:has(#gradConsult53:target) .sitebar .modes11 a:last-child{color:#ae1454!important;background-color:#fff!important;border-color:#ae1454!important}
+#gradConsult53 .col{max-width:46rem;padding-top:1.25rem}
+#gradConsult53 h1{font-size:clamp(1.3rem,3.18vw,2.18rem);line-height:1.6;color:#19354b}
+#gradConsult53 .draft{background:#f2f7f8;border-radius:3px;border-top:2px solid #105854;margin-top:1.32em}
+#gradConsult53 .draft h2{color:#15364e;font-size:1.19rem}
+#gradConsult53 label{font-size:.925rem;font-weight:650;color:#18394b}
+#gradConsult53 .draft .example{font-size:.968rem;text-wrap:pretty;margin-top:1em}
+#gradConsult53 .draft button{cursor:pointer;margin-top:.85em;background:#19354b;color:white;border-radius:3px;min-height:44px}
+#gradConsult53 #copyGrad53:hover{transform:none;background:#105854}
+#gradConsult53 #copied53{margin:.85em 0 0;line-height:1.6;font-size:.84rem;color:#4f6070}
+#gradConsult53 :is(a,button,select):focus-visible{outline:3px solid #b3285b;outline-offset:3px}
+@media(max-width:990px){
+ #fees #grad43 .duo53{gap:1.25em;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+ #fees #courses32 #grad43 #rates52 tfoot span,#fees #courses32 #grad43 #byTime53 td span{display:block}
+ #fees #courses32 #grad43 #rates52 tfoot wbr,#fees #courses32 #grad43 #byTime53 td wbr{display:none}
+ #fees #courses32 #grad43 #rates52 .once53 br{display:initial}
+ #fees #grad43 .support53 dl>div{padding-inline:.9em}
+}
+@media(max-width:880px){
+ #fees #grad43 .inside53{padding-top:.66em}
+ #fees #grad43 .duo53{grid-template-columns:minmax(0,1fr);gap:1.42em}
+ #fees #courses32 #grad43 .nav53 button{display:inline-block;color:var(--wine53);text-decoration:underline;text-underline-offset:.26em;min-height:40px;font-weight:650;cursor:pointer}
+ #fees #grad43 .nav53{margin-bottom:.28em}
+ #fees #grad43 #headline53{font-size:clamp(1.32rem,5.7vw,1.69rem)}
+ #fees #grad43 .case53 li,#fees #grad43 .case53 .past53{font-size:.938em;grid-template-columns:5.42em minmax(0,1fr);padding-inline:.62em}
+ #fees #courses32 #grad43 #cost53{padding-top:1em;border-top:1px solid #a9c1ca;scroll-margin-top:0}
+ #fees #courses32 #grad43 #rates52 th:first-child{width:29%}
+ #fees #grad43 .inside53 .why53{gap:1.2em;padding:1.28em 1.2em}
+ #fees #grad43 .support53 dl{display:block;margin-top:.36em}
+ #fees #grad43 .support53 dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.56fr);gap:.13em 1.3em;padding:.87em 0}
+ #fees #grad43 .support53 dl>div+div{border-left:0;border-top:1px solid var(--grid53)}
+ #fees #grad43 .support53 dd{margin:0}
+ #fees #grad43 .support53{padding-bottom:.68em}
+ #fees #grad43 .ask53{align-items:start;flex-direction:column;gap:.8em}
+}
+@media(min-width:535px) and (max-width:880px){
+ #fees #courses32 #grad43 #rates52 tfoot span,#fees #courses32 #grad43 #byTime53 td span{display:inline-block}
+ #fees #courses32 #grad43 #rates52 .once53 br{display:none}
+}
+@media(max-width:660px){
+ #fees #grad43 .nav53{font-size:clamp(.763rem,3.37vw,.891rem)}
+ #fees #grad43 .nav53>span{gap:.38em}
+ #fees #grad43 .nav53>span:before{width:1.16em}
+ #fees #grad43 .inside53{padding:.32em 0 1.17em}
+ #fees #grad43 .inside53 .lead53{font-size:clamp(.872rem,3.72vw,.956rem);line-height:1.76;margin-top:.59em}
+ #fees #grad43 .case53{margin-top:.92em;padding-top:.67em}
+ #fees #grad43 .case53 .past53,#fees #grad43 .case53 li{font-size:clamp(.831rem,3.57vw,.949rem);grid-template-columns:5.1em minmax(0,1fr);gap:.52em;padding:.61em .44em;line-height:1.66}
+ #fees #grad43 .case53 li:last-child{padding-bottom:0}
+ #fees #grad43 .duo53{gap:1.02em}
+ #fees #courses32 #grad43 #cost53 .duration52{font-size:clamp(.851rem,3.62vw,.935rem);line-height:1.7}
+ #fees #courses32 #grad43 #rates52 th:first-child{padding-left:.37em}
+ #fees #courses32 #grad43 #byTime53 summary{font-size:.899em}
+ #fees #courses32 #grad43 #byTime53 table{font-size:clamp(.77rem,3.5vw,.9rem)}
+ #fees #grad43 .inside53 .why53{display:block;padding:1.05em 1.08em;margin-top:1.19em}
+ #fees #grad43 .why53>p{margin-top:.65em;font-size:.916em;line-height:1.73}
+ #fees #grad43 .why53 .focus53 p{font-size:.8em}
+ #fees #grad43 .support53{padding-top:1.14em}
+ #fees #grad43 .support53 dl>div{display:block;padding:.71em 0}
+ #fees #grad43 .support53 dt{font-size:.994em}
+ #fees #grad43 .support53 dt span{font-size:.867em}
+ #fees #grad43 .support53 dd{margin-top:.31em}
+ #fees #grad43 .ask53{padding-top:1.07em}
+ #fees #grad43 #askGrad53{width:100%}
+ #gradConsult53 .col{width:90%;padding-top:12px}
+ #gradConsult53 .draft{padding:1em}
+ #gradConsult53 .draft .example{padding:.83em .92em;font-size:.924em}
+}

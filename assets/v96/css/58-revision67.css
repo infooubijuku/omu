@@ -1,0 +1,78 @@
+
+#fees #courses32 #grad43 #annual61 .lead61 .reason61 .policy62{line-height:1.62;text-wrap:balance}
+#fees #courses32 #grad43 #annual61 .lead61 .reason61 .policy62+.policy62{margin-top:.37em}
+#fees #courses32 #grad43 #annual61 .lead61 .reason61 .policy62 strong{font:inherit;color:#b0f0e0;font-weight:700}
+#fees #courses32 #grad43 #change63 .before65 tbody th span{display:inline-block;white-space:normal}
+#fees #courses32 #grad43 #change63 .before65 tbody th{line-break:strict;text-wrap:wrap}
+#fees #courses32 #grad43 #change63 #move67{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);align-items:center;gap:0;background:#f0f7f6;color:#17394c;margin:1.02em 0 0;padding:1.14em 1.42em;border:none;border-left:3px solid #176b63;font-size:clamp(.925rem,1.19vw,.985rem);letter-spacing:0;line-height:1.68}
+#fees #courses32 #grad43 #move67 .title67{padding-right:1em;min-width:0}
+#fees #courses32 #grad43 #move67 .title67 p{color:#405f6e;font-size:.902em;line-height:1.53;font-weight:550;letter-spacing:0;margin:0 0 .39em}
+#fees #courses32 #grad43 #move67 #moveTitle67{font:700 clamp(1.1rem,1.62vw,1.34rem)/1.54 var(--ser32);color:#15374d;letter-spacing:0;margin:0;padding:0;border:none}
+#fees #courses32 #grad43 #move67 #moveTitle67 span{color:inherit;font:inherit;display:block}
+#fees #courses32 #grad43 #move67 #moveTitle67 span+span{color:#0a5c55}
+#fees #courses32 #grad43 #move67 .why67{border-left:1px solid #a9c8c7;padding-left:1.6em;min-width:0}
+#fees #courses32 #grad43 #move67 .why67 p{font:inherit;color:#17394c;margin:0;text-wrap:pretty}
+#fees #courses32 #grad43 #move67 .why67 button{display:inline-flex;align-items:center;text-align:left;gap:.4em;font:inherit;font-size:.935em;font-weight:700;color:#892244;line-height:1.55;min-height:40px;padding:.35em 0;margin:.1em 0 -.37em;letter-spacing:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;background:transparent;border:0;cursor:pointer}
+#fees #courses32 #grad43 #move67 .why67 button span{display:inline-block;font:inherit;color:inherit}
+#fees #courses32 #grad43 #move67 .why67 button:hover{color:#0b514c}
+#fees #courses32 #grad43 #move67 .why67 button:focus-visible{outline:2px solid #135a55;outline-offset:2px}
+#fees #courses32 #grad43 #renew65 .adjust64 h4{text-wrap:balance}
+@media(min-width:881px) and (max-width:1070px){
+#fees #courses32 #grad43 #change63 #move67{padding:1.06em 1.1em;grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+#fees #courses32 #grad43 #move67 .why67{padding-left:1.12em}
+#fees #courses32 #grad43 #move67 .title67 p{font-size:.87em}
+#fees #courses32 #grad43 #change63 .before65 tbody th{padding-left:.77em}
+}
+@media(max-width:880px){
+#fees #courses32 #grad43 #change63 #move67{display:block;font-size:clamp(.89rem,3.7vw,.971rem);padding:1em 1.14em;margin:.96em 0 0}
+#fees #courses32 #grad43 #move67 .title67{padding:0}
+#fees #courses32 #grad43 #move67 #moveTitle67{font-size:clamp(1.07rem,4.7vw,1.31rem);line-height:1.5}
+#fees #courses32 #grad43 #move67 #moveTitle67 span{display:inline-block}
+#fees #courses32 #grad43 #move67 .title67 p{margin-bottom:.31em}
+#fees #courses32 #grad43 #move67 .why67{border:0;padding:0;margin:.48em 0 0}
+#fees #courses32 #grad43 #move67 .why67 button{margin:.16em 0 -.47em}
+}
+@media(max-width:580px){
+#fees #courses32 #grad43 #change63 #move67{padding:.93em 1.02em}
+#fees #courses32 #grad43 #change63 .before65 tbody th span{display:inline-block}
+#fees #courses32 #grad43 #change63 .before65 tbody th{padding-right:1.05em}
+#fees #courses32 #grad43 #annual61 .lead61 .reason61 .policy62{line-height:1.61}
+#fees #courses32 #grad43 #move67 #moveTitle67 span{display:block}
+}
+@media(max-width:374px){
+#fees #courses32 #grad43 #change63 #move67{padding:.93em .86em;font-size:.865rem}
+#fees #courses32 #grad43 #move67 .title67 p{font-size:.9em}
+#fees #courses32 #grad43 #move67 #moveTitle67{font-size:1.025rem}
+#fees #courses32 #grad43 #move67 .why67 button{font-size:.918em}
+#fees #courses32 #grad43 #change63 .before65 tbody th{padding-inline:.41em 1.03em;font-size:.809rem}
+}
+@media(min-width:581px){
+#fees #courses32 #grad43 #change63 .before65 tbody tr:nth-child(2) th span:last-child{display:block}
+}
+@media(max-width:580px){
+#fees #courses32 #grad43 #annual61 .lead61{padding-block:.8em;gap:.56em}
+#fees #courses32 #grad43 #annual61 .lead61 .reason61 .includes66{margin-bottom:.44em;padding-bottom:.5em}
+#fees #courses32 #grad43 #annual61 .lead61 .reason61 .policy62{line-height:1.55}
+#fees #courses32 #grad43 #annual61 .lead61 .reason61 .policy62+.policy62{margin-top:.25em}
+#fees #courses32 #grad43 #annual61 .lead61 .reason61 .policy62 strong{white-space:nowrap}
+#fees #courses32 #grad43 #annual61 .lead61 .price61 .incl61{line-height:1.49}
+#fees #courses32 #grad43 #change63 .before65 tbody th{line-height:1.61}
+#fees #courses32 #grad43 #change63 .before65 tbody th span:last-child{display:block}
+#fees #courses32 #grad43 #move67 .why67 p{text-wrap:pretty}
+}
+@media(max-width:365px){
+#fees #courses32 #grad43 #change63 .before65 tbody th{padding-right:1.07em}
+#fees #courses32 #grad43 #change63 .before65 tbody tr:nth-child(2) th span:last-child{font-size:.967em}
+}
+#fees #courses32 #grad43 #annual61 .lead61 .reason61 .policy62{text-wrap:wrap}
+#fees #courses32 #grad43 #annual61 .lead61 .reason61 .policy62 :is(span,strong){display:inline-block;color:inherit;font:inherit;line-height:inherit;letter-spacing:-.012em;text-wrap:balance}
+#fees #courses32 #grad43 #annual61 .lead61 .reason61 .policy62 strong{color:#b0f0e0;font-weight:700}
+#fees #courses32 #grad43 #change63 .before65 tbody th span:last-child{display:block}
+@media(max-width:580px){
+#fees #courses32 #grad43 #change63 .before65 td p strong{display:inline-block;text-wrap:balance}
+#fees #courses32 #grad43 #change63 .before65 td p{text-wrap:pretty}
+}
+@media(max-width:374px){
+#fees #courses32 #grad43 #change63 .before65 td p strong{display:inline;text-wrap:inherit}
+#fees #courses32 #grad43 #change63 .before65 td p{text-wrap:balance}
+}

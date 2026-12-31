@@ -1,0 +1,95 @@
+#online3 .promise28{display:grid;grid-template-columns:minmax(0,1.49fr) minmax(0,1fr);column-gap:clamp(26px,4vw,58px);align-items:center;padding:44px 0 48px;margin-top:28px;border-top:1px solid #cdd8db}
+#online3 .promise28 h2{font-size:clamp(30px,3vw,40px);letter-spacing:.02em;line-height:1.43;margin:.28em 0 .43em}
+#online3 .promise28 .plan28{font-size:16px;line-height:1.84}
+#online3 .proof28{margin:20px 0 23px;padding:0;color:#243f52}
+#online3 .proof28 div{margin:0 0 15px;padding-left:15px;border-left:2px solid #82aca6}
+#online3 .proof28 dt{font-weight:700;color:#115550;font-size:16px;line-height:1.55}
+#online3 .proof28 dd{margin:4px 0 0;font-size:15.5px;line-height:1.8}
+#online3 .promise28 figure{margin:0;align-self:center}
+#online3 .promise28 figure img{display:block;aspect-ratio:448/428;width:100%;height:auto;object-fit:cover;object-position:55% 45%;border-radius:6px}
+#online3 .go28{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+#online3 .apply28{padding:13px 20px;min-height:50px;line-height:1.6;font-size:16px;border-radius:5px;text-decoration:none;background:#a81e52;color:white}
+#online3 .apply28 span{padding-left:.8em;font-weight:400}
+#online3 .apply28:hover{background:#82173f}
+#online3 .sample28{font-size:14px;text-decoration:underline;text-underline-offset:5px;font-weight:600;color:#105655}
+#online3 :is(.apply28,.sample28,.fold28 button,.panel28>summary):focus-visible{outline:3px solid #176458;outline-offset:3px}
+#online3 #examples28{border-top:1px solid #cdd8db;padding-top:36px;scroll-margin-top:6px}
+#online3 #storyTitle28{font-size:clamp(23px,2.2vw,30px);margin:.27em 0}
+#online3 .hook28{line-height:1.85;margin:0 0 21px;font-size:16px}
+#online3 .rows28{border-top:1px solid #aecbc9}
+#online3 .panel28{border:0;border-bottom:1px solid #c3d8d5;scroll-margin-top:6px;margin:0}
+#online3 .panel28[open]{padding:0}
+#online3 .panel28>summary{display:grid;grid-template-columns:9.5em 1fr 1.5em;gap:15px;align-items:center;background:#eff6f4;color:#18374b;padding:18px 20px;line-height:1.6;font-size:16px;font-weight:600;cursor:pointer}
+#online3 .panel28>summary b{font-weight:700;color:#105655}
+#online3 .panel28>summary span{padding-left:22px;border-left:1px solid #bed4d2}
+#online3 .panel28>summary:after{display:block;color:#105655;font-size:1.38em;font-weight:500;content:"＋";text-align:center}
+#online3 .panel28[open]>summary:after{content:"−"}
+#online3 .panel28>summary:hover,#online3 .panel28[open]>summary{background:#e1efec}
+#online3 .body28 :is(#case23,#lesson23,#timing27,#meeting23){padding-block:clamp(24px,3.2vw,39px) 18px;border-top:0;margin-top:0}
+#online3 .body28 #days23{padding:24px 0}
+#online3 .body28 details:not([open])>summary:after{content:"＋"}
+#online3 .body28 :is(.pivot27,.expand27)[open]>summary:after,#online3 .body28 details[open]>summary:after{content:"−"}
+#online3 .panel28 .body28 p{margin-bottom:0}
+#online3 .panel28 .body28 .note23{margin-top:12px}
+#online3 .fold28{display:flex;justify-content:center;margin:10px auto 18px}
+#online3 .fold28 button{background:white;border:1px solid #afc9c7;color:#135756;font-family:inherit;line-height:1.5;font-size:14px;font-weight:600;border-radius:4px;padding:10px 20px;cursor:pointer}
+#online3 .fold28 button:hover{background:#eff6f4}
+#online3 .backR{padding:19px 0 5px}
+#online3 .faq23{margin:42px 0 0;max-width:none}
+#online3 .faq23 h2{font-size:clamp(22px,2.1vw,28px);margin-bottom:18px}
+#online3 .faq23 summary{font-size:16px;line-height:1.6;padding:15px 0}
+#online3 .faq23 details p{line-height:1.85;margin-bottom:0;max-width:54em;font-size:15.5px}
+#online3 .hours28{display:flex;flex-wrap:wrap;gap:.5em 1.6em;margin:0 0 .72em;color:#155952;font-variant-numeric:tabular-nums}
+#online3 .end28{max-width:none;margin:36px 0 0;padding:28px 32px;border-radius:5px}
+#online3 .end28 h2{font-size:clamp(20px,2.1vw,27px);margin:.2em 0 .5em}
+#online3 .end28 p:not(.k23){max-width:48em;line-height:1.8}
+#online3 .end28 .note23{margin-top:12px}
+#online3 .end28 .apply28{margin-top:17px}
+@media (max-width:950px){
+#online3 .promise28{grid-template-columns:minmax(0,1.5fr) 1fr}
+#online3 .promise28 figure img{aspect-ratio:4/5}
+#online3 .promise28 h2{font-size:29px}
+#online3 .promise28 .plan28,#online3 .proof28 dd{font-size:15px}
+#online3 .go28{flex-direction:column;align-items:flex-start;gap:16px}
+}
+@media(max-width:780px){
+#online3 .promise28{display:block;padding:27px 0 26px;margin-top:20px}
+#online3 .promise28 figure{display:none}
+#online3 .promise28 h2{font-size:clamp(24px,6.75vw,31px);margin:.35em 0 .5em;line-height:1.47}
+#online3 .promise28 .plan28,#online3 .proof28 dd,#online3 .hook28,#online3 .faq23 details p{font-size:15px;line-height:1.8}
+#online3 .proof28{margin:17px 0 20px}
+#online3 .proof28 div{padding-left:12px;margin-bottom:13px}
+#online3 .proof28 dt{font-size:15px}
+#online3 .proof28 dd{margin-top:3px}
+#online3 .go28{align-items:center;gap:7px}
+#online3 .apply28{font-size:clamp(14px,3.9vw,16px);padding-inline:8px;width:100%;max-width:460px}
+#online3 .go28 .sample28{display:block;padding:8px 0 5px;line-height:1.6}
+#online3 #examples28{padding-top:24px}
+#online3 .hook28{margin-bottom:17px}
+#online3 .panel28>summary{grid-template-columns:minmax(0,1fr) 1.45em;gap:2px 8px;font-size:15px;padding:12px 14px}
+#online3 .panel28>summary b{font-size:13px}
+#online3 .panel28>summary span{padding:0;border:0;grid-row:2;grid-column:1;text-wrap:pretty}
+#online3 .panel28>summary:after{grid-row:1/3;grid-column:2}
+#online3 .faq23{margin-top:24px}
+#online3 .faq23 h2{margin-bottom:12px}
+#online3 .faq23 summary{font-size:15px;padding:14px 0}
+#online3 .hours28{gap:5px 14px;font-size:14px}
+#online3 .end28{margin-top:24px;padding:21px 14px}
+#online3 .end28 h2{font-size:clamp(17px,4.9vw,24px);letter-spacing:.01em}
+#online3 .end28 p:not(.note23,.k23){font-size:15px}
+#online3 .backR{padding-top:16px;gap:.6em}
+#online3 .backR a{font-size:clamp(11.5px,3.4vw,14px)}
+}
+@media(max-width:360px){#online3 .proof28 dd,#online3 .promise28 .plan28{font-size:14px}#online3 .end28 .apply28{font-size:13px}}
+@media print{#casepaper26 .briefR h2{font-size:1.36em}#casepaper26 .leaf23 .egR{margin-top:1em}#casepaper26 .leaf23 .followR div{padding:.64em 0}}
+#online3 .faq23 #support25{margin:0;padding:0}
+#online3 .faq23 #support25[open]{padding-bottom:1.45rem}
+#online3 .faq23 details:not(:last-child){border-bottom:0}
+#online3 .faq23 details{scroll-margin-top:4px}
+#online3 .panel28>.body28 .excerpt23 h3{margin-bottom:.6em}
+#online3 .panel28>.body28 .pivot27[open]>.note23{padding:0 1.4em}
+@media(max-width:360px){
+#online3 .panel28>summary{padding-inline:11px;gap:2px 5px;font-size:14px}
+#online3 .end28 h2{font-size:16.5px}
+}
+

@@ -1,0 +1,136 @@
+#online3 .canvas23{width:min(91%,1000px);margin-inline:auto}
+#online3 #online,#online3 #price23,#online3 #valueR{scroll-margin-top:106px}
+#online3 #price23{padding:clamp(18px,2.1vw,34px) 0 0;border:none;background:none}
+#online3 .topR .titR{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#online3 .topR .titR h1{font:700 clamp(26px,3.1vw,38px)/1.35 var(--min11);color:#162f46;margin:0;letter-spacing:.025em}
+#online3 .topR .titR a,#online3 .backR a{font-size:14px;line-height:1.5;color:#145856;text-decoration:underline;text-underline-offset:.3em;font-weight:700}
+#online3 .topR .rateLeadR{font-size:17px;margin:10px 0 18px;display:flex;align-items:center;line-height:1.6;color:#183249}
+#online3 .topR .rateLeadR span{border-left:1px solid #adc1c6;line-height:1.15;margin-left:1em;padding-left:1em}
+:is(#online3,#casepaper26) table.ratesR{font-family:inherit;color:#142e47;border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;margin:0;line-height:1.4;font-size:17px;text-align:center;letter-spacing:0;border:1px solid #cad6dc;border-top:none;border-radius:8px;overflow:hidden;background:#fff;font-variant-numeric:tabular-nums}
+:is(#online3,#casepaper26) table.ratesR :is(th,td){border:none;padding:.65em .22em;text-align:center;line-height:1.33;font-weight:600;vertical-align:middle;color:#162f46;font-size:1em;letter-spacing:0;background:#fff;white-space:normal}
+:is(#online3,#casepaper26) table.ratesR thead th{background:#1a354d;color:white;font-weight:700;font-size:1.07em}
+:is(#online3,#casepaper26) table.ratesR thead th:last-child{background:#92234a}
+:is(#online3,#casepaper26) table.ratesR tbody th{font-size:.91em;background:#f3f6f8}
+:is(#online3,#casepaper26) table.ratesR tbody tr+tr>*{border-top:1px solid #d7e0e4}
+:is(#online3,#casepaper26) table.ratesR tr>*+*{border-left:1px solid #d7e0e4}
+:is(#online3,#casepaper26) table.ratesR thead tr>*+*{border-color:#ffffff55}
+:is(#online3,#casepaper26) table.ratesR tbody td:last-child{background:#fcf3f5}
+:is(#online3,#casepaper26) table.ratesR tbody .priceR td:last-child{color:#92234a}
+:is(#online3,#casepaper26) table.ratesR .priceR td{padding:.82em .1em;white-space:nowrap;font-weight:700}
+:is(#online3,#casepaper26) table.ratesR b{font:700 2.14em/1.15 Arial,sans-serif;letter-spacing:-.022em;color:inherit;margin-right:.08em}
+:is(#online3,#casepaper26) table.ratesR small{display:block;font-size:.82em;color:#4c6172;font-weight:500;line-height:1.4;margin:.17em 0 0}
+:is(#online3,#casepaper26) table.ratesR .priceR th small{display:inline;font-size:.9em}
+:is(#online3,#casepaper26) .commonR{padding:17px 20px;color:#104f4f;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#eef6f4;margin-top:14px;font-size:15px;line-height:1.55;border-radius:6px}
+:is(#online3,#casepaper26) .commonR ul{list-style:none;display:flex;flex-wrap:wrap;gap:5px 1.4em;margin:0;padding:0}
+:is(#online3,#casepaper26) .commonR li{margin:0;padding:0}
+:is(#online3,#casepaper26) .commonR li:before{content:"";display:inline-block;width:.65em;height:.36em;border-left:2px solid #167568;border-bottom:2px solid #167568;transform:translateY(-.23em) rotate(-45deg);margin-right:.52em}
+:is(#online3,#casepaper26) .onceR{display:flex;align-items:center;line-height:1.55;gap:1em;padding:20px 0 15px;border-bottom:1px solid #d5dfdf;font-size:15px;color:#183249}
+:is(#online3,#casepaper26) .onceR dl{margin:0;display:flex;justify-content:flex-end;flex:1}
+:is(#online3,#casepaper26) .onceR dl div{display:flex;gap:.75em;align-items:baseline;padding-inline:2.1em}
+:is(#online3,#casepaper26) .onceR dl div+div{border-left:1px solid #c2cfd5}
+:is(#online3,#casepaper26) .onceR dl div:last-child{padding-right:0}
+:is(#online3,#casepaper26) .onceR dl :is(dt,dd){padding:0;margin:0}
+:is(#online3,#casepaper26) .onceR dd{font-weight:bold;white-space:nowrap}
+#online3 .topR .footR{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:6px;font-size:14px;color:#526476}
+#online3 .topR .footR p{font-size:inherit;margin:0;line-height:1.7;color:inherit}
+#online3 .topR .footR details{max-width:28em;line-height:1.7;margin:0}
+#online3 .topR .footR details>div{background:#f3f6f8;padding:1em;margin-top:.65em}
+#online3 .topR .footR summary{display:list-item;font-weight:600;color:#145856;cursor:pointer;text-align:right}
+#online3 .valueR{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:5%;border-top:1px solid #cdd8db;margin-top:38px;padding:42px 0 34px}
+#online3 .valueR h2{font:600 clamp(24px,2.7vw,35px)/1.45 var(--min11);margin:.46em 0;letter-spacing:.018em;color:#162f46}
+#online3 .valueR p:not(.k23){font-size:16px;line-height:1.88;margin:12px 0 0;color:#243f52}
+#online3 .valueR figure{width:100%;height:100%;min-height:240px;max-height:324px;margin:0;position:relative}
+#online3 .valueR img{position:absolute;inset:0;display:block;object-fit:cover;object-position:50% 43%;width:100%;height:100%;border-radius:6px}
+#online3 .jumpsR{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 28px;gap:1px;background:#cddcdc}
+#online3 .jumpsR a{background:#eff6f5;color:#105655;text-align:center;padding:13px 2px;font-weight:700;font-size:15px;line-height:1.5;text-decoration:none}
+#online3 .jumpsR a:after{content:" ↓";font-size:.9em}
+#online3 .jumpsR a:hover{background:#dfecec}
+#online3 .backR{display:flex;gap:1em;flex-wrap:wrap;justify-content:space-between;padding:18px 0 26px}
+@media(max-width:1060px){
+#online3 .commonR{align-items:flex-start;flex-direction:column}
+#online3 .onceR dl div{padding-inline:1.1em}
+}
+@media(max-width:825px){
+#online3 .onceR{display:block}
+#online3 .onceR dl{justify-content:space-between;margin-top:10px}
+#online3 .onceR dl div:first-child{padding-left:0}
+#online3 .valueR{grid-template-columns:1fr}
+#online3 .valueR figure{display:none}
+}
+@media screen and (max-width:720px){
+#online3 .canvas23{width:92%}
+#online3 #price23{padding-top:16px}
+#online3 .topR .titR h1{font-size:clamp(21px,6vw,27px)}
+#online3 .topR .titR a{font-size:12px}
+#online3 .topR .rateLeadR{font-size:clamp(12px,3.65vw,16px);margin:9px 0 13px}
+#online3 .topR .rateLeadR span{margin-left:.7em;padding-left:.7em}
+:is(#online3,#casepaper26) table.ratesR{font-size:clamp(12px,3.7vw,16px)}
+:is(#online3,#casepaper26) table.ratesR b{font-size:clamp(17px,5.45vw,29px);letter-spacing:-.035em}
+:is(#online3,#casepaper26) table.ratesR .priceR td{font-size:.92em;padding:1em 0}
+:is(#online3,#casepaper26) table.ratesR .priceR th small{display:block}
+:is(#online3,#casepaper26) table.ratesR small{font-size:.8em}
+:is(#online3,#casepaper26) .commonR{display:block;font-size:clamp(12px,3.52vw,15px);margin-top:12px;padding:12px 14px}
+:is(#online3,#casepaper26) .commonR ul{gap:4px 1.1em;margin-top:6px}
+:is(#online3,#casepaper26) .commonR li:first-child{width:100%}
+:is(#online3,#casepaper26) .onceR{display:block;padding:16px 2px 12px;font-size:14px}
+:is(#online3,#casepaper26) .onceR dl{display:grid;gap:5px;margin-top:7px}
+:is(#online3,#casepaper26) .onceR dl div{padding:0;justify-content:space-between;border:none!important}
+#online3 .topR .footR{display:grid;font-size:12.5px;gap:.6em;margin-top:9px}
+#online3 .topR .footR summary{text-align:left;font-size:13.5px}
+#online3 .valueR{margin-top:25px;padding:26px 0 22px;display:block}
+#online3 .valueR h2{font-size:clamp(20px,5.6vw,28px)}
+#online3 .valueR p:not(.k23){font-size:15px}
+#online3 .jumpsR{grid-template-columns:repeat(2,1fr);margin-bottom:15px}
+#online3 .jumpsR a{font-size:13px}
+#online3 .backR a{font-size:12px}
+}
+#casepaper26 .briefR{border-top:1px solid #bdcfd3;margin-top:1.15em;padding-top:1.2em}
+#casepaper26 .briefR h2{font:700 1.42em/1.4 var(--min11);margin:0 0 .5em;color:#162f46}
+#casepaper26 .briefR p{font-size:1em;margin:.3em 0;line-height:1.7}
+#casepaper26 .briefR p b,#casepaper26 .followR b{color:#105655}
+#casepaper26 .followR{margin:1em 0;background:#eef6f4;padding:.25em 1.2em}
+#casepaper26 .followR div{display:grid;grid-template-columns:7.6em 1fr;gap:.6em;font-size:.945em;padding:.72em 0}
+#casepaper26 .followR div+div{border-top:1px solid #cddedb}
+#casepaper26 .followR p{margin:0;line-height:1.7}
+#casepaper26 .fineR{font-size:.85em;color:#4e6270;margin:.55em 0}
+@media print,screen and (min-width:721px){
+#casepaper26 .leaf23 table.ratesR{font-size:1.07em}
+#casepaper26 .leaf23 table.ratesR b{font-size:1.77em}
+#casepaper26 .leaf23 table.ratesR :is(td,th){padding:.42em .1em}
+#casepaper26 .leaf23 table.ratesR small{display:inline-block;margin-left:.52em}
+#casepaper26 .leaf23 table.ratesR th small{display:block;margin:0}
+#casepaper26 .leaf23 table.ratesR th[scope="row"]{font-size:.95em}
+#casepaper26 .leaf23 table.ratesR tr.priceR th small{display:inline}
+#casepaper26 .leaf23 .commonR{font-size:.9em;display:block;padding:.7em 1.1em;margin-top:.75em}
+#casepaper26 .leaf23 .commonR ul{justify-content:space-between;margin-top:.18em}
+#casepaper26 .leaf23 .onceR{font-size:.91em;padding:.91em 0 .6em;gap:.4em}
+#casepaper26 .leaf23 .onceR dl div{padding-inline:.95em;gap:.34em}
+#casepaper26 .leaf23 .onceR dl div:last-child{padding-right:0}
+}
+@media screen and (max-width:720px){#casepaper26 .followR div{display:block}#casepaper26 .briefR h2{font-size:1.23em}#casepaper26 .leaf23 table.ratesR b{font-size:clamp(15px,5vw,26px)}}
+@media print{
+#casepaper26 .leaf23{padding:10mm 14mm 7mm;font-size:10.6pt;line-height:1.58}
+#casepaper26 .leaf23 .title23{margin:.73em 0}
+#casepaper26 .leaf23 .fine23{font-size:.81em}
+}
+#online3 .topR .footR details{padding:0;border:0}
+#online3 .topR .footR summary{padding:4px 2em 4px 0;font-size:14px;line-height:1.65}
+#online3 .topR .footR details summary:after{right:2px}
+#online3 .topR .footR details[open]{max-width:30em}
+#online3 .valueR{margin-top:28px}
+#casepaper26 .egR{padding-top:1em;margin-top:1.25em;border-top:1px solid #d4dfe0}
+#casepaper26 .egR b{color:#91204a;font-size:.93em}
+#casepaper26 .leaf23 .egR h3{font:700 1.23em/1.5 var(--min11);margin:.37em 0;color:#16354d}
+#casepaper26 .egR p{margin:0;font-size:1em;line-height:1.72}
+#casepaper26 .leaf23 .hoursR{color:#125758;margin:1em 0 0;font-size:.95em;line-height:1.7}
+#casepaper26 .leaf23 .tinyR{color:#364c5c;font-size:.89em;line-height:1.6;margin:.15em 0}
+@media screen and (max-width:720px){
+:is(#online3,#casepaper26) .onceR dl{width:100%;max-width:none;grid-template-columns:minmax(0,1fr);margin-inline:0}
+#online3 .topR .footR{display:block}
+#online3 .topR .footR details{margin-top:.4em}
+#online3 .topR .footR summary{font-size:13px;display:inline-block}
+#online3 .valueR{margin-top:18px}
+}
+
+
+#online3 #online,#online3 #price23,#online3 #valueR{scroll-margin-top:2px}

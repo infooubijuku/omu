@@ -1,0 +1,71 @@
+
+#fees .ten32 #change32 .hero38{grid-template-columns:1fr 1fr;gap:3.8%}
+#fees .ten32 #change32 .hero38 .story39 #what32{font-size:clamp(1.38rem,2.98vw,2.21rem);line-height:1.43;letter-spacing:0}
+#fees .ten32 #change32 .hero38 .story39 #what32 em{display:inline-block;white-space:nowrap}
+#fees .ten32 #change32 .hero38 .story39 p.lead43 strong{font-size:1.04em}
+#fees .ten32 #change32 .hero38 .time38{padding:1.28em clamp(1.25em,2.3vw,2em) .82em}
+#fees .ten32 #change32 .hero38 .time38 .bars38{margin:.69em 0}
+#fees .ten32 #change32 .hero38 .time38 .bars38>div{min-height:2.15em}
+#fees .ten32 #change32 .hero38 .time38 p.limit38{line-height:1.72}
+#fees .ten32 #path48{padding:1.8em 0 .5em}
+#fees .ten32 #path48 #three33{font:700 clamp(1.28rem,2.26vw,1.72rem)/1.51 var(--ser32);color:var(--nav32);margin:0 0 .77em;letter-spacing:0}
+#fees .ten32 #path48 .path48{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:0;margin:.25em 0 1.32em;counter-reset:exam48;list-style:none}
+#fees .ten32 #path48 .path48 li{padding:0;margin:0;position:relative;counter-increment:exam48}
+#fees .ten32 #path48 .path48 li+li:after{position:absolute;content:"";height:95%;border-left:1px solid #d5e2e2;left:-6%;top:2.5%}
+#fees .ten32 #path48 .path48 h3{display:flex;align-items:baseline;gap:.62em;margin:0 0 .43em;padding:0;font:700 1.11em/1.43 var(--ser32);color:var(--t32);letter-spacing:.01em}
+#fees .ten32 #path48 .path48 h3:before{content:counter(exam48,decimal-leading-zero);color:var(--rose32);font:600 1em/1.4 var(--ser32);letter-spacing:.04em}
+#fees .ten32 #path48 .path48 p{color:var(--ink32);font-size:.928em;line-height:1.78;letter-spacing:0;text-wrap:pretty}
+#fees .ten32 #path48 .detail38 summary{padding-block:.68em}
+#fees .ten32 #gradeStart38{padding-top:1.35em}
+#fees .ten32 #gradeStart38 .quoted48{margin:.43em 0 .55em;padding:0;border-block:1px solid #c9ddda;letter-spacing:0}
+#fees #gradeStart38 .quoted48>div{display:flex;gap:.4em 1em;align-items:center;justify-content:space-between;flex-wrap:wrap;line-height:1.53;padding:.55em 0;font-weight:650;color:var(--t32);font-size:.935em}
+#fees #gradeStart38 .quoted48 dt{font:inherit;color:inherit}
+#fees #gradeStart38 .quoted48 small{display:block;font-size:.91em;color:var(--mut32);font-weight:500}
+#fees #gradeStart38 .quoted48 dd{font:700 1.26em/1.35 var(--ser32);color:inherit;margin:0;white-space:nowrap;letter-spacing:0}
+#fees #gradeStart38 .quoted48>div+div{border-top:1px dotted #bed4d3;font-size:.86em;font-weight:550;color:#455d6c}
+#fees #gradeStart38 .quoted48>div+div dd{font-size:1.13em}
+@media(max-width:970px){
+ #fees .ten32 #change32 .hero38{gap:2.8%}
+ #fees .ten32 #change32 .hero38 .time38{padding-inline:1em}
+}
+@media(max-width:830px){
+ #fees .ten32 #change32 .hero38{display:block}
+ #fees .ten32 #change32 .hero38 .story39 #what32{font-size:clamp(1.32rem,6.66vw,2.07rem)}
+ #fees .ten32 #change32 .hero38 .time38{padding:1em 1em .51em;margin-top:.9em}
+ #fees .ten32 #change32 .hero38 .time38 .bars38>div{min-height:1.98em}
+ #fees .ten32 #path48{padding:1.33em 0 .22em}
+ #fees .ten32 #path48 #three33{font-size:clamp(1.19rem,5.2vw,1.56rem);line-height:1.48}
+ #fees .ten32 #path48 .path48{display:block;margin-bottom:1em}
+ #fees .ten32 #path48 .path48 li{padding-left:2.09em}
+ #fees .ten32 #path48 .path48 li+li{margin-top:.8em}
+ #fees .ten32 #path48 .path48 li+li:after{display:none}
+ #fees .ten32 #path48 .path48 li:not(:last-child):before{position:absolute;content:"";left:.62em;top:1.58em;bottom:-.56em;border-left:1px solid #deb9c5}
+ #fees .ten32 #path48 .path48 h3{font-size:1em;margin-bottom:.17em}
+ #fees .ten32 #path48 .path48 h3:before{position:absolute;top:0;left:0}
+ #fees .ten32 #path48 .path48 p{font-size:clamp(.865rem,3.62vw,.984rem);line-height:1.68}
+ #fees .ten32 #gradeStart38 .quoted48>div{font-size:clamp(.809rem,3.57vw,.98rem);gap:.22em .6em}
+ #fees .ten32 #gradeStart38 .quoted48>div+div{font-size:clamp(.783rem,3.39vw,.935rem)}
+}
+@media(max-width:360px){
+ #fees .ten32 #change32 .hero38 .time38{padding-inline:.86em}
+ #fees .ten32 #gradeStart38 .quoted48 dd{font-size:1.16em}
+}
+@media(max-width:830px){
+ #fees .ten32 #change32 .hero38 .story39 p.lead43{margin:.6em 0 .82em;line-height:1.68}
+ #fees .ten32 #change32 .hero38 .story39 p.lead43 strong{font-size:1em}
+ #fees .ten32 #path48 .path48 li+li{margin-top:.65em}
+ #fees .ten32 #path48 .path48 li:not(:last-child):before{bottom:-.4em}
+}
+@media(max-width:780px){
+ #fees .ten32 #support36 .support36{display:block}
+ #fees .ten32 #support36 .support36>div{display:grid;align-items:baseline;grid-template-columns:6.2em 1fr;column-gap:.63em;border-left:0;border-top:1px solid #d7e4e1;padding:.58em 0}
+ #fees .ten32 #support36 .support36>div:last-child{padding-bottom:0}
+ #fees .ten32 #support36 .support36 dt{font-size:clamp(.84rem,3.63vw,.96rem);letter-spacing:0;margin:0}
+ #fees .ten32 #support36 .support36 dd{font-size:clamp(.85rem,3.58vw,.96rem);letter-spacing:0;line-height:1.67;margin:0}
+ #fees .ten32 #process39{padding:1.34em 0 1.42em}
+ #fees .ten32 #process39 .process39>div{padding:.48em 0}
+ #fees .ten32 #process39 .process39 dd{line-height:1.62}
+ #fees .ten32 #gradeStart38 .ruleLink38{padding-block:.22em .25em}
+ #fees .ten32 #gradeStart38{padding-block:1.12em .6em}
+ #fees .ten32 .scope33 .family33 p{font-size:.9em;line-height:1.74}
+}

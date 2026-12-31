@@ -1,0 +1,31 @@
+
+/* 第92案　教科書の質問から、該当する説明へ */
+#tuition .budget91 .vet92{margin:0;padding:.66rem .72rem;background:#fff5f7;color:#722342;font:500 1rem/1.65 var(--guidefont);text-align:left;letter-spacing:0}
+#tuition .vet92 strong{font-weight:700}
+#tuition .vet92 .price92{white-space:nowrap}
+#tuition .budget91 #note91{margin-top:.55rem}
+#tuition .budget91 #extras91 strong{color:#762142}
+#tuition .budget91 #scholar92 p,.info details.more92 p{margin:.6rem 0 .92rem;font:400 1rem/1.8 var(--guidefont);letter-spacing:.015em;color:#223951;text-align:left}
+:is(#study,#admission) details.more92{margin:.9rem 0 1rem;border:0;border-block:1px solid #ccd7e0;background:#fff;padding:0;border-radius:0;font:400 1rem/1.8 var(--guidefont);color:#223951;scroll-margin-top:0px}
+:is(#study,#admission) details.more92>summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;color:#19334b;font:600 1.02rem/1.55 var(--guidefont);padding:.92rem 0;gap:.5rem;background:none}
+:is(#study,#admission) details.more92 summary::-webkit-details-marker{display:none}
+:is(#study,#admission) details.more92>summary::after{content:'＋';color:#a4134b;font-size:1.25rem;line-height:1}
+:is(#study,#admission) details.more92[open]>summary{color:#9a1845;padding-bottom:.2rem}
+:is(#study,#admission) details.more92[open]>summary::after{content:'−'}
+#tuition .budget91 .phases92,#study .more92 .phases92,#admission .more92 .phone92{display:block;margin:.25rem 0 1.15rem;padding:0;color:#19334b}
+#tuition .phases92>div,#study .phases92>div{display:block;border:0;border-left:3px solid #e3a4bc;padding:0 0 0 .94rem;margin:1.1rem 0}
+:is(#study,#tuition) .phases92 dt{font:600 1rem/1.65 var(--guidefont);color:#802340;margin:0 0 .22rem;padding:0}
+:is(#study,#tuition) .phases92 dd{font:400 1rem/1.75 var(--guidefont);margin:0;padding:0;color:#20374c}
+#admission .more92 .phone92>div{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 1rem;border-bottom:1px solid #e4e9ed;padding:.55rem 0}
+#admission .phone92 :is(dt,dd){margin:0;padding:0;font:500 1rem/1.65 var(--guidefont)}
+#admission .phone92 dd a{color:#235779;font:600 1.06rem/1.8 var(--guidefont);text-decoration:underline;text-underline-offset:.2em}
+#admission .more92 .ref75{display:block;margin:0 0 1.2rem;color:#245473;text-decoration:underline;text-underline-offset:.22em;font:500 .96rem/1.7 var(--guidefont)}
+@media(max-width:760px){
+ 
+ #tuition .budget91 .vet92{padding:.52rem .62rem;line-height:1.62}
+ #admission .phone92 :is(dt,dd){font-size:.94rem}
+}
+@media(max-width:359px){#admission .more92 .phone92>div{gap:0;flex-direction:column}}
+
+#tuition .budget91 details,#admission #exam91,#study details.more92,#admission details.more92{scroll-margin-top:0}
+

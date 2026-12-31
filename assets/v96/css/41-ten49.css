@@ -1,0 +1,89 @@
+
+#fees .ten32 #change32{padding:clamp(1.65em,2.8vw,2.6em) 0 0}
+#fees .ten32 #change32 .hero38{align-items:center}
+#fees .ten32 #change32 .hero38>*{min-width:0}
+#fees .ten32 #change32 .hero38 .time38{padding-block:1.14em 1.11em}
+#fees .ten32 #change32 .hero38 .bars38{margin-block:.53em .64em}
+#fees .ten32 #change32 .hero38 .time38 p.limit38{margin:0;padding-top:.64em}
+#fees #change32 #plan49{padding:1.21em 0 0}
+#fees #change32 #plan49 h3,#fees #change32 #faculty48{color:var(--nav32);font:700 clamp(1.14rem,1.84vw,1.42rem)/1.5 var(--ser32);margin:0 0 .52em;letter-spacing:0}
+#fees #change32 #plan49 dl{padding:0;margin:0}
+#fees #change32 #plan49 dl>div{display:grid;grid-template-columns:6.85em 1fr;align-items:baseline;column-gap:.87em;border-top:1px solid #e6d7d4;padding:.6em 0;line-height:1.68;letter-spacing:0;font-size:clamp(.87rem,1.28vw,.94rem)}
+#fees #change32 #plan49 dl>div:last-child{padding-bottom:0}
+#fees #change32 #plan49 dt{font-weight:700;color:var(--t32);white-space:nowrap;font-size:.96em}
+#fees #change32 #plan49 dd{margin:0;color:var(--ink32);text-wrap:pretty}
+#fees #change32 #plan49 strong{color:var(--nav32);font-weight:700}
+#fees #change32 .band49{margin-top:1.56em}
+#fees #change32 #who32{display:grid;align-items:center;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:3%;border-top:1px solid #e5d4d3;padding:1.04em 0;scroll-margin-top:.9em}
+#fees #change32 #faculty48{font-size:clamp(1.02rem,1.5vw,1.21rem);margin:0 0 .22em;color:var(--rose32)}
+#fees #change32 .faculty48{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .82em;line-height:1.65;letter-spacing:0;font-size:clamp(.82rem,1.39vw,1.01rem);font-weight:580;color:var(--nav32)}
+#fees #change32 .faculty48 span{white-space:nowrap}
+#fees #change32 .faculty48 span+span{position:relative;padding-left:.82em}
+#fees #change32 .faculty48 span+span:before{position:absolute;content:"";top:25%;height:50%;left:0;border-left:1px solid #bfbdc1}
+#fees #change32 .faculty48 b{color:var(--rose32);font:700 1.46em/1.3 var(--ser32);margin-right:.1em}
+#fees #change32 .weekly48{font-size:.825em;color:var(--mut32);letter-spacing:0;margin-top:.22em;line-height:1.56}
+#fees #change32 .coach48{margin:0;line-height:1.77;color:var(--ink32);letter-spacing:0;font-size:.93em;max-width:100%;text-wrap:pretty}
+#fees #change32 .coach48 strong{color:var(--t32);font-weight:700}
+#fees #change32 .guide49{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #e1d3d0;padding:.25em 0;align-items:center}
+#fees #change32 .guide49 button{cursor:pointer;line-height:1.5;min-width:0;min-height:44px;padding:.45em 0;border:0;background:none;color:var(--nav32);font-family:inherit;font-size:.936em;font-weight:650;position:relative;text-align:center;letter-spacing:0;border-radius:2px}
+#fees #change32 .guide49 button+button:before{position:absolute;content:"";height:44%;left:0;top:28%;width:1px;background:#d8c9c9}
+#fees #change32 .guide49 button [aria-hidden]{color:var(--rose32);font-weight:700}
+#fees #change32 .guide49 button:hover{color:var(--rose32);text-decoration:underline;text-underline-offset:.3em}
+#fees #change32 .guide49 button:focus-visible{outline:2px solid var(--rose32);outline-offset:0}
+@media (min-width:831px) and (max-width:1010px){
+ #fees #change32 #plan49 dl>div{grid-template-columns:6.03em 1fr;column-gap:.63em}
+ #fees #change32 #who32{grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+ #fees #change32 .faculty48{font-size:1.48vw;column-gap:.52em}
+ #fees #change32 .faculty48 span+span{padding-left:.52em}
+}
+@media(max-width:830px){
+ #fees .ten32 #change32{padding-top:1.34em}
+ #fees .ten32 #change32 .hero38 .time38{padding-block:.96em}
+ #fees #change32 #plan49{padding-top:1.13em}
+ #fees #change32 #plan49 h3{font-size:clamp(1.025rem,4.79vw,1.36rem);margin-bottom:.45em}
+ #fees #change32 #plan49 dl>div{grid-template-columns:5.94em minmax(0,1fr);font-size:clamp(.843rem,3.6vw,.954rem);gap:.73em;padding:.61em 0;line-height:1.64}
+ #fees #change32 .band49{margin-top:1.05em}
+ #fees #change32 #who32{display:block;padding:.91em 0 .84em}
+ #fees #change32 #faculty48{font-size:clamp(1.015rem,4.34vw,1.24rem)}
+ #fees #change32 .faculty48{font-size:clamp(.8rem,3.67vw,.98rem);gap:0 .62em}
+ #fees #change32 .faculty48 span+span{padding-left:.62em}
+ #fees #change32 .weekly48{font-size:clamp(.78rem,3.33vw,.89rem);margin:.06em 0 .49em}
+ #fees #change32 .coach48{font-size:clamp(.85rem,3.55vw,.98rem);line-height:1.68}
+ #fees #change32 .guide49{grid-template-columns:1.11fr 1fr .95fr;padding:.2em 0}
+ #fees #change32 .guide49 button{font-size:clamp(.778rem,3.35vw,.924rem);white-space:nowrap}
+ #fees #change32 .guide49 #discover35 .long40{display:none}
+}
+@media(max-width:360px){
+ #fees #change32 .faculty48{font-size:3.65vw}
+ #fees #change32 #plan49 dl>div{gap:.57em;grid-template-columns:5.76em minmax(0,1fr)}
+ #fees #change32 .guide49{grid-template-columns:.97fr 1.06fr 1fr}
+ #fees #change32 .guide49 #gradeJump40 .long40{display:none}
+}
+#fees #change32 #plan49 dl>div{padding-block:.48em}
+#fees #change32 #plan49 dl>div:last-child{padding-bottom:0}
+#fees #change32 #plan49 dd,#fees #change32 #plan49 dt{line-height:1.6}
+#fees #change32 #plan49 h3{margin-bottom:.4em}
+#fees .ten32 #change32 .hero38 .time38 .bars38{margin:.47em 0 .52em}
+#fees .ten32 #change32 .hero38 .time38 .bars38>div{min-height:2.02em}
+#fees .ten32 #change32 .hero38 .time38 .limit38{line-height:1.62}
+#fees #change32 #who32 .coach48{line-height:1.68}
+#fees .ten32 .family33 h3{letter-spacing:0}
+@media(min-width:831px){
+ #fees #change32 .band49{margin-top:1.24em}
+ #fees #change32 #who32{padding:.86em 0}
+ #fees .ten32 #change32 .hero38 .time38{padding:1.06em 1.36em}
+ #fees #change32 .guide49{padding:0}
+ #fees .ten32 #change32 #plan49{padding-top:.95em}
+ #fees .ten32 #change32 #plan49 dl>div{grid-template-columns:6.27em 1fr}
+}
+@media(max-width:830px){
+ #fees #change32 #plan49{padding-top:.97em}
+ #fees #change32 #plan49 dl>div{grid-template-columns:5.85em minmax(0,1fr);column-gap:.61em}
+ #fees #change32 .band49{margin-top:.86em}
+ #fees #change32 #who32{padding:.8em 0}
+ #fees .ten32 .family33 h3{font-size:clamp(.875rem,3.94vw,1rem);text-wrap:balance}
+ #fees #change32 .guide49{padding-block:0}
+ #fees .ten32 #change32 .hero38 .time38{padding-block:.87em}
+ #fees .ten32 #change32 .hero38 .time38 .bars38>div{min-height:1.92em}
+}
+
