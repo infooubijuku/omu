@@ -1022,7 +1022,7 @@ if (typeof module !== 'undefined' && module.exports) {
     markStart();
     var r = computeCore(input, new Date());
     var t = r.track;
-    track('gyakusan_result', { grade: '高' + state.grade, track: t.label, school_type: $('g2-schoolSel').value });
+    track('gyakusan_result');
     var card = $('g2-resultCard');
     var h = '';
     h += posHeadHtml(r, dev);
@@ -1136,7 +1136,7 @@ if (typeof module !== 'undefined' && module.exports) {
     soudanShow(card, { grade: state.grade === 3 ? '高3・既卒' : '高' + state.grade, faculty: t.label, hensachi: fmt(dev),
       lo: sTier === 'none' ? null : curDailyLo, hi: sTier === 'none' ? null : curDailyHi, tier: sTier });
     var lineA = card.querySelector('.share .line');
-    if (lineA) lineA.addEventListener('click', function () { track('gyakusan_share_line', { grade: '高' + state.grade, track: t.label }); });
+    if (lineA) lineA.addEventListener('click', function () { track('gyakusan_share_line'); });
 
     $('g2-save').addEventListener('click', function () {
       try {
@@ -1148,7 +1148,7 @@ if (typeof module !== 'undefined' && module.exports) {
           date: fmtD(new Date())
         }));
         $('g2-save-done').style.display = 'inline';
-        track('gyakusan_save', { grade: '高' + state.grade, track: t.label });
+        track('gyakusan_save');
       } catch (e) {}
     });
     $('g2-copyBtn').addEventListener('click', function () {
@@ -1161,13 +1161,13 @@ if (typeof module !== 'undefined' && module.exports) {
         try { document.execCommand('copy'); done(); } catch (e) {}
         document.body.removeChild(ta);
       }
-      track('gyakusan_share_copy', { grade: '高' + state.grade, track: t.label });
+      track('gyakusan_share_copy');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(share).then(done).catch(fallback);
       } else { fallback(); }
     });
     $('g2-xBtn').addEventListener('click', function () {
-      track('gyakusan_share_x', { grade: '高' + state.grade, track: t.label });
+      track('gyakusan_share_x');
       var xText = '大阪公立大学を目指す勉強時間を、今の偏差値から逆算しました。';
       window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(xText) + '&url=' + encodeURIComponent('https://oubijuku-omu.com/gyakusan?via=share'), '_blank');
     });
@@ -1284,7 +1284,7 @@ if (typeof module !== 'undefined' && module.exports) {
       '<td style="padding:6px;"><select id="soudan-h' + i + '" aria-label="' + d + '曜 家に着く時間" ' + selStyle + ">" + times(13, 23) + "</select></td></tr>";
   }).join("");
 
-  function ev(name) { if (typeof gtag === "function") gtag("event", name, res ? { tier: res.tier } : {}); }
+  function ev(name) { if (typeof gtag === "function") gtag("event", name); }
 
   function body() {
     var L = ["勉強計画の無料相談を希望します。"];
