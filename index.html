@@ -43,7 +43,7 @@ if (location.hash && location.hash !== '#home') {
 .pv97-label{font-size:13px;font-weight:700;color:#E5007F;letter-spacing:.12em;margin:0 0 2px}
 .pv97-num{font-size:40px;font-weight:800;color:#232B36;line-height:1.15;margin:0;font-variant-numeric:tabular-nums}
 .pv97-unit{font-size:18px;font-weight:700;margin-left:4px}
-.pv97-note{font-size:11px;color:#6b7a89;line-height:1.7;margin:6px auto 0;max-width:640px}
+.pv97-note{font-size:11px;color:#5b6b7a;line-height:1.7;margin:6px auto 0;max-width:640px}
 .map97{background:#fff;border-bottom:1px solid #dbe4eb}
 .map97-in{width:min(86%,1216px);margin:0 auto;padding:30px 0 26px}
 .map97-head h2{font-size:20px;font-weight:700;color:#232B36;margin:0;line-height:1.4}
@@ -56,14 +56,22 @@ if (location.hash && location.hash !== '#home') {
 .t97{aspect-ratio:1/1.05;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;line-height:1.1;border-radius:2px;color:#232B36;text-align:center}
 .t97.t5{background:#232B36;color:#fff}
 .t97.t4{background:#E5007F;color:#fff}
-.t97.t3{background:#F279B5;color:#fff}
+.t97.t3{background:#F279B5;color:#232B36}
 .t97.t2{background:#FBD9EB}
 .t97.t1{background:#EDF0F3;color:#5b6b7a}
-.map97-legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;list-style:none;margin:10px 0 0;padding:0;font-size:11px;color:#6b7a89}
+.map97-legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;list-style:none;margin:10px 0 0;padding:0;font-size:11px;color:#5b6b7a}
 .map97-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .map97-tops{max-width:560px;margin:16px auto 0;font-size:13px;color:#3c4a59;line-height:1.9}
 .map97-tops b{color:#232B36}
-.map97-note{font-size:11px;color:#6b7a89;line-height:1.8;margin:12px auto 0;max-width:760px}
+.map97-all{max-width:560px;margin:14px auto 0}
+.map97-all summary{cursor:pointer;list-style:none;text-align:center;font-size:13px;font-weight:700;color:#232B36;background:#FDF3F8;border:1px solid #f3d7e6;border-radius:8px;padding:10px 14px}
+.map97-all summary::-webkit-details-marker{display:none}
+.map97-all summary::after{content:"\25BC";font-size:10px;color:#E5007F;margin-left:8px}
+.map97-all[open ] summary::after{content:"\25B2"}
+.map97-list{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;list-style:none;margin:8px 0 0;padding:0;font-size:13px;color:#3c4a59;line-height:1.6}
+.map97-list li{display:flex;justify-content:space-between;gap:8px;padding:5px 2px;border-bottom:1px solid #eef2f5}
+.map97-list b{color:#232B36;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.map97-note{font-size:11px;color:#5b6b7a;line-height:1.8;margin:12px auto 0;max-width:760px}
 @media (max-width:640px){.pv97-in{width:92%}.pv97-num{font-size:34px}.map97-in{width:92%;padding:24px 0 20px}.map97-head h2{font-size:18px}.t97{font-size:8.5px}}
 </style>
 <title>大阪公立大学専門塾 桜灯塾｜天王寺教室・ONLINE</title>
@@ -282,9 +290,9 @@ if (location.hash && location.hash !== '#home') {
 </section>
 <section class="pv97" aria-label="訪問者数">
  <div class="pv97-in">
-  <p class="pv97-label">2026年12月の訪問者数</p>
+  <p class="pv97-label">このサイトの訪問者数（2026年12月）</p>
   <p class="pv97-num">5,574<span class="pv97-unit">人</span></p>
-  <p class="pv97-note">GA4（Googleアナリティクス）の実測値です。2026年12月1日〜31日に、このサイトを訪れた人の数（アクティブユーザー数）です。</p>
+  <p class="pv97-note">GA4（Googleアナリティクス）の実測値です。2026年12月1日〜31日の1か月間に、このサイトを訪れた人の数（アクティブユーザー数）です。開設以来の累計の人数や、相談・申込みの件数ではありません。アクティブユーザー数は端末やブラウザーごとに数えるため、同じ人が複数回数えられることがあります。</p>
  </div>
 </section>
 <div class="direct90" role="group" aria-labelledby="directHead90"><h2 id="directHead90" class="width69">受験ツール・料金表に直接進む</h2>
@@ -312,7 +320,7 @@ if (location.hash && location.hash !== '#home') {
   <div class="map97-head">
    <h2 id="mapHead97"><span class="map97-en">ACCESS</span>日本全国から読まれています</h2>
   </div>
-  <p class="map97-lead">大阪公立大学受験の教科書は、大阪府内だけでなく、関西のほかの府県や全国各地から読まれています。教室のある天王寺から遠い地域の方も、同じ入試情報をここで確認できます。</p>
+  <p class="map97-lead">このサイトは、大阪府内だけでなく、関西のほかの府県や全国各地から読まれています。教室のある天王寺から遠い地域の方も、同じ入試情報をここで確認できます。</p>
   <ul class="map97-sums">
    <li>大阪府<b>2,116人</b></li>
    <li>関西のほかの府県<b>804人</b></li>
@@ -376,6 +384,58 @@ if (location.hash && location.hash !== '#home') {
    <li><i style="background:#EDF0F3"></i>1〜9人</li>
   </ul>
   <p class="map97-tops"><b>訪問者が多かった都道府県</b>　大阪府 2,116人／東京都 550人／愛知県 355人／兵庫県 334人／京都府 285人／北海道 160人／千葉県 124人／三重県 113人／福岡県 107人／愛媛県 106人／広島県 105人</p>
+  <details class="map97-all">
+   <summary>都道府県別の訪問者数をすべて見る（全47都道府県）</summary>
+   <ul class="map97-list">
+    <li><span>大阪府</span><b>2,116人</b></li>
+    <li><span>東京都</span><b>550人</b></li>
+    <li><span>愛知県</span><b>355人</b></li>
+    <li><span>兵庫県</span><b>334人</b></li>
+    <li><span>京都府</span><b>285人</b></li>
+    <li><span>北海道</span><b>160人</b></li>
+    <li><span>千葉県</span><b>124人</b></li>
+    <li><span>三重県</span><b>113人</b></li>
+    <li><span>福岡県</span><b>107人</b></li>
+    <li><span>愛媛県</span><b>106人</b></li>
+    <li><span>広島県</span><b>105人</b></li>
+    <li><span>奈良県</span><b>80人</b></li>
+    <li><span>静岡県</span><b>72人</b></li>
+    <li><span>岡山県</span><b>69人</b></li>
+    <li><span>栃木県</span><b>69人</b></li>
+    <li><span>茨城県</span><b>65人</b></li>
+    <li><span>埼玉県</span><b>63人</b></li>
+    <li><span>和歌山県</span><b>62人</b></li>
+    <li><span>神奈川県</span><b>59人</b></li>
+    <li><span>新潟県</span><b>59人</b></li>
+    <li><span>山形県</span><b>51人</b></li>
+    <li><span>島根県</span><b>49人</b></li>
+    <li><span>岐阜県</span><b>47人</b></li>
+    <li><span>群馬県</span><b>47人</b></li>
+    <li><span>鳥取県</span><b>46人</b></li>
+    <li><span>香川県</span><b>45人</b></li>
+    <li><span>岩手県</span><b>44人</b></li>
+    <li><span>滋賀県</span><b>43人</b></li>
+    <li><span>長野県</span><b>39人</b></li>
+    <li><span>福井県</span><b>29人</b></li>
+    <li><span>青森県</span><b>28人</b></li>
+    <li><span>沖縄県</span><b>25人</b></li>
+    <li><span>高知県</span><b>20人</b></li>
+    <li><span>山梨県</span><b>20人</b></li>
+    <li><span>宮城県</span><b>19人</b></li>
+    <li><span>富山県</span><b>19人</b></li>
+    <li><span>大分県</span><b>18人</b></li>
+    <li><span>山口県</span><b>18人</b></li>
+    <li><span>鹿児島県</span><b>17人</b></li>
+    <li><span>熊本県</span><b>16人</b></li>
+    <li><span>福島県</span><b>15人</b></li>
+    <li><span>徳島県</span><b>15人</b></li>
+    <li><span>石川県</span><b>13人</b></li>
+    <li><span>宮崎県</span><b>13人</b></li>
+    <li><span>佐賀県</span><b>9人</b></li>
+    <li><span>長崎県</span><b>8人</b></li>
+    <li><span>秋田県</span><b>6人</b></li>
+   </ul>
+  </details>
   <p class="map97-note">地図の色と人数は、2026年12月1日〜31日のGA4（Googleアナリティクス）の実測値（訪問者数＝アクティブユーザー数）です。都道府県別の訪問者数は、期間中に複数の地域からアクセスした人がそれぞれの地域に数えられるため、47都道府県の合計（5,672人）は全体の訪問者数（5,574人）とは一致しません。GA4の地域は推定のアクセス地域であり、居住地ではありません。</p>
  </div>
 </section>
