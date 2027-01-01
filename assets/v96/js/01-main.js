@@ -2249,7 +2249,7 @@ function go(focus){
    if(example)example.open=true;
    document.title=(node.closest('.part76')?.querySelector('h2')?.textContent||'塾のご案内')+'｜大阪公立大学専門 桜灯塾';
  }else{nav76.remove();menu76.remove()}
- if(page.id==='home')document.title='大阪公立大学専門塾 桜灯塾｜天王寺教室・ONLINE';
+ if(page.id==='home')document.title='大阪公立大学専門塾 桜灯塾｜合格までの勉強を逆算する個別指導';
  else if(page.id!=='school') document.title=page.querySelector('h1').textContent+(page.id==='home'?'｜桜灯塾・大阪公立大学受験の教科書':page.id==='read'?'｜桜灯塾':page.classList.contains('info')?'｜大阪公立大学受験の教科書':'｜桜灯塾')+'';
  const mode32=document.querySelector('header.sitebar .modes11 a:first-child');
  const main32=document.querySelector('header.sitebar nav.wide a:last-child');
