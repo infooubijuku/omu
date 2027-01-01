@@ -2243,4 +2243,22 @@ if (location.hash && location.hash !== '#home') {
 <footer class="portalnote"><span>大阪公立大学専門　桜灯塾</span><span>相談はLINE・お問い合わせページで受け付けています。</span></footer><script src="assets/v96/js/01-main.js"></script><script type="application/json" id="areaData18">{"start":"2026-11-04","end":"2026-12-01","counts":[161,31,21,31,8,45,18,59,71,30,85,93,514,82,50,28,28,24,21,36,53,77,404,74,31,353,2632,390,90,50,48,37,56,127,28,32,43,98,15,165,12,18,17,14,17,18,21]}</script>
 <script src="assets/v96/js/02-areas-and-events.js"></script>
 <script src="assets/v96/js/03-artwork.js"></script><script id="contact53" src="assets/v96/js/04-contact53.js"></script>
+<!-- GA4 イベントトラッキング -->
+<script>
+  (function() {
+    // gtagが読み込まれていない場合は何もしない（安全装置）
+    if (typeof gtag !== 'function') return;
+
+    // LINEリンクのクリックを追跡（記事ページと同じイベント名・パラメータ）
+    document.querySelectorAll('a[href*="lin.ee"], a[href*="line.me"]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        gtag('event', 'line_click', {
+          event_category: 'engagement',
+          event_label: 'LINE',
+          page_path: window.location.pathname
+        });
+      });
+    });
+  })();
+</script>
 </body></html>
