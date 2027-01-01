@@ -565,6 +565,7 @@
 .g2-wrap .src { font-size: 12px; color: #666; line-height: 1.9;}
 .g2-wrap .src a { color: #B0005E;}
 .g2-wrap .hidden { display: none;}
+.g2-wrap #g2-resultCard { scroll-margin-top: 110px; }
 </style>
 
 <script>
@@ -865,6 +866,16 @@ if (typeof module !== 'undefined' && module.exports) {
   function markStart(){ if(!started){ started = true; track('gyakusan_start'); } }
   var state = { grade: 2, track: 'kogaku', rest: 1, reserve: 5 };
   var today = new Date();
+  var lastInput = null, lastYearShift = 0;
+  function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  /* ページを開いたまま日付が変わった場合に、「今日」を現在の日付に取り直す。日付が変わっていれば true を返す */
+  function refreshToday() {
+    var now = new Date();
+    if (sameDay(now, today)) return false;
+    today = now;
+    $('g2-todayBox').textContent = '今日は ' + fmtD(today) + ' です。このメーターは、今日から始める前提で計算します。';
+    return true;
+  }
   function $(id) { return document.getElementById(id); }
   function fmtD(d) { return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
   function fmt(x) { return (Math.round(x * 10) / 10).toFixed(1); }
@@ -916,7 +927,7 @@ if (typeof module !== 'undefined' && module.exports) {
     }
     h += '<div class="advice"><b>共通テストの後は、距離メーターへ</b><br>'
        + '自己採点の結果が出たら、今の得点率から二次試験までの距離を見る「合格までの距離メーター」が使えます。出願先を決める材料になります。<br>'
-       + '<a href="/kyori">合格までの距離メーター（高3向け）</a></div>';
+       + '<a href="/kyori" class="recbtn" style="display:inline-block;text-decoration:none;margin-top:10px;">合格までの距離メーター（高3向け）</a></div>';
     if (input.grade === 3) {
       var nx = examInfoFor(3, today, 1);
       h += '<div class="advice"><b>来年度の入試に向けて計算する場合</b><br>'
@@ -1073,6 +1084,7 @@ if (typeof module !== 'undefined' && module.exports) {
   }
 
   $('g2-goBtn').addEventListener('click', function () {
+    var sx = document.getElementById('soudan'); if (sx) { sx.style.display = 'none'; document.getElementById('soudan-park').appendChild(sx); }
     var dev = parseFloat($('g2-devInput').value);
     if (isNaN(dev) || dev < 35 || dev > 80) { alert('偏差値は35〜80で入れてください'); return; }
     var input = { track: state.track, grade: state.grade, dev: dev, rest: state.rest,
@@ -1082,6 +1094,8 @@ if (typeof module !== 'undefined' && module.exports) {
     renderResult(input, 0);
   });
   function renderResult(input, yearShift) {
+    refreshToday();
+    lastInput = input; lastYearShift = yearShift || 0;
     var sx = document.getElementById('soudan'); if (sx) { sx.style.display = 'none'; document.getElementById('soudan-park').appendChild(sx); }
     var dev = input.dev;
     input.examYearShift = yearShift || 0;
@@ -1164,9 +1178,16 @@ if (typeof module !== 'undefined' && module.exports) {
     var prev = g2Prev();
     if (prev) {
       var prevVer = prev.ver || '3.0';
+      var curExamYear = r.exam.getFullYear();
       if (prevVer !== METER_VER) {
         /* 版が違う記録とは、単純な増減比較をしない（L-1） */
         h += '<p class="note" style="margin-top:14px;font-size:13px;color:#444;">前回（' + prev.date + '）の記録は、計算方式の版が違うもの（' + prevVer + '）です。版が違うため、時間の増減では比べられません。</p>';
+      } else if (prev.examYear === undefined || prev.examYear === null) {
+        /* 受験年度が記録されていない古い形式の記録は、年度が同じか確認できないため増減比較をしない */
+        h += '<p class="note" style="margin-top:14px;font-size:13px;color:#444;">前回（' + prev.date + '）の記録は、受験年度が記録されていない形式です。受験年度が同じかどうか確認できないため、時間の増減では比べられません。</p>';
+      } else if (prev.examYear !== curExamYear) {
+        /* 受験年度が違う記録とは、増減比較をしない（年度が違うと残り期間の前提が違うため、「改善した」ように見せない） */
+        h += '<p class="note" style="margin-top:14px;font-size:13px;color:#444;">前回（' + prev.date + '）の記録は、' + prev.examYear + '年度の共通テストに向けたものです。今回は' + curExamYear + '年度の共通テストに向けた計算で、受験年度が違うため、時間の増減では比べられません。</p>';
       } else if (r.reach || prev.msg) {
         /* メッセージ型は、比較文でも必要総時間を出さない（M-1） */
         var cmpMsg = '前回（' + prev.date + '）の記録があります。';
@@ -1219,7 +1240,7 @@ if (typeof module !== 'undefined' && module.exports) {
       try {
         window.localStorage.setItem(LS_KEY, JSON.stringify({
           track: state.track, label: t.label, grade: state.grade, dev: dev,
-          ver: METER_VER, msg: !!r.reach,
+          ver: METER_VER, examYear: r.exam.getFullYear(), msg: !!r.reach,
           totalLo: Math.round(r.totalLo), totalHi: Math.round(r.totalHi),
           dailyLo: curDailyLo, dailyHi: curDailyHi,
           date: fmtD(new Date())
@@ -1250,6 +1271,15 @@ if (typeof module !== 'undefined' && module.exports) {
     });
     card.scrollIntoView({ behavior: 'smooth' });
   }
+  /* 日付をまたいだ後も現在の日付で計算し直す：タブに戻ったときと1分ごとに日付の変化を見て、
+     結果を表示中なら、最後の入力のまま再計算して表示し直す */
+  function onDateRolled() {
+    if (refreshToday() && lastInput && !$('g2-resultCard').classList.contains('hidden')) {
+      renderResult(lastInput, lastYearShift);
+    }
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) onDateRolled(); });
+  setInterval(onDateRolled, 60000);
 })();
 </script>
 
