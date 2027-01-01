@@ -22,7 +22,7 @@
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#E5007F">
         <!-- SEO基本設定 -->
-    <meta name="description" content="志望学部と共通テストの得点率を入力すると、大阪公立大学の2026年度前期の合格最低点を基準に、二次試験で必要な点数の目安を計算できます。">
+    <meta name="description" content="同日模試・共通テスト自己採点を大阪公立大学の学部別配点で換算。1科目から試せ、全科目が揃えば二次試験の必要点の目安も確認できます（過年度参考・無料）。">
     <meta name="keywords" content="合格最低点,合格までの距離,大阪公立大学,一般選抜,配点,天王寺,桜灯塾,大学受験">
     <meta name="robots" content="index, follow">
     <meta name="author" content="桜灯塾｜大阪公立大学専門">
@@ -31,7 +31,7 @@
     <!-- OGP（Facebook・LINE等のシェア用） -->
     <meta property="og:type" content="article">
     <meta property="og:title" content="大阪公立大学の二次試験で何点必要？｜合格までの距離メーター｜桜灯塾">
-    <meta property="og:description" content="志望学部と共通テストの得点率を入力すると、大阪公立大学の2026年度前期の合格最低点を基準に、二次試験で必要な点数の目安を計算できます。">
+    <meta property="og:description" content="同日模試・共通テスト自己採点を大阪公立大学の学部別配点で換算。1科目から試せ、全科目が揃えば二次試験の必要点の目安も確認できます（過年度参考・無料）。">
     <meta property="og:url" content="https://oubijuku-omu.com/kyori">
     <meta property="og:site_name" content="桜灯塾｜大阪公立大学専門">
     <meta property="og:image" content="https://oubijuku-omu.com/img/og-kyori.png">
@@ -45,7 +45,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@oubijuku">
     <meta name="twitter:title" content="大阪公立大学の二次試験で何点必要？｜合格までの距離メーター｜桜灯塾">
-    <meta name="twitter:description" content="志望学部と共通テストの得点率を入力すると、大阪公立大学の2026年度前期の合格最低点を基準に、二次試験で必要な点数の目安を計算できます。">
+    <meta name="twitter:description" content="同日模試・共通テスト自己採点を大阪公立大学の学部別配点で換算。1科目から試せ、全科目が揃えば二次試験の必要点の目安も確認できます（過年度参考・無料）。">
     <meta name="twitter:image" content="https://oubijuku-omu.com/img/og-kyori.png">
     <meta name="twitter:image:alt" content="合格までの距離メーター｜大阪公立大学専門 桜灯塾">
 
@@ -55,7 +55,7 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "大阪公立大学の二次試験で何点必要？｜合格までの距離メーター｜桜灯塾",
-  "description": "志望学部と共通テストの得点率を入力すると、大阪公立大学の2026年度前期の合格最低点を基準に、二次試験で必要な点数の目安を計算できます。",
+  "description": "同日模試・共通テスト自己採点を大阪公立大学の学部別配点で換算。1科目から試せ、全科目が揃えば二次試験の必要点の目安も確認できます（過年度参考・無料）。",
   "url": "https://oubijuku-omu.com/kyori",
   "isPartOf": {
     "@type": "WebSite",
@@ -192,6 +192,19 @@
 #sakusen-card .sk-link{color:#E5007F;font-weight:bold}
 #sakusen-card summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}
 #sakusen-card select.sk-input{appearance:auto}
+/* 最初の一歩 → 現在地 → 必要な人だけ詳細 */
+#sakusen-card .sk-example{border:1px solid #e7d1dd;border-radius:14px;background:linear-gradient(135deg,#fff7fa,#fff);padding:14px;margin:0 0 16px}
+#sakusen-card .sk-example-label{font-weight:700;font-size:12px;color:#174069}
+#sakusen-card .sk-number-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:bold;color:#174069;font-size:clamp(20px,6vw,30px);line-height:1.35;margin:5px 0}
+#sakusen-card .sk-number-flow strong{color:#B00061}
+#sakusen-card .sk-next-action{background:#f2f7fb;border-left:4px solid #174069;border-radius:9px;padding:12px 14px;margin:12px 0;color:#174069;font-size:14px}
+#sakusen-card .sk-next-action strong{display:block;margin-bottom:3px}
+#sakusen-card .sk-step-panel{scroll-margin-top:96px}
+#sakusen-card .sk-optional{border:1px solid #e7d1dd;border-radius:12px;margin:12px 0;padding:0 12px}
+#sakusen-card .sk-optional>summary{color:#174069}
+#sakusen-card .sk-optional .sk-box{border:0;box-shadow:none;padding:8px 0;margin:0}
+#sakusen-card .sk-btn:focus-visible,#sakusen-card summary:focus-visible{outline:3px solid #174069;outline-offset:2px}
+#sakusen-card .sk-muted{color:#6b5260}
 @media(max-width:350px){#sakusen-card .sk-big{font-size:26px}}
 </style>
 </head>
@@ -278,9 +291,9 @@
 
     <header class="bg-omu-light py-4 text-center">
         <h1 class="text-2xl md:text-3xl md:text-4xl font-bold mb-4 text-center">合格までの距離メーター</h1>
-        <p class="text-gray-600 text-sm text-center">志望学部の合格最低点まで、あと何点？<br>模試の得点から、次に伸ばす科目が見えてきます。</p>
+        <p class="text-gray-600 text-sm text-center">模試・共通テストの点数から、<br><strong>志望学部の合格最低点まで、二次であと何点？</strong></p>
         <nav class="ky-entry-choice" aria-label="試算方法を選ぶ">
-          <a href="#sakusen-start" class="ky-entry-primary"><strong>模試の科目別得点を入力する</strong><span>共通テスト・記述模試｜合格作戦カード</span></a>
+          <a href="#sakusen-start" class="ky-entry-primary"><strong>科目別得点で現在地を知る</strong><span>模試・本番自己採点｜1科目から</span></a>
           <a href="#kyori-app" class="ky-entry-secondary"><strong>得点率だけで簡単に試算する</strong><span>従来の距離メーター</span></a>
         </nav>
     </header>
@@ -289,9 +302,9 @@
     <section id="sakusen-start" aria-label="合格作戦カード">
       <div style="max-width:860px;margin:0 auto;padding:18px 16px 0">
         <p style="font-size:12px;color:#E5007F;font-weight:800;">大阪公立大学 合格作戦カード</p>
-        <h2 style="font-size:24px;font-weight:bold;color:#174069;line-height:1.4;margin:4px 0 8px;">同日模試の点数で、志望学部までの道筋が見える。</h2>
-        <p style="font-size:14px;line-height:1.9;color:#2D2D2D;">共通テスト形式の模試の科目別得点を、志望学部・学科・型の実際の傾斜配点に換算します。得点率だけの簡易メーターも今までどおり使えます。入力した得点は、この端末の中だけで計算し、保存も送信もしません。</p>
-        <p style="font-size:12.5px;color:#8a6a75;line-height:1.7;">配点は2027年度一般選抜募集要項の参考値です。「2028年度志望」の方も、2028年度の確定要項が出るまではこの配点で試算します。2026年度の合格最低点は参考ラインで、合否の予測・保証ではありません。</p>
+        <h2 style="font-size:24px;font-weight:bold;color:#174069;line-height:1.4;margin:4px 0 8px;">今の点数から、次の目標が見える。</h2>
+        <p style="font-size:14px;line-height:1.8;color:#2D2D2D;">志望先を選び、点数が分かる科目だけ入力。大阪公立大の配点で試算します。得点は保存・送信しません。</p>
+        <p style="font-size:12.5px;color:#6b5260;line-height:1.7;">2027年度配点・2026年度合格最低点を参考にした試算。2028年度の確定配点ではなく、合否を予測・保証するものではありません。</p>
       </div>
       <div id="sakusen-card"></div>
     </section>
