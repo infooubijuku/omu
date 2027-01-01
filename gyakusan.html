@@ -1082,12 +1082,12 @@ if (typeof module !== 'undefined' && module.exports) {
     if (dHi === null || dHi === undefined) return '約' + fmt(dLo) + '時間〜';
     return '約' + fmt(dLo) + '〜' + fmt(dHi) + '時間';
   }
-  function g2Prev() {
+  function g2Prev(grade) {
     try {
       var raw = window.localStorage.getItem(LS_KEY);
       if (!raw) return null;
       var p = JSON.parse(raw);
-      if (p && p.grade === state.grade && p.track === state.track) return p;
+      if (p && p.grade === grade && p.track === state.track) return p;
     } catch (e) {}
     return null;
   }
@@ -1158,7 +1158,7 @@ if (typeof module !== 'undefined' && module.exports) {
       });
       h += segExplainHtml(r);
       h += postCtHtml(r);
-      h += studyContentHtml(state.grade);
+      h += studyContentHtml(input.grade);
       if (r.delays.length) {
         h += '<h2 style="font-size:15px;color:#B0005E;margin:16px 0 4px;">始める時期を遅らせると</h2>';
         h += '<table class="delay"><tr><th>始める時期</th><td class="v">高3の1日あたり</td></tr>';
@@ -1179,7 +1179,7 @@ if (typeof module !== 'undefined' && module.exports) {
       }
     }
     if (r.reach) {
-      h += studyContentHtml(state.grade);
+      h += studyContentHtml(input.grade);
     }
     h += '<div class="advice"><b>今週の1手</b><br>' + stepText(r) + '</div>';
     h += '<p class="note" style="margin-top:14px;">参考：' + t.label + ' の「合格までの総勉強量」の目安は約' + num(t.refMin) + '〜' + num(t.refMax) + '時間とされています。上の数字は、それとは別の、今から必要な量です。</p>';
@@ -1188,7 +1188,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var seg0 = r.segments[0];
     var curDailyLo = seg0.policy === 'hard' ? null : round1(seg0.dailyLo);
     var curDailyHi = (seg0.policy === 'hard' || seg0.policy === 'lowonly') ? null : round1(seg0.dailyHi);
-    var prev = g2Prev();
+    var prev = g2Prev(input.grade);
     if (prev) {
       var prevVer = prev.ver || '3.0';
       var curExamYear = r.exam.getFullYear();
@@ -1233,7 +1233,7 @@ if (typeof module !== 'undefined' && module.exports) {
       + (r.reach
           ? '残りの期間では、目標まで上げる量としては現実的ではない計算です。届く目安は偏差値' + fmt(r.reach.devLo) + '〜' + fmt(r.reach.devHi) + 'です。\n'
           : '今日から始めると、必要な勉強時間は約' + num(r.totalLo) + '〜' + num(r.totalHi) + '時間です。\n')
-      + (curDailyLo !== null ? '今の学年（高' + state.grade + '）では、1日あたり ' + dailyRangeText(curDailyLo, curDailyHi) + ' の計算です。\n' : '')
+      + (curDailyLo !== null ? '今の学年（高' + input.grade + '）では、1日あたり ' + dailyRangeText(curDailyLo, curDailyHi) + ' の計算です。\n' : '')
       + '▼ 逆算メーター3.6（無料・登録なし）\nhttps://oubijuku-omu.com/gyakusan?via=share\n'
       + '※時間はあくまで目安です。今の学力によって変わります';
     h += '<div class="share"><a class="line" href="#" target="_blank" rel="noopener">結果を保護者に送る</a>'
@@ -1244,7 +1244,7 @@ if (typeof module !== 'undefined' && module.exports) {
     card.classList.remove('hidden');
     var seg0p = r.segments[0].policy;
     var sTier = seg0p === 'hard' ? 'none' : (seg0p === 'normal' ? 'ok' : 'heavy');
-    soudanShow(card, { grade: state.grade === 3 ? '高3・既卒' : '高' + state.grade, faculty: t.label, hensachi: fmt(dev),
+    soudanShow(card, { grade: input.grade === 3 ? '高3・既卒' : '高' + input.grade, faculty: t.label, hensachi: fmt(dev),
       lo: sTier === 'none' ? null : curDailyLo, hi: sTier === 'none' ? null : curDailyHi, tier: sTier });
     var lineA = card.querySelector('.share .line');
     if (lineA) lineA.addEventListener('click', function (e) { e.preventDefault(); track('gyakusan_share_line'); window.open('https://line.me/R/msg/text/?' + encodeURIComponent(share), '_blank'); });
@@ -1252,7 +1252,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $('g2-save').addEventListener('click', function () {
       try {
         window.localStorage.setItem(LS_KEY, JSON.stringify({
-          track: state.track, label: t.label, grade: state.grade, dev: dev,
+          track: state.track, label: t.label, grade: input.grade, dev: dev,
           ver: METER_VER, examYear: r.exam.getFullYear(), msg: !!r.reach,
           totalLo: Math.round(r.totalLo), totalHi: Math.round(r.totalHi),
           dailyLo: curDailyLo, dailyHi: curDailyHi,
@@ -1302,11 +1302,19 @@ if (typeof module !== 'undefined' && module.exports) {
       }
       var shift = lastYearShift;
       if (lastExamYear != null) {
-        /* 計算した時点の受験年度を維持する：今日時点の基準年度（ずらさない場合の試験の暦年）との差を取り直す。
-           その年度の試験が終わり、基準年度が追い越したら、維持は解除して通常の計算に戻す */
+        /* 計算した時点の受験年度を維持する：今日時点の基準年度（ずらさない場合の試験の暦年）との差を取り直す */
         var naturalYear = examInfoFor(input.grade, today, 0).date.getFullYear();
         shift = lastExamYear - naturalYear;
-        if (shift < 0) { lastExamYear = null; shift = 0; }
+        if (shift < 0) {
+          /* 対象の試験が終わり、年度も変わった。次の年度の計算へは自動で移さず（終了後の案内にある
+             「年度は自動では切り替わりません」とそろえる）、年度が変わったことを知らせて、
+             学年を選んで手動で計算し直してもらう。自動更新の対象も外す */
+          lastInput = null; lastYearShift = 0; lastExamYear = null; lastInputSy = null;
+          var sx = document.getElementById('soudan');
+          if (sx) { sx.style.display = 'none'; document.getElementById('soudan-park').appendChild(sx); }
+          $('g2-resultCard').innerHTML = '<p class="result-head">年度が変わりました。</p><p class="note">今の学年を選び直して、もう一度計算してください。</p>';
+          return;
+        }
       }
       renderResult(input, shift, true);
     }
