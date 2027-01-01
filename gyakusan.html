@@ -874,7 +874,8 @@ if (typeof module !== 'undefined' && module.exports) {
   }
   var today = jstTodayDate();
   var lastInput = null, lastYearShift = 0;
-  var lastExamYear = null; /* 本人が「翌年度の共通テストで計算する」で選んだ受験年度（試験の暦年）。日付の自動更新でも維持する */
+  var lastExamYear = null; /* 直近の計算で対象になった受験年度（試験の暦年）。翌年度ボタンで選んだ場合も、学年から決まった通常の計算でも記録し、日付の自動更新ではこの年度を維持する */
+  var lastInputSy = null; /* lastInput の学年が成り立つ年度（schoolYearOf）。年度が進んだら、同じ生徒の今の学年に直してから自動で計算し直すために使う */
   function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
   /* ページを開いたまま日付が変わった場合に、「今日」を現在の日付に取り直す。日付が変わっていれば true を返す */
   function refreshToday() {
@@ -1104,13 +1105,15 @@ if (typeof module !== 'undefined' && module.exports) {
   function renderResult(input, yearShift, auto) {
     refreshToday();
     lastInput = input; lastYearShift = yearShift || 0;
-    if (!auto && !(yearShift > 0)) lastExamYear = null; /* 手動の再計算では、年度の選択を解除する */
     var sx = document.getElementById('soudan'); if (sx) { sx.style.display = 'none'; document.getElementById('soudan-park').appendChild(sx); }
     var dev = input.dev;
     input.examYearShift = yearShift || 0;
     var r = computeCore(input, today);
     var t = r.track;
-    if (yearShift > 0) lastExamYear = r.exam.getFullYear(); /* 本人が選んだ受験年度を記録する */
+    /* 計算した時点の受験年度と、その学年が成り立つ年度を記録する。日付の自動更新ではこの受験年度を維持し、
+       手動で計算し直したときだけ、学年と今日の日付から受験年度を取り直す（この記録も新しい計算で置き換わる） */
+    lastExamYear = r.exam.getFullYear();
+    lastInputSy = schoolYearOf(today);
     if (!auto) track('gyakusan_result'); /* 日付の自動更新による再計算では、計算イベントを送り直さない（計算回数の重複計測防止） */
     var card = $('g2-resultCard');
     if (r.examState !== 'future') {
@@ -1285,15 +1288,27 @@ if (typeof module !== 'undefined' && module.exports) {
      結果を表示中なら、最後の入力のまま再計算して表示し直す */
   function onDateRolled() {
     if (refreshToday() && lastInput && !$('g2-resultCard').classList.contains('hidden')) {
+      var input = lastInput;
+      if (lastInputSy != null) {
+        /* 保存した学年は、計算した時点でのその生徒の学年。年度が進んでいたら、同じ生徒の今の学年に直してから計算し直す。
+           学年を新しい年度の学年として解釈し直すと、対象の試験が無断で1年先に変わってしまうため */
+        var dy = schoolYearOf(today) - lastInputSy;
+        if (dy !== 0) {
+          input = Object.assign({}, lastInput);
+          var g = lastInput.grade + dy;
+          if (g < 1) g = 1; if (g > 3) g = 3;
+          input.grade = g;
+        }
+      }
       var shift = lastYearShift;
       if (lastExamYear != null) {
-        /* 本人が選んだ受験年度を維持する：今日時点の基準年度（ずらさない場合の試験の暦年）との差を取り直す。
-           選んだ年度の試験が終わり、基準年度が追い越したら、選択は解除する */
-        var naturalYear = examInfoFor(lastInput.grade, today, 0).date.getFullYear();
+        /* 計算した時点の受験年度を維持する：今日時点の基準年度（ずらさない場合の試験の暦年）との差を取り直す。
+           その年度の試験が終わり、基準年度が追い越したら、維持は解除して通常の計算に戻す */
+        var naturalYear = examInfoFor(input.grade, today, 0).date.getFullYear();
         shift = lastExamYear - naturalYear;
         if (shift < 0) { lastExamYear = null; shift = 0; }
       }
-      renderResult(lastInput, shift, true);
+      renderResult(input, shift, true);
     }
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) onDateRolled(); });
