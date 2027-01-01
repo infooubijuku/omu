@@ -662,9 +662,9 @@ function render(){
         '<p style="font-size:11px;color:#C4A3B0;margin-top:14px;line-height:1.7;">' + BASIS + '</p>' +
         '<p style="font-size:11px;color:#C4A3B0;margin-top:10px;">学部・学科診断｜大阪公立大学専門 桜灯塾 oubijuku-omu.com/shindan</p></div>';
       var slA = document.getElementById('shindan-share-line');
-      if(slA){ slA.addEventListener('click', function(e){ e.preventDefault(); window.open('https://social-plugins.line.me/lineit/share?url=' + shareUrl + '&text=' + shareText, '_blank'); }); }
+      if(slA){ slA.addEventListener('click', function(e){ e.preventDefault(); location.href = 'https://social-plugins.line.me/lineit/share?url=' + shareUrl + '&text=' + shareText; }); }
       var sxA = document.getElementById('shindan-share-x');
-      if(sxA){ sxA.addEventListener('click', function(e){ e.preventDefault(); window.open('https://twitter.com/intent/tweet?text=' + shareText + '&url=' + shareUrl, '_blank'); }); }
+      if(sxA){ sxA.addEventListener('click', function(e){ e.preventDefault(); location.href = 'https://twitter.com/intent/tweet?text=' + shareText + '&url=' + shareUrl; }); }
       var cardBtn = document.getElementById('shindan-card');
       if(cardBtn){
         cardBtn.addEventListener('click', function(){

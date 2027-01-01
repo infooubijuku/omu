@@ -1335,7 +1335,7 @@ if (typeof module !== 'undefined' && module.exports) {
     refresh();
   });
   $("soudan").addEventListener("change", refresh);
-  $("soudan-btn").addEventListener("click", function (e) { ev("gyakusan_soudan_click"); if (USE_OA_MESSAGE && valid()) { e.preventDefault(); window.open("https://line.me/R/oaMessage/" + encodeURIComponent(LINE_ID) + "/?" + encodeURIComponent(body()), "_blank"); } });
+  $("soudan-btn").addEventListener("click", function (e) { ev("gyakusan_soudan_click"); if (USE_OA_MESSAGE && valid()) { e.preventDefault(); location.href = "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_ID) + "/?" + encodeURIComponent(body()); } });
   $("soudan-copy").addEventListener("click", function () {
     var t = body(), self = this;
     if (navigator.clipboard && navigator.clipboard.writeText) {
