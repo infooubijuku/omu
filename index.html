@@ -292,9 +292,9 @@ if (location.hash && location.hash !== '#home') {
    <a class="news96-all" href="/news">一覧 →</a>
   </div>
   <ul class="news96-list">
+   <li><a href="/articles/opencampus-1day"><time datetime="2027-01-01">2027.01.01</time><span class="news96-chip">新着記事</span><span class="news96-title">記事「オープンキャンパスの歩き方｜遠方から1日で回る」を公開しました</span></a></li>
    <li><a href="/articles/enpou-kyotsu-kaijo"><time datetime="2026-12-22">2026.12.22</time><span class="news96-chip">新着記事</span><span class="news96-title">記事「共通テストの会場と本番会場の違い｜決まり方と分かる時期」を公開しました</span></a></li>
    <li><a href="/articles/ippan-lastmonth"><time datetime="2026-12-22">2026.12.22</time><span class="news96-chip">新着記事</span><span class="news96-title">記事「一般選抜まで最後の1か月の過ごし方｜共通テストの後、二次試験までにやること」を公開しました</span></a></li>
-   <li><a href="/articles/kyotsu-chokuzen-1week"><time datetime="2026-12-13">2026.12.13</time><span class="news96-chip">新着記事</span><span class="news96-title">記事「共通テスト直前期、失点原因から1週間の勉強を組み直す」を公開しました</span></a></li>
   </ul>
  </div>
 </section>
@@ -315,7 +315,7 @@ if (location.hash && location.hash !== '#home') {
     <p class="pv97-subperiod">2026年12月25日〜2026年12月31日</p>
    </div>
   </div>
-  <p class="pv97-note">いずれもGA4（Googleアナリティクス）の実測値（アクティブユーザー数）です。</p>
+  <p class="pv97-note">いずれもGA4（Googleアナリティクス）の実測値（アクティブユーザー数）です。計測は2026年5月14日に始まりました。2026年5月19日〜10月25日は計測データのない期間があります。</p>
  </div>
 </section>
 <div class="direct90" role="group" aria-labelledby="directHead90"><h2 id="directHead90" class="width69">受験ツール・料金表に直接進む</h2>
@@ -1799,88 +1799,131 @@ if (location.hash && location.hash !== '#home') {
 <div class="frame32 foot32"><a class="from8" id="feesReturn16" href="#read" hidden>← 読んでいた記事に戻る</a><div class="line32"><a id="backFees17" href="#school">桜灯塾のご案内</a><a href="#fees">↑ 料金表へ</a></div><p>相談は「保護者の無料相談」から受け付けています。</p></div>
 </div></div>
 <style>
-/* 教科書目次(#read)再設計 第3案：受験ツール枠・全国アクセス・章立て目次・最新月間地図 */
-#read .rd-subtitle{font:600 clamp(1rem,1.7vw,1.18rem)/1.6 var(--guidefont);color:#526173;margin:0 0 16px}
-#read .rd-tools{background:linear-gradient(135deg,#132a44,#1d3a5c);border-radius:20px;padding:28px 24px 24px;margin:0 0 24px;color:#fff}
-#read .rd-tools-kicker{font:700 .8rem/1.5 var(--guidefont);letter-spacing:.14em;color:#f4b6d2;margin:0 0 8px}
-#read .rd-tools h2{font:700 clamp(1.3rem,2.6vw,1.75rem)/1.5 var(--guidemin);color:#fff;margin:0 0 18px;letter-spacing:.02em}
-#read .rd-toolbtns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#read .rd-toolbtn{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3px;background:#fff;border-radius:14px;padding:16px 38px 16px 18px;min-height:92px;text-decoration:none}
-#read .rd-toolbtn::after{content:"";position:absolute;top:16px;right:15px;width:.85em;height:.85em;background:#b61854;mask:url("assets/v96/img/image-03-b4e863e1.svg") center/contain no-repeat;-webkit-mask:url("assets/v96/img/image-03-b4e863e1.svg") center/contain no-repeat}
-#read .rd-toolname{font:800 clamp(1.02rem,2vw,1.2rem)/1.35 var(--guidefont);color:#16324f}
-#read .rd-toolq{font:600 clamp(.83rem,1.6vw,.95rem)/1.5 var(--guidefont);color:#526173}
-#read .rd-toolbtn:hover,#read .rd-toolbtn:focus-visible{outline:3px solid #f279b5;outline-offset:2px}
-#read .rd-access{background:#fff;border:1px solid #ecdfe4;border-radius:20px;padding:26px 22px 24px;margin:0 0 34px;text-align:center}
-#read .rd-access h2{font:700 clamp(1.15rem,2.2vw,1.4rem)/1.5 var(--guidemin);color:#232B36;margin:0}
-#read .rd-access-label{font:700 .78rem/1.5 var(--guidefont);letter-spacing:.12em;color:#E5007F;margin:14px 0 0}
-#read .rd-access-num{font:800 clamp(1.9rem,4.5vw,2.4rem)/1.2 var(--guidefont);color:#232B36;margin:2px 0 0;font-variant-numeric:tabular-nums}
-#read .rd-access-num span{font-size:.45em;font-weight:700;margin-left:2px}
-#read .rd-access-period{font-size:12.5px;color:#5b6b7a;margin:4px 0 0;font-variant-numeric:tabular-nums}
-#read .rd-mini{max-width:330px;margin:14px auto 2px}
-#read .rd-mapbtn{margin-top:16px;background:#16324f;color:#fff;border:0;border-radius:999px;padding:12px 34px;font:700 .95rem/1.4 var(--guidefont);min-height:48px;cursor:pointer}
-#read .rd-mapbtn:hover,#read .rd-mapbtn:focus-visible{background:#0f2438;outline:3px solid #f279b5;outline-offset:2px}
-#read .rd-chapno{display:inline-block;background:#FBD9EB;color:#a1134b;font:800 .78rem/1.5 var(--guidefont);letter-spacing:.14em;border-radius:999px;padding:4px 13px;margin:0 0 12px}
-#read .rd-chaps{display:flex;flex-direction:column;gap:22px}
-#read .rd-chaps .topic70{border:1.5px solid #e7dce1;border-radius:20px;padding:24px 22px;background:#fff;min-width:0}
-#read .rd-chaps .topic70+.topic70{border-left:1.5px solid #e7dce1}
-#read .rd-chaps .topic70 h2{margin:0}
-#read .rd-chaps .hint71,#read .rd-more .hint71{font:500 .92rem/1.6 var(--guidefont);color:#526173;margin:7px 0 0}
-#read .rd-chaps .topic70>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-#read .rd-chaps .topic70 a{border:1px solid #d8e1ea;border-bottom:1px solid #d8e1ea;border-radius:12px;padding:10px 14px;min-height:54px;background:#fcfdfe}
-#read .rd-more{border:0;display:flex;flex-direction:column;gap:22px;margin:22px 0 0}
-#read .rd-more>div{display:block;border:1.5px solid #e7dce1;border-radius:20px;padding:24px 22px;background:#fff}
-#read .rd-more>div+div{border-top:1.5px solid #e7dce1}
-#read .rd-more h2{font:650 clamp(1.33rem,2.05vw,1.75rem)/1.45 var(--guidemin);letter-spacing:.052em;color:#1b3451;margin:0;gap:13px}
-#read .rd-more h2 svg{width:37px;height:37px;color:#b82056;stroke-width:1.55}
-#read .rd-more>div>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-#read .rd-more a{border:1px solid #d8e1ea;border-radius:12px;padding:10px 14px;min-height:52px;background:#fcfdfe;display:flex;align-items:center}
-#read .rd-detailmap{margin-top:36px;border:1px solid #dbe4eb;border-radius:20px;overflow:hidden;scroll-margin-top:96px}
-#read .rd-venue{max-width:760px;margin:16px auto 0;font:500 .92rem/1.7 var(--guidefont);color:#3c4a59}
-#read .rd-venue a{color:#174365;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-@media (min-width:1000px){
- #read .rd-chaps .topic70>div{grid-template-columns:repeat(4,minmax(0,1fr))}
- #read .rd-more>div>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* 教科書目次(#read) 第3案：基準画像に合わせた版。#read #readerIndex で既存の指定より優先させる */
+#read{background:#F7F7F6}
+#read .cover70:before{background:#fff}
+#read .cover70:after{display:none}
+#read .rd-brand{font:700 .8rem/1.5 var(--guidefont);color:#A82456;margin:0 0 2px}
+#read .cover70 h1{text-align:left;color:#263D50;margin:0 0 2px}
+#read .cover70 h1 span{background:none}
+#read .rd-subtitle{font:500 .95rem/1.5 var(--guidefont);color:#526173;margin:0 0 10px}
+#read #readerIndex{color:#263D50}
+#read #readerIndex .rd-tools{background:#263D50;border-radius:10px;padding:10px 14px 14px;margin:12px 0 10px;color:#fff}
+#read #readerIndex .rd-tools-kicker{font:700 .7rem/1.5 var(--guidefont);letter-spacing:.02em;color:#F3A9C6;margin:0}
+#read #readerIndex .rd-tools h2{font:700 1.06rem/1.5 var(--guidefont);letter-spacing:0;color:#fff;margin:0 0 6px}
+#read #readerIndex .rd-toolbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#read #readerIndex .rd-toolbtn{position:relative;display:flex;flex-direction:column;justify-content:center;background:#fff;border-radius:7px;padding:6px 22px 6px 10px;min-height:50px;text-decoration:none}
+#read #readerIndex .rd-toolbtn::after{content:"↗";position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#A82456;font-size:.9rem;width:auto;height:auto;background:none;mask:none;-webkit-mask:none}
+#read #readerIndex .rd-toolname{font:700 .86rem/1.5 var(--guidefont);color:#A82456}
+#read #readerIndex .rd-toolq{font:700 .7rem/1.5 var(--guidefont);color:#263D50}
+#read #readerIndex .rd-toolbtn:hover,#read #readerIndex .rd-toolbtn:focus-visible{outline:3px solid #F279B5;outline-offset:2px}
+#read #readerIndex .rd-access{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:16px;background:#fff;border:1px solid #D9CBD1;border-radius:10px;padding:8px 14px 0 11px;margin:0 0 12px;text-align:left}
+#read #readerIndex .rd-access h2{grid-column:1/3;font:700 .84rem/1.6 var(--guidefont);letter-spacing:0;color:#A82456;margin:0}
+#read #readerIndex .rd-access-label{font:700 .72rem/1.4 var(--guidefont);letter-spacing:0;color:#526173;margin:0}
+#read #readerIndex .rd-access-num{font:700 1.7rem/1.2 var(--guidefont);color:#263D50;margin:0;font-variant-numeric:tabular-nums}
+#read #readerIndex .rd-access-num span{font-size:.85em;margin:0}
+#read #readerIndex .rd-access-period{grid-column:1/3;font:400 .7rem/1.4 var(--guidefont);color:#526173;margin:0}
+#read #readerIndex .rd-mini{grid-column:3;grid-row:1/5;width:88px;gap:1px;margin:0 6px 6px 0}
+#read #readerIndex .rd-mini .t97{font-size:0;border-radius:1.5px}
+#read #readerIndex .rd-mapbtn{grid-column:1/3;justify-self:start;min-height:44px;background:none;border:0;border-radius:6px;padding:0;margin:0;color:#A82456;font:700 .84rem/1.4 var(--guidefont);cursor:pointer}
+#read #readerIndex .rd-mapbtn::after{content:" ↓"}
+#read #readerIndex .rd-mapbtn:hover{text-decoration:underline}
+#read #readerIndex .rd-tochead{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 4px}
+#read #readerIndex .rd-tochead h2{font:700 1rem/1.6 var(--guidefont);letter-spacing:0;color:#263D50;margin:0}
+#read #readerIndex .rd-tochead span{font:400 .68rem/1.5 var(--guidefont);color:#526173}
+#read #readerIndex :is(.rd-chaps,.rd-more){display:flex;flex-direction:column;align-items:stretch;gap:10px;border:0;margin:0}
+#read #readerIndex .rd-more{margin-top:10px}
+#read #readerIndex :is(.rd-chaps>.topic70,.rd-more>div){display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto auto;align-items:start;gap:0 10px;width:auto;min-width:0;background:#fff;border:1px solid #DCDFE2;border-radius:10px;padding:0 9px 7px 0;overflow:hidden}
+#read #readerIndex .rd-chapno{grid-column:1;grid-row:1/3;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;float:none;background:#F3E0E9;color:#A82456;border-radius:0;padding:0;margin:0;font:500 .62rem/1.3 var(--guidefont);letter-spacing:0}
+#read #readerIndex .rd-chapno span{font-weight:700;font-size:1.12rem;line-height:1.15}
+#read #readerIndex .rd-chaps>.topic70:nth-of-type(3) .rd-chapno{background:#263D50;color:#fff}
+#read #readerIndex :is(.topic70,.rd-more>div)>h2{grid-column:2;display:block;font:700 1rem/1.45 var(--guidefont);letter-spacing:0;color:#263D50;margin:6px 0 0;white-space:normal}
+#read #readerIndex :is(.topic70,.rd-more>div)>h2 svg{display:none}
+#read #readerIndex .hint71{grid-column:2;font:700 .7rem/1.5 var(--guidefont);letter-spacing:0;text-align:left;color:#526173;margin:0;padding:0 0 4px;border-bottom:1px solid #E3E5E8}
+#read #readerIndex :is(.topic70,.rd-more>div)>div{grid-column:1/-1;display:grid;gap:5px;margin:6px 0 0 9px}
+#read #readerIndex .topic70>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+#read #readerIndex .rd-more>div>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+#read #readerIndex :is(.topic70,.rd-more) a{position:relative;display:flex;align-items:center;min-width:0;min-height:44px;background:#F6F8FA;border:1px solid #E3E5E8;border-radius:6px;padding:4px 16px 4px 7px;color:#263D50;font:700 .82rem/1.4 var(--guidefont);letter-spacing:0;text-decoration:none;white-space:normal}
+#read #readerIndex .rd-more a{font-size:clamp(.68rem,3vw,.82rem);padding:4px 13px 4px 6px}
+#read #readerIndex :is(.topic70,.rd-more) a::before{display:none}
+#read #readerIndex :is(.topic70,.rd-more) a::after{content:"›";position:absolute;right:6px;top:50%;transform:translateY(-50%);width:auto;height:auto;background:none;mask:none;-webkit-mask:none;color:#A82456;font-weight:700}
+#read #readerIndex .topic70:nth-of-type(3) a{background:#FCF1F5;border-color:#E5B9C9;color:#A82456}
+#read #readerIndex :is(.topic70,.rd-more) a:hover{border-color:#A82456}
+#read #readerIndex .other70{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin:8px 0 0}
+#read #readerIndex .other70 a{min-height:44px;font-size:.84rem;color:#A82456}
+#read #readerIndex .key70{font-size:.72rem;margin:0 0 12px}
+#read #readerIndex .rd-detailmap{background:#fff;border:1px solid #D9CBD1;border-radius:10px;margin:0;overflow:hidden;scroll-margin-top:96px}
+#read #readerIndex .rd-detailmap .map97-in{width:auto;max-width:640px;padding:10px 12px 4px}
+#read #readerIndex .rd-detailmap h2{font:700 1.05rem/1.5 var(--guidefont);letter-spacing:0;color:#263D50;margin:0}
+#read #readerIndex .rd-detailmap .map97-period{font:700 .72rem/1.5 var(--guidefont);color:#A82456;margin:2px 0 6px}
+#read #readerIndex .rd-detailmap .map97-sums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px;margin:0}
+#read #readerIndex .rd-detailmap .map97-sums li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#FDF3F7;border:1px solid #EBD0DB;border-radius:4px;padding:1px 6px;font:700 .68rem/1.7 var(--guidefont);color:#263D50}
+#read #readerIndex .rd-detailmap .map97-sums b{color:#A82456;font-size:.8rem;margin:0}
+#read #readerIndex .rd-detailmap .map97-sums li:last-child b{font-size:.68rem}
+#read #readerIndex .rd-detailmap .map97-grid{max-width:420px;margin:10px auto 8px}
+#read #readerIndex .rd-detailmap .t97{aspect-ratio:1.2/1;font-size:min(8.5px,2.2vw);letter-spacing:0;white-space:nowrap}
+#read #readerIndex .t97.t5{background:#263D50}
+#read #readerIndex .t97.t4{background:#C32066}
+#read #readerIndex .rd-detailmap .map97-legend{flex-wrap:nowrap;justify-content:space-between;gap:4px;max-width:420px;margin:0 auto;font-size:10px;white-space:nowrap}
+#read #readerIndex .rd-detailmap .map97-legend i{width:10px;height:10px;margin-right:3px}
+#read #readerIndex .rd-detailmap .map97-all{margin:0 auto}
+#read #readerIndex .rd-detailmap summary{display:flex;align-items:center;justify-content:center;min-height:44px;background:none;border:0;padding:0;font:700 .8rem/1.4 var(--guidefont);color:#A82456}
+#read #readerIndex .rd-detailmap summary::after{content:"›";font-size:1em;color:#A82456;margin-left:6px}
+#read #readerIndex .rd-detailmap .map97-all[open] summary::after{transform:rotate(90deg)}
+#read #readerIndex .rd-detailmap .map97-note{font-size:11px;line-height:1.7;margin:10px 0}
+#read #readerIndex .rd-foot{font:400 .7rem/1.6 var(--guidefont);color:#526173;text-align:center;margin:6px 0 0}
+#read #readerIndex .rd-foot span{display:inline-block}
+#read #readerIndex .rd-venue{text-align:center;font:500 .82rem/1.5 var(--guidefont);color:#526173;margin:0}
+#read #readerIndex .rd-venue a{display:inline-flex;align-items:center;min-height:44px;color:#174365;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#read #readerIndex .rd-articles{text-align:center;margin:0}
+#read #readerIndex .rd-articles a{display:inline-flex;align-items:center;min-height:44px;font-size:.84rem;color:#174365;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:359px){
+ #read #readerIndex .rd-more>div>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #read #readerIndex .rd-more a,#read #readerIndex .topic70 a{font-size:.76rem}
+ #read #readerIndex .rd-tools h2{font-size:.98rem}
+ #read #readerIndex .rd-toolbtn{padding-right:16px;padding-left:8px}
+ #read #readerIndex .rd-toolbtn::after{right:5px}
+ #read #readerIndex .rd-toolq{font-size:.65rem}
+ #read #readerIndex .rd-access{column-gap:8px}
+ #read #readerIndex .rd-mini{width:76px;margin-right:0}
+ #read #readerIndex .rd-access-num{font-size:1.45rem}
 }
-@media (max-width:640px){
- #read .rd-tools{padding:22px 16px 18px}
- #read .rd-toolbtns{gap:10px}
- #read .rd-toolbtn{padding:13px 30px 13px 13px;min-height:88px}
- #read .rd-access{padding:22px 14px 20px}
- #read .rd-chaps .topic70,#read .rd-more>div{padding:20px 15px}
+@media (min-width:761px){
+ #read .cover70{margin-bottom:20px}
+ #read #readerIndex .rd-tools{padding:20px 24px 24px}
+ #read #readerIndex .rd-tools h2{font-size:1.5rem;margin-bottom:12px}
+ #read #readerIndex .rd-tools-kicker,#read #readerIndex .rd-toolq,#read #readerIndex .hint71{font-size:.85rem}
+ #read #readerIndex .rd-toolbtn{min-height:72px;padding:10px 30px 10px 18px}
+ #read #readerIndex .rd-toolname{font-size:1.1rem}
+ #read #readerIndex .rd-access{padding:16px 28px 4px 24px;margin-bottom:20px}
+ #read #readerIndex .rd-access h2{font-size:1.1rem}
+ #read #readerIndex .rd-access-label,#read #readerIndex .rd-access-period,#read #readerIndex .rd-tochead span{font-size:.85rem}
+ #read #readerIndex .rd-access-num{font-size:2.2rem}
+ #read #readerIndex .rd-mini{width:130px}
+ #read #readerIndex .rd-tochead h2{font-size:1.3rem}
+ #read #readerIndex :is(.rd-chaps>.topic70,.rd-more>div){grid-template-columns:64px minmax(0,1fr);gap:0 18px;padding:0 16px 14px 0}
+ #read #readerIndex .rd-chapno{font-size:.75rem}
+ #read #readerIndex .rd-chapno span{font-size:1.6rem}
+ #read #readerIndex :is(.topic70,.rd-more>div)>h2{font-size:1.25rem;margin-top:10px}
+ #read #readerIndex .hint71{padding-bottom:8px}
+ #read #readerIndex :is(.topic70,.rd-more>div)>div{gap:8px;margin:12px 0 0 16px}
+ #read #readerIndex .topic70>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #read #readerIndex :is(.topic70,.rd-more) a{min-height:50px;padding:6px 20px 6px 12px;font-size:.95rem}
+ #read #readerIndex .rd-detailmap .map97-in{padding:24px 24px 12px}
+ #read #readerIndex .rd-detailmap :is(.map97-grid,.map97-legend){max-width:520px}
+ #read #readerIndex .rd-detailmap .t97{font-size:11px}
+ #read #readerIndex .rd-detailmap :is(.map97-sums li,.map97-period),#read #readerIndex .rd-detailmap .map97-sums li:last-child b{font-size:.85rem}
 }
-#read .rd-chaps{align-items:stretch}
-#read .rd-chaps .topic70{display:block;width:auto}
-#read .rd-chaps .topic70 .hint71{text-align:left}
-#read .rd-venue a,#read .other70 a,#read a[href="/articles/"]{display:inline-flex;align-items:center;min-height:44px}
-#read .rd-access{display:grid;grid-template-columns:1fr auto;column-gap:16px;text-align:left;align-items:start}
-#read .rd-access h2{grid-column:1/-1}
-#read .rd-access-label{grid-column:1;margin-top:18px}
-#read .rd-access-num{grid-column:1}
-#read .rd-access-period{grid-column:1/-1}
-#read .rd-mini{grid-column:2;grid-row:2/4;width:148px;margin:12px 0 0}
-#read .rd-mini .t97{font-size:0}
-#read .rd-mapbtn{grid-column:1/-1;justify-self:start;background:none;color:#b61854;padding:10px 4px;margin-top:8px}
-#read .rd-mapbtn::after{content:" ↓"}
-#read .rd-mapbtn:hover,#read .rd-mapbtn:focus-visible{background:none;text-decoration:underline}
-#read .rd-chapno{float:left;margin:2px 12px 8px 0;padding:8px 12px;border-radius:10px}
-#read .rd-chaps .topic70>div,#read .rd-more>div>div{clear:both}
-#read .rd-chaps .hint71,#read .rd-more .hint71{border-bottom:1px solid #ead9df;padding-bottom:9px}
-#read .rd-chaps .topic70:nth-of-type(3) .rd-chapno{background:#16324f;color:#fff}
-#read .rd-chaps .topic70:nth-of-type(3) a{background:#fdf0f5;border-color:#eec3d4;color:#a1134b}
-#read .rd-chaps .topic70 a,#read .rd-more a{position:relative;text-decoration:none;padding-right:28px}
-#read .rd-chaps .topic70 a::after,#read .rd-more a::after{content:"›";position:absolute;right:11px;top:50%;transform:translateY(-50%);color:#b61854;font-weight:700}
-#rdAccessMap .map97-period{font-size:13.5px;color:#b61854;font-weight:700}
-#rdAccessMap .map97-lead{font-size:14px}
-#rdAccessMap .map97-sumnote,#rdAccessMap .map97-note{font-size:11px}
-#rdAccessMap h2{font-size:18px}
-@media (max-width:640px){
- #read .rd-mini{width:118px}
- #read .rd-access-num{font-size:1.7rem}
+/* 追加修正（代表条件：320〜390pxでは読みやすさと切れの防止を優先）：詳細地図の12列が枠内に収まるよう列の最小幅を外し、小幅ではタイル文字を画面幅に合わせる */
+#read #readerIndex .rd-detailmap .map97-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+@media (max-width:359px){
+ #read #readerIndex .rd-detailmap .t97{font-size:2vw}
 }
+
 </style>
 <article id="read" class="page sub info"><div class="col">
 <div class="cover70">
- <div><h1>大阪公立大学<span>受験の教科書</span></h1>
+ <div><p class="rd-brand">大阪公立大学専門　桜灯塾</p><h1>大阪公立大学<span>受験の教科書</span></h1>
  <p class="rd-subtitle">行きたい学部へ。今日の一歩が見える。</p>
  <div id="finder" role="search" aria-label="教科書の中を検索"><div class="query70"><svg aria-hidden="true" class="ink70" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="9.6"/><path d="m21 21 7 7"/></svg><label class="sr" for="term">学部名・科目・キーワードで検索</label>
  <input id="term" placeholder="学部名・科目・キーワードで検索" autocomplete="off" maxlength="65" type="text" enterkeyhint="search"><button type="button" id="erase" hidden>消去</button></div></div>
@@ -1899,7 +1942,7 @@ if (location.hash && location.hash !== '#home') {
 </section>
 <section class="rd-access" aria-labelledby="rdAccessHead">
  <h2 id="rdAccessHead">全国47都道府県からアクセス</h2>
- <p class="rd-access-label">2026年12月の訪問者数</p>
+ <p class="rd-access-label">月間訪問者数</p>
  <p class="rd-access-num">5,574<span>人</span></p>
  <p class="rd-access-period">2026年12月1日〜2026年12月31日</p>
  <div class="map97-grid rd-mini" aria-hidden="true">
@@ -1951,32 +1994,31 @@ if (location.hash && location.hash !== '#home') {
    <div class="t97 t2" style="grid-column:2;grid-row:11">鹿児島</div>
    <div class="t97 t2" style="grid-column:1;grid-row:12">沖縄</div>
   </div>
- <button type="button" class="rd-mapbtn" id="rdMapBtn">地図を見る</button>
+ <button type="button" class="rd-mapbtn" id="rdMapBtn">日本地図を詳しく見る</button>
 </section>
+<div class="rd-tochead"><h2>教科書の目次</h2><span aria-hidden="true">目次を選ぶ</span></div>
 <nav class="topics70 rd-chaps" aria-label="入試情報・勉強法・合格法">
-<section class="topic70"><p class="rd-chapno">第1章</p><h2><svg aria-hidden="true" class="ink70" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H6a2 2 0 0 0-2 2v21h23V7a2 2 0 0 0-2-2h-3M10 3h11v5H10zM9 14l2 2 4-5m3 3h5M9 21l2 2 4-5m3 3h5"/></svg>入試情報</h2><p class="hint71">目標点と入試条件をつかむ</p><div><a href="#subject">学部別の科目・配点</a><a href="#results72">合格最低点・倍率</a><a href="#admission">入試日程・出願</a><a href="#choice75">推薦・総合型選抜</a></div></section><section class="topic70"><p class="rd-chapno">第2章</p><h2><svg aria-hidden="true" class="ink70" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9C12 6 8 6 3 6v19c5 0 9 0 13 3 4-3 8-3 13-3V6c-5 0-9 0-13 3v18M7 12c2 0 4 .3 5 1m-5 4c2 0 4 .3 5 1m8-5c1-.7 3-1 5-1m-5 6c1-.7 3-1 5-1"/></svg>勉強法</h2><p class="hint71">今日の勉強を決める</p><div><a href="#steps70">勉強の４段階</a><a href="#subjects71">科目別の勉強法</a><a href="#club">部活との両立</a><a href="#beforetest">定期テストと受験</a></div></section><section class="topic70"><p class="rd-chapno">第3章</p><h2><svg aria-hidden="true" class="ink70" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="17" r="12"/><circle cx="15" cy="17" r="7"/><path d="M15 17 28 4m-6 6 1-5 5-3-1 4 4-1-4 5z"/><circle cx="15" cy="17" r="1.5"/></svg>合格法</h2><p class="hint71">必要な勉強を逆算する</p><div><a href="#strategy69">配点から逆算</a><a href="#study">学年別の学習計画</a><a href="#simulate">共通テストの換算</a><a href="https://oubijuku-omu.com/kyori" target="_blank" rel="noopener noreferrer">二次で必要な点数</a></div></section>
+<section class="topic70"><p class="rd-chapno"><span>01</span>章</p><h2><svg aria-hidden="true" class="ink70" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H6a2 2 0 0 0-2 2v21h23V7a2 2 0 0 0-2-2h-3M10 3h11v5H10zM9 14l2 2 4-5m3 3h5M9 21l2 2 4-5m3 3h5"/></svg>入試情報</h2><p class="hint71">目標点と入試条件をつかむ</p><div><a href="#subject">学部別の科目・配点</a><a href="#results72">合格最低点・倍率</a><a href="#admission">入試日程・出願</a><a href="#choice75">推薦・総合型選抜</a></div></section><section class="topic70"><p class="rd-chapno"><span>02</span>章</p><h2><svg aria-hidden="true" class="ink70" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9C12 6 8 6 3 6v19c5 0 9 0 13 3 4-3 8-3 13-3V6c-5 0-9 0-13 3v18M7 12c2 0 4 .3 5 1m-5 4c2 0 4 .3 5 1m8-5c1-.7 3-1 5-1m-5 6c1-.7 3-1 5-1"/></svg>勉強法</h2><p class="hint71">今日の勉強を決める</p><div><a href="#steps70">勉強の４段階</a><a href="#subjects71">科目別の勉強法</a><a href="#club">部活との両立</a><a href="#beforetest">定期テストと受験</a></div></section><section class="topic70"><p class="rd-chapno"><span>03</span>章</p><h2><svg aria-hidden="true" class="ink70" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="17" r="12"/><circle cx="15" cy="17" r="7"/><path d="M15 17 28 4m-6 6 1-5 5-3-1 4 4-1-4 5z"/><circle cx="15" cy="17" r="1.5"/></svg>合格法</h2><p class="hint71">必要な勉強を逆算する</p><div><a href="#strategy69">配点から逆算</a><a href="#study">学年別の学習計画</a><a href="#simulate">共通テストの換算</a><a href="https://oubijuku-omu.com/shindan" target="_blank" rel="noopener noreferrer">学部診断</a></div></section>
 </nav>
 <nav class="more70 rd-more" aria-label="そのほかの受験準備">
-<div><p class="rd-chapno">第4章</p><h2><svg aria-hidden="true" class="ink70" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="10" r="5"/><path d="M2 27v-3c0-4 4-7 9-7 2 0 4 .6 5.5 1.8M15 27c0-4 3-7 7-7s7 3 7 7"/><circle cx="22" cy="14" r="3.7"/></svg>保護者の方へ</h2><p class="hint71">家庭でできる支え方がわかる</p><div><a href="#family">保護者向け案内</a><a href="#parent75">模試後の声かけ</a><a href="#life">学校生活の悩み</a></div></div>
-<div><p class="rd-chapno">第5章</p><h2><svg aria-hidden="true" class="ink70" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 12 14-7 14 7-14 7L2 12Zm5 3v8q9 6 18 0v-8m4-2v9"/></svg>受験・大学生活</h2><p class="hint71">当日と入学後の生活を想像できる</p><div><a href="#venue">試験会場・宿泊</a><a href="#campus">キャンパス</a><a href="#tuition">大学の学費</a></div></div>
+<div><p class="rd-chapno"><span>04</span>章</p><h2><svg aria-hidden="true" class="ink70" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="10" r="5"/><path d="M2 27v-3c0-4 4-7 9-7 2 0 4 .6 5.5 1.8M15 27c0-4 3-7 7-7s7 3 7 7"/><circle cx="22" cy="14" r="3.7"/></svg>保護者の方へ</h2><p class="hint71">家庭でできる支え方がわかる</p><div><a href="#family">保護者向け案内</a><a href="#parent75">模試後の声かけ</a><a href="#life">学校生活の悩み</a></div></div>
+<div><p class="rd-chapno"><span>05</span>章</p><h2><svg aria-hidden="true" class="ink70" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 12 14-7 14 7-14 7L2 12Zm5 3v8q9 6 18 0v-8m4-2v9"/></svg>受験・大学生活</h2><p class="hint71">当日と入学後の生活を想像できる</p><div><a href="#venue">試験会場・宿泊</a><a href="#campus">キャンパス</a><a href="#tuition">大学の学費</a></div></div>
 </nav>
-<div class="other70"><a href="https://oubijuku-omu.com/shindan" target="_blank" rel="noopener noreferrer">自分に合う学部を診断する</a><a href="https://oubijuku-omu.com/gyakusan" target="_blank" rel="noopener noreferrer">１日の勉強時間を逆算する</a></div>
+<div class="other70"><a href="https://oubijuku-omu.com/kyori" target="_blank" rel="noopener noreferrer">二次で必要な点数</a><a href="https://oubijuku-omu.com/gyakusan" target="_blank" rel="noopener noreferrer">１日の勉強時間を逆算する</a></div>
 <p class="key70"><i class="keybox70" aria-hidden="true"></i>のリンクは公式サイトを別タブで開きます。</p>
-<p style="text-align:center;margin:16px 0"><a href="/articles/" style="color:#174365;font-weight:700;text-decoration:underline;text-underline-offset:4px">受験記事を一覧から探す</a></p>
+<p class="rd-articles"><a href="/articles/">受験記事を一覧から探す</a></p>
 <section class="map97 rd-detailmap" id="rdAccessMap" aria-labelledby="rdMapHead">
  <div class="map97-in">
   <div class="map97-head">
-   <h2 id="rdMapHead"><span class="map97-en">ACCESS</span>日本全国から読まれています</h2>
+   <h2 id="rdMapHead">日本全国から読まれています</h2>
   </div>
   <p class="map97-period">集計期間：2026年12月1日〜2026年12月31日</p>
-  <p class="map97-lead">このサイトは、大阪府内だけでなく、関西のほかの府県や全国各地から読まれています。教室のある天王寺から遠い地域の方も、同じ入試情報をここで確認できます。</p>
-  <ul class="map97-sums">
+    <ul class="map97-sums">
    <li>大阪府<b>2,116人</b></li>
-   <li>関西のほかの府県<b>804人</b></li>
-   <li>そのほかの都道府県<b>2,752人</b></li>
-   <li>海外<b>中国 87人・アメリカ 59人など</b></li>
-  </ul><p class="map97-sumnote">「関西のほかの府県 804人」と「そのほかの都道府県 2,752人」は、各府県・各都道府県の訪問者数を合計した数で、期間中に複数の地域からアクセスした人の重複を含みます。</p>
-  <div class="map97-grid" role="group" aria-label="都道府県別の訪問者数の地図">
+   <li>他の関西府県<b>804人</b></li>
+   <li>他の都道府県<b>2,752人</b></li>
+   <li>海外<b>中国87人・米国59人など</b></li>
+  </ul>  <div class="map97-grid" role="group" aria-label="都道府県別の訪問者数の地図">
    <div class="t97 t4" style="grid-column:12;grid-row:1" role="img" aria-label="北海道：2026年12月の訪問者 160人">北海道</div>
    <div class="t97 t2" style="grid-column:11;grid-row:2" role="img" aria-label="青森県：2026年12月の訪問者 28人">青森</div>
    <div class="t97 t1" style="grid-column:10;grid-row:2" role="img" aria-label="秋田県：2026年12月の訪問者 6人">秋田</div>
@@ -2026,15 +2068,14 @@ if (location.hash && location.hash !== '#home') {
    <div class="t97 t2" style="grid-column:1;grid-row:12" role="img" aria-label="沖縄県：2026年12月の訪問者 25人">沖縄</div>
   </div>
   <ul class="map97-legend">
-   <li><i style="background:#232B36"></i>1,000人以上</li>
-   <li><i style="background:#E5007F"></i>100〜999人</li>
-   <li><i style="background:#F279B5"></i>50〜99人</li>
-   <li><i style="background:#FBD9EB"></i>10〜49人</li>
-   <li><i style="background:#EDF0F3"></i>1〜9人</li>
+   <li><i style="background:#263D50"></i>1000〜</li>
+   <li><i style="background:#C32066"></i>100〜999</li>
+   <li><i style="background:#F279B5"></i>50〜99</li>
+   <li><i style="background:#FBD9EB"></i>10〜49</li>
+   <li><i style="background:#EDF0F3"></i>1〜9</li>
   </ul>
-  <p class="map97-tops"><b>訪問者が多かった都道府県</b>　大阪府 2,116人／東京都 550人／愛知県 355人／兵庫県 334人／京都府 285人／北海道 160人／千葉県 124人／三重県 113人／福岡県 107人／愛媛県 106人／広島県 105人</p>
-  <details class="map97-all">
-   <summary>都道府県別の訪問者数をすべて見る（全47都道府県）</summary>
+    <details class="map97-all">
+   <summary>47都道府県の人数をすべて見る</summary>
    <ul class="map97-list">
     <li><span>大阪府</span><b>2,116人</b></li>
     <li><span>東京都</span><b>550人</b></li>
@@ -2084,11 +2125,12 @@ if (location.hash && location.hash !== '#home') {
     <li><span>長崎県</span><b>8人</b></li>
     <li><span>秋田県</span><b>6人</b></li>
    </ul>
+   <p class="map97-note">地図の色と人数は、2026年12月1日〜31日のGA4（Googleアナリティクス）の実測値（訪問者数＝アクティブユーザー数）です。都道府県別の訪問者数は、期間中に複数の地域からアクセスした人がそれぞれの地域に数えられるため、47都道府県の合計（5,672人）は全体の訪問者数（5,574人）とは一致しません。GA4の地域は推定のアクセス地域であり、居住地ではありません。</p>
   </details>
-  <p class="map97-note">地図の色と人数は、2026年12月1日〜31日のGA4（Googleアナリティクス）の実測値（訪問者数＝アクティブユーザー数）です。都道府県別の訪問者数は、期間中に複数の地域からアクセスした人がそれぞれの地域に数えられるため、47都道府県の合計（5,672人）は全体の訪問者数（5,574人）とは一致しません。GA4の地域は推定のアクセス地域であり、居住地ではありません。</p>
-  <p class="rd-venue">遠方から受験する方へ　<a href="#venue">試験会場と宿泊の準備を読む</a></p>
- </div>
+     </div>
 </section>
+ <p class="rd-foot"><span>GA4の実測値。地域別合計には重複を含みます。</span><br><span>推定アクセス地域であり、居住地ではありません。</span></p>
+ <p class="rd-venue">遠方から受験する方へ　<a href="#venue">試験会場と宿泊の準備を読む</a></p>
 <script>
 (function(){var b=document.getElementById('rdMapBtn'),m=document.getElementById('rdAccessMap');if(!b||!m)return;b.addEventListener('click',function(){var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;m.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});})();
 </script>
@@ -2462,7 +2504,7 @@ if (location.hash && location.hash !== '#home') {
 
 <article id="choice75" class="page sub info"><div class="col"><div class="credit"><span class="overline">2027年度　大阪公立大学</span>
  <span class="author90">編集　桜灯塾</span></div><h1 class="readhead">推薦・総合型選抜</h1><p class="lead75">同じ学科でも、選抜方式によって出願条件が変わります。受けたい方式を選んでください。</p><nav class="paths75" aria-label="出願する方式"><a class="way75" href="#recommend"><strong>学校推薦型選抜</strong><span>学校長の推薦が必要です。評定や校内の推薦枠を確認しましょう。</span></a><a class="way75" href="#ao75"><strong>総合型選抜</strong><span>４つの学科・学類が対象です。履修科目や提出書類など、志望先ごとに条件を確認しましょう。</span></a></nav><p class="note75">医学科や都市学科には両方の方式があります。医学科では、学校推薦型と総合型で出願要件や必要な書類が異なります。</p><a class="plain11" href="#balance71"><span>推薦の準備と一般入試の勉強を両立するには</span></a><a class="subindex" href="#read">教科書の目次に戻る</a></div></article><article id="ao75" class="page sub info"><div class="col"><div class="credit"><span class="overline">2027年度　大阪公立大学</span>
- <span class="author90">編集　桜灯塾</span></div><h1 class="readhead">総合型選抜の出願条件</h1><p class="lead75">2027年度の出願受付は終了しました。以下は条件の一部です。卒業時期や提出書類も、各学科・学類の募集要項で確認してください。</p><section class="aorow75" id="ao75-edu"><h2><small>現代システム科学域</small>教育福祉学類</h2><p>本人をよく知る２名の推薦が必要です。２親等以内の親族は推薦者になれません。</p><a class="ref75" href="https://www.omu.moe/news-files/2026-10-07-b4ebd48d/2027ao_sss.pdf#page=6" target="_blank" rel="noopener noreferrer">出願資格を確認する（大学公式PDF）</a></section><section class="aorow75" id="ao75-sea"><h2><small>工学部</small>海洋システム工学科</h2><p>数学Ⅲ・物理・化学などの指定科目を履修しているか、学校の履修表と照らし合わせましょう。</p><a class="ref75" href="https://www.omu.moe/news-files/2026-10-07-b4ebd48d/2027ao_eng.pdf#page=7" target="_blank" rel="noopener noreferrer">出願資格を確認する（大学公式PDF）</a></section><section class="aorow75" id="ao75-city"><h2><small>工学部</small>都市学科</h2><p>全体の学習成績の状況は4.0以上。数学・物理の指定科目の履修と、所定の共通テストの受験が必要です。</p><a class="ref75" href="https://www.omu.moe/news-files/2026-10-07-b4ebd48d/2027ao_eng.pdf#page=16" target="_blank" rel="noopener noreferrer">出願資格を確認する（大学公式PDF）</a></section><section class="aorow75" id="ao75-med"><h2><small>医学部</small>医学科</h2><p>全体の学習成績の状況は4.3以上。学校の志願者評価書や、所定の共通テストの受験も必要です。</p><a class="ref75" href="https://www.omu.moe/news-files/2026-10-07-b4ebd48d/2027rec_ao_med.pdf#page=15" target="_blank" rel="noopener noreferrer">出願資格を確認する（大学公式PDF）</a></section><a class="ref75" href="https://oubijuku-omu.com/articles/sogogata" target="_blank" rel="noopener noreferrer">桜灯塾の解説　書類と面接の準備（別タブ）</a><a class="plain11" href="#choice75"><span>推薦・総合型選抜の入口に戻る</span></a><a class="subindex" href="#read">教科書の目次に戻る</a></div></article><article id="parent75" class="page sub info"><div class="col"><div class="credit"><span class="overline">保護者の方へ</span>
+ <span class="author90">編集　桜灯塾</span></div><h1 class="readhead">総合型選抜の出願条件</h1><p class="lead75">医学部医学科の総合型選抜は、Web登録が2027年1月15日10時から始まります。書類の郵送は1月18日から21日までで、原則必着です（例外は公式の募集要項で確認してください）。そのほかの3つの学科・学類は、2027年度の出願受付を終了しました。以下は条件の一部です。卒業時期や提出書類も、各学科・学類の募集要項で確認してください。</p><section class="aorow75" id="ao75-edu"><h2><small>現代システム科学域</small>教育福祉学類</h2><p>本人をよく知る２名の推薦が必要です。２親等以内の親族は推薦者になれません。</p><a class="ref75" href="https://www.omu.moe/news-files/2026-10-07-b4ebd48d/2027ao_sss.pdf#page=6" target="_blank" rel="noopener noreferrer">出願資格を確認する（大学公式PDF）</a></section><section class="aorow75" id="ao75-sea"><h2><small>工学部</small>海洋システム工学科</h2><p>数学Ⅲ・物理・化学などの指定科目を履修しているか、学校の履修表と照らし合わせましょう。</p><a class="ref75" href="https://www.omu.moe/news-files/2026-10-07-b4ebd48d/2027ao_eng.pdf#page=7" target="_blank" rel="noopener noreferrer">出願資格を確認する（大学公式PDF）</a></section><section class="aorow75" id="ao75-city"><h2><small>工学部</small>都市学科</h2><p>全体の学習成績の状況は4.0以上。数学・物理の指定科目の履修と、所定の共通テストの受験が必要です。</p><a class="ref75" href="https://www.omu.moe/news-files/2026-10-07-b4ebd48d/2027ao_eng.pdf#page=16" target="_blank" rel="noopener noreferrer">出願資格を確認する（大学公式PDF）</a></section><section class="aorow75" id="ao75-med"><h2><small>医学部</small>医学科</h2><p>全体の学習成績の状況は4.3以上。学校の志願者評価書や、所定の共通テストの受験も必要です。</p><a class="ref75" href="https://www.omu.moe/news-files/2026-10-07-b4ebd48d/2027rec_ao_med.pdf#page=15" target="_blank" rel="noopener noreferrer">出願資格を確認する（大学公式PDF）</a></section><a class="ref75" href="https://oubijuku-omu.com/articles/sogogata" target="_blank" rel="noopener noreferrer">桜灯塾の解説　書類と面接の準備（別タブ）</a><a class="plain11" href="#choice75"><span>推薦・総合型選抜の入口に戻る</span></a><a class="subindex" href="#read">教科書の目次に戻る</a></div></article><article id="parent75" class="page sub info"><div class="col"><div class="credit"><span class="overline">保護者の方へ</span>
  <span class="author90">編集　桜灯塾</span></div><h1 class="readhead">模試のあと、<span>親はどう声をかける？</span></h1><p class="lead75">まずは「結果を一緒に見ようか。それとも、今日は聞くだけにしようか」と、本人の希望を聞いてみてください。</p>
 <section class="reading75" id="proud75"><h2>Ａ・Ｂ判定のとき</h2><p>「今回、続けてよかった勉強は何だった？」。点数が伸びた理由を本人が言葉にできると、次の模試まで続けたい習慣が見えてきます。</p></section>
 <section class="reading75" id="worry75"><h2>Ｃ・Ｄ・Ｅ判定で不安なとき</h2><p>「どの科目がいちばん悔しかった？」と尋ね、本人の話を聞きます。落ち込んでいる日は、話し合う日だけ決めても十分です。</p></section>
