@@ -1125,7 +1125,7 @@ if (typeof module !== 'undefined' && module.exports) {
       + (curDailyLo !== null ? '今の学年（高' + state.grade + '）では、1日あたり ' + dailyRangeText(curDailyLo, curDailyHi) + ' の計算です。\n' : '')
       + '▼ 逆算メーター3.6（無料・登録なし）\nhttps://oubijuku-omu.com/gyakusan?via=share\n'
       + '※時間はあくまで目安です。今の学力によって変わります';
-    h += '<div class="share"><a class="line" href="https://line.me/R/msg/text/?' + encodeURIComponent(share) + '" target="_blank" rel="noopener">結果を保護者に送る</a>'
+    h += '<div class="share"><a class="line" href="#" target="_blank" rel="noopener">結果を保護者に送る</a>'
        + '<button type="button" class="copy" id="g2-copyBtn">文章をコピー</button>'
        + '<button type="button" class="xbtn" id="g2-xBtn">Xでシェア</button></div>';
     h += '<p class="srcline">逆算メーター3.6｜大阪公立大学専門 桜灯塾 oubijuku-omu.com/gyakusan</p>';
@@ -1136,7 +1136,7 @@ if (typeof module !== 'undefined' && module.exports) {
     soudanShow(card, { grade: state.grade === 3 ? '高3・既卒' : '高' + state.grade, faculty: t.label, hensachi: fmt(dev),
       lo: sTier === 'none' ? null : curDailyLo, hi: sTier === 'none' ? null : curDailyHi, tier: sTier });
     var lineA = card.querySelector('.share .line');
-    if (lineA) lineA.addEventListener('click', function () { track('gyakusan_share_line'); });
+    if (lineA) lineA.addEventListener('click', function (e) { e.preventDefault(); track('gyakusan_share_line'); window.open('https://line.me/R/msg/text/?' + encodeURIComponent(share), '_blank'); });
 
     $('g2-save').addEventListener('click', function () {
       try {
@@ -1322,7 +1322,7 @@ if (typeof module !== 'undefined' && module.exports) {
     $("soudan-msg").textContent = ok ? "入力した内容が、LINEの文に入ります。送信を押すだけで申し込めます。"
       : (no ? "勉強に使える時間帯を書くと、申し込めます。" : "月〜金の時間をすべて選ぶと、申し込めます。");
     if (ok) {
-      b.href = USE_OA_MESSAGE ? "https://line.me/R/oaMessage/" + encodeURIComponent(LINE_ID) + "/?" + encodeURIComponent(body()) : LINE_ADD_URL;
+      b.href = USE_OA_MESSAGE ? "#" : LINE_ADD_URL;
       $("soudan-copy").style.display = USE_OA_MESSAGE ? "none" : "block";
       if (!doneSent) { doneSent = true; ev("gyakusan_soudan_input_done"); }
     } else {
@@ -1335,7 +1335,7 @@ if (typeof module !== 'undefined' && module.exports) {
     refresh();
   });
   $("soudan").addEventListener("change", refresh);
-  $("soudan-btn").addEventListener("click", function () { ev("gyakusan_soudan_click"); });
+  $("soudan-btn").addEventListener("click", function (e) { ev("gyakusan_soudan_click"); if (USE_OA_MESSAGE && valid()) { e.preventDefault(); window.open("https://line.me/R/oaMessage/" + encodeURIComponent(LINE_ID) + "/?" + encodeURIComponent(body()), "_blank"); } });
   $("soudan-copy").addEventListener("click", function () {
     var t = body(), self = this;
     if (navigator.clipboard && navigator.clipboard.writeText) {
