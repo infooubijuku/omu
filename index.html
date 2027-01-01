@@ -44,6 +44,13 @@ if (location.hash && location.hash !== '#home') {
 .pv97-num{font-size:40px;font-weight:800;color:#232B36;line-height:1.15;margin:0;font-variant-numeric:tabular-nums}
 .pv97-unit{font-size:18px;font-weight:700;margin-left:4px}
 .pv97-note{font-size:11px;color:#5b6b7a;line-height:1.7;margin:6px auto 0;max-width:640px}
+.pv97-period{font-size:12px;color:#5b6b7a;margin:3px 0 0;font-variant-numeric:tabular-nums}
+.pv97-subs{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:center;margin:18px 0 0}
+.pv97-sublabel{font-size:12px;font-weight:700;color:#E5007F;letter-spacing:.08em;margin:0}
+.pv97-subnum{font-size:24px;font-weight:800;color:#232B36;line-height:1.2;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.pv97-subunit{font-size:13px;font-weight:700;margin-left:3px}
+.pv97-subperiod{font-size:11px;color:#5b6b7a;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.map97-period{font-size:12px;color:#5b6b7a;margin:8px 0 0;font-variant-numeric:tabular-nums}
 .map97{background:#fff;border-bottom:1px solid #dbe4eb}
 .map97-in{width:min(86%,1216px);margin:0 auto;padding:30px 0 26px}
 .map97-head h2{font-size:20px;font-weight:700;color:#232B36;margin:0;line-height:1.4}
@@ -293,9 +300,22 @@ if (location.hash && location.hash !== '#home') {
 </section>
 <section class="pv97" aria-label="訪問者数">
  <div class="pv97-in">
-  <p class="pv97-label">このサイトの訪問者数（2026年12月）</p>
-  <p class="pv97-num">5,574<span class="pv97-unit">人</span></p>
-  <p class="pv97-note">GA4（Googleアナリティクス）の実測値です。2026年12月1日〜31日の1か月間に、このサイトを訪れた人の数（アクティブユーザー数）です。開設以来の累計の人数や、相談・申込みの件数ではありません。アクティブユーザー数は端末やブラウザーごとに数えるため、同じ人が複数回数えられることがあります。</p>
+  <p class="pv97-label">計測開始以来の訪問者数</p>
+  <p class="pv97-num">12,594<span class="pv97-unit">人</span></p>
+  <p class="pv97-period">2026年5月14日〜2026年12月31日</p>
+  <div class="pv97-subs">
+   <div class="pv97-sub">
+    <p class="pv97-sublabel">2026年12月の訪問者数</p>
+    <p class="pv97-subnum">5,574<span class="pv97-subunit">人</span></p>
+    <p class="pv97-subperiod">2026年12月1日〜2026年12月31日</p>
+   </div>
+   <div class="pv97-sub">
+    <p class="pv97-sublabel">直近7日間の訪問者数</p>
+    <p class="pv97-subnum">970<span class="pv97-subunit">人</span></p>
+    <p class="pv97-subperiod">2026年12月25日〜2026年12月31日</p>
+   </div>
+  </div>
+  <p class="pv97-note">いずれもGA4（Googleアナリティクス）の実測値（アクティブユーザー数）です。</p>
  </div>
 </section>
 <div class="direct90" role="group" aria-labelledby="directHead90"><h2 id="directHead90" class="width69">受験ツール・料金表に直接進む</h2>
@@ -323,6 +343,7 @@ if (location.hash && location.hash !== '#home') {
   <div class="map97-head">
    <h2 id="mapHead97"><span class="map97-en">ACCESS</span>日本全国から読まれています</h2>
   </div>
+  <p class="map97-period">集計期間：2026年12月1日〜2026年12月31日</p>
   <p class="map97-lead">このサイトは、大阪府内だけでなく、関西のほかの府県や全国各地から読まれています。教室のある天王寺から遠い地域の方も、同じ入試情報をここで確認できます。</p>
   <ul class="map97-sums">
    <li>大阪府<b>2,116人</b></li>
