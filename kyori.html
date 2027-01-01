@@ -823,8 +823,8 @@ picker.addEventListener('click', function(e){
   }
   step2.style.display = 'block';
   step2.classList.add('ky-fade');
-  track('kyori_start', {faculty: d.label});
-  track('kyori_result', {faculty: d.label});
+  track('kyori_start');
+  track('kyori_result');
   update();
   step2.scrollIntoView({behavior:'smooth', block:'start'});
 });
@@ -846,7 +846,7 @@ document.getElementById('ky-reselect').addEventListener('click', function(){
   document.getElementById('kyori-app').scrollIntoView({behavior:'smooth', block:'start'});
 });
 document.getElementById('ky-faculty-link').addEventListener('click', function(){
-  if(current){ track('kyori_faculty_click', {faculty: current.label}); }
+  if(current){ track('kyori_faculty_click'); }
 });
 
 function currentRate(){
@@ -875,7 +875,7 @@ document.getElementById('ky-share-line').addEventListener('click', function(){
   if(!current) return;
   var rate = currentRate();
   var r = calcKyori(current, rate);
-  track('kyori_share_line', {faculty: current.label});
+  track('kyori_share_line');
   window.open('https://line.me/R/msg/text/?' + encodeURIComponent(shareText(current, r, rate)), '_blank');
 });
 
@@ -884,7 +884,7 @@ document.getElementById('ky-share-copy').addEventListener('click', function(){
   var rate = currentRate();
   var r = calcKyori(current, rate);
   var text = shareText(current, r, rate);
-  track('kyori_share_copy', {faculty: current.label});
+  track('kyori_share_copy');
   function done(){ document.getElementById('ky-share-done').style.display = 'inline'; }
   function fallback(){
     var ta = document.createElement('textarea');
@@ -907,7 +907,7 @@ document.getElementById('ky-share-x').addEventListener('click', function(){
   if(!current) return;
   var rate = currentRate();
   var r = calcKyori(current, rate);
-  track('kyori_share_x', {faculty: current.label});
+  track('kyori_share_x');
   var xText = '大阪公立大学 ' + current.label + ' の「合格までの距離」を計算しました。共通テストの得点率から、二次試験で必要な点数の目安が分かります。';
   window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(xText) + '&url=' + encodeURIComponent('https://oubijuku-omu.com/kyori?via=share'), '_blank');
 });
@@ -930,7 +930,7 @@ document.getElementById('ky-save').addEventListener('click', function(){
   try { window.localStorage.setItem('omu-kyori-v1', JSON.stringify(rec)); } catch(e) {}
   prevRec = rec;
   userMoved = false;
-  track('kyori_save', {faculty: current.label});
+  track('kyori_save');
   update();
   document.getElementById('ky-save-done').style.display = 'inline';
 });
