@@ -865,12 +865,20 @@ if (typeof module !== 'undefined' && module.exports) {
   var started = false;
   function markStart(){ if(!started){ started = true; track('gyakusan_start'); } }
   var state = { grade: 2, track: 'kogaku', rest: 1, reserve: 5 };
-  var today = new Date();
+  /* 「今日」は端末のタイムゾーンに寄らず、日本時間（JST）の日付で判定する。
+     端末のローカル時刻からJSTの年月日を取り出し、その日付をローカルの日付として扱う */
+  function jstTodayDate() {
+    var now = new Date();
+    var jst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+    return new Date(jst.getFullYear(), jst.getMonth(), jst.getDate());
+  }
+  var today = jstTodayDate();
   var lastInput = null, lastYearShift = 0;
+  var lastExamYear = null; /* 本人が「翌年度の共通テストで計算する」で選んだ受験年度（試験の暦年）。日付の自動更新でも維持する */
   function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
   /* ページを開いたまま日付が変わった場合に、「今日」を現在の日付に取り直す。日付が変わっていれば true を返す */
   function refreshToday() {
-    var now = new Date();
+    var now = jstTodayDate();
     if (sameDay(now, today)) return false;
     today = now;
     $('g2-todayBox').textContent = '今日は ' + fmtD(today) + ' です。このメーターは、今日から始める前提で計算します。';
@@ -1093,15 +1101,17 @@ if (typeof module !== 'undefined' && module.exports) {
     markStart();
     renderResult(input, 0);
   });
-  function renderResult(input, yearShift) {
+  function renderResult(input, yearShift, auto) {
     refreshToday();
     lastInput = input; lastYearShift = yearShift || 0;
+    if (!auto && !(yearShift > 0)) lastExamYear = null; /* 手動の再計算では、年度の選択を解除する */
     var sx = document.getElementById('soudan'); if (sx) { sx.style.display = 'none'; document.getElementById('soudan-park').appendChild(sx); }
     var dev = input.dev;
     input.examYearShift = yearShift || 0;
-    var r = computeCore(input, new Date());
+    var r = computeCore(input, today);
     var t = r.track;
-    track('gyakusan_result');
+    if (yearShift > 0) lastExamYear = r.exam.getFullYear(); /* 本人が選んだ受験年度を記録する */
+    if (!auto) track('gyakusan_result'); /* 日付の自動更新による再計算では、計算イベントを送り直さない（計算回数の重複計測防止） */
     var card = $('g2-resultCard');
     if (r.examState !== 'future') {
       /* 共通テスト当日・終了後は、残り日数がないため通常の計算は出さず、案内を出す */
@@ -1243,7 +1253,7 @@ if (typeof module !== 'undefined' && module.exports) {
           ver: METER_VER, examYear: r.exam.getFullYear(), msg: !!r.reach,
           totalLo: Math.round(r.totalLo), totalHi: Math.round(r.totalHi),
           dailyLo: curDailyLo, dailyHi: curDailyHi,
-          date: fmtD(new Date())
+          date: fmtD(today)
         }));
         $('g2-save-done').style.display = 'inline';
         track('gyakusan_save');
@@ -1275,7 +1285,15 @@ if (typeof module !== 'undefined' && module.exports) {
      結果を表示中なら、最後の入力のまま再計算して表示し直す */
   function onDateRolled() {
     if (refreshToday() && lastInput && !$('g2-resultCard').classList.contains('hidden')) {
-      renderResult(lastInput, lastYearShift);
+      var shift = lastYearShift;
+      if (lastExamYear != null) {
+        /* 本人が選んだ受験年度を維持する：今日時点の基準年度（ずらさない場合の試験の暦年）との差を取り直す。
+           選んだ年度の試験が終わり、基準年度が追い越したら、選択は解除する */
+        var naturalYear = examInfoFor(lastInput.grade, today, 0).date.getFullYear();
+        shift = lastExamYear - naturalYear;
+        if (shift < 0) { lastExamYear = null; shift = 0; }
+      }
+      renderResult(lastInput, shift, true);
     }
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) onDateRolled(); });
