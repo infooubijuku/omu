@@ -573,7 +573,7 @@ function sdSoudanBody(top, second){
 }
 function sdSoudanHTML(head, top, second){
   sdSoudanText = sdSoudanBody(top, second);
-  var href = SD_USE_OA ? "https://line.me/R/oaMessage/" + encodeURIComponent(SD_LINE_ID) + "/?" + encodeURIComponent(sdSoudanText) : SD_ADD_URL;
+  var href = SD_USE_OA ? "#" : SD_ADD_URL;
   return '<div style="background:#FDF2F6;border:2px solid #D75D82;border-radius:16px;padding:22px 18px;margin:20px 0;text-align:center;">' +
     '<p style="font-size:16px;font-weight:bold;line-height:1.75;margin-bottom:10px;">' + head + '</p>' +
     '<p style="font-size:13.5px;line-height:1.9;margin-bottom:16px;">診断の結果は、このままLINEに送れます。相談は無料で、オンライン（Zoom）でも教室でもできます。</p>' +
@@ -656,11 +656,15 @@ function render(){
         ctas +
         '<div class="sd-rcard" style="font-size:13px;line-height:1.9;">' + OCTEXT + '</div>' +
         '<div style="display:flex;gap:8px;align-items:center;margin-bottom:18px;"><span style="font-size:12px;color:#A87C8C;">結果をシェアする</span>' +
-        '<a href="https://social-plugins.line.me/lineit/share?url=' + shareUrl + '&text=' + shareText + '" style="border:1px solid #06C755;color:#06C755;font-size:12px;font-weight:bold;padding:6px 14px;border-radius:999px;text-decoration:none;">LINE</a>' +
-        '<a href="https://twitter.com/intent/tweet?text=' + shareText + '&url=' + shareUrl + '" style="border:1px solid #E3C6D2;color:#8a6a75;font-size:12px;font-weight:bold;padding:6px 14px;border-radius:999px;text-decoration:none;">X</a></div>' +
+        '<a id="shindan-share-line" href="#" style="border:1px solid #06C755;color:#06C755;font-size:12px;font-weight:bold;padding:6px 14px;border-radius:999px;text-decoration:none;">LINE</a>' +
+        '<a id="shindan-share-x" href="#" style="border:1px solid #E3C6D2;color:#8a6a75;font-size:12px;font-weight:bold;padding:6px 14px;border-radius:999px;text-decoration:none;">X</a></div>' +
         '<div style="margin-bottom:18px;"><button id="shindan-card" type="button" style="background:#E5007F;color:#fff;border:none;font-size:13px;font-weight:bold;padding:11px 20px;border-radius:999px;cursor:pointer;">結果カードを保存する</button><span style="font-size:12px;color:#A87C8C;margin-left:10px;">画像で保存して、記録や共有に使えます</span></div>' +
         '<p style="font-size:11px;color:#C4A3B0;margin-top:14px;line-height:1.7;">' + BASIS + '</p>' +
         '<p style="font-size:11px;color:#C4A3B0;margin-top:10px;">学部・学科診断｜大阪公立大学専門 桜灯塾 oubijuku-omu.com/shindan</p></div>';
+      var slA = document.getElementById('shindan-share-line');
+      if(slA){ slA.addEventListener('click', function(e){ e.preventDefault(); location.href = 'https://social-plugins.line.me/lineit/share?url=' + shareUrl + '&text=' + shareText; }); }
+      var sxA = document.getElementById('shindan-share-x');
+      if(sxA){ sxA.addEventListener('click', function(e){ e.preventDefault(); location.href = 'https://twitter.com/intent/tweet?text=' + shareText + '&url=' + shareUrl; }); }
       var cardBtn = document.getElementById('shindan-card');
       if(cardBtn){
         cardBtn.addEventListener('click', function(){
@@ -796,7 +800,7 @@ app.addEventListener('click', function(e){
   var l = e.target.closest('[data-shindan-line]');
   if(l){ track('shindan_line_click'); track('line_click', {source: 'shindan'}); }
   var sd = e.target.closest('[data-shindan-soudan]');
-  if(sd){ track('shindan_soudan_click'); }
+  if(sd){ track('shindan_soudan_click'); if(SD_USE_OA){ e.preventDefault(); window.open("https://line.me/R/oaMessage/" + encodeURIComponent(SD_LINE_ID) + "/?" + encodeURIComponent(sdSoudanText), "_blank"); } }
 });
 render();
 })();
