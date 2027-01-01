@@ -153,6 +153,35 @@
         .pct20 { color: #B7791F; font-weight: 700; }
     </style>
 <!-- omu-seo04 -->
+<style>
+#sakusen-card{max-width:860px;margin:0 auto;padding:0 16px 24px;color:#2D2D2D}
+#sakusen-card [hidden]{display:none!important}
+#sakusen-card .sk-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+#sakusen-card .sk-link{display:inline-flex;align-items:center;min-height:44px}
+#sakusen-card .sk-box{background:#fff;border:1px solid #F3D9E3;border-radius:16px;padding:20px 18px;margin:14px 0;box-shadow:0 4px 18px rgba(229,0,127,.05)}
+#sakusen-card .sk-eyebrow{font-size:12px;color:#E5007F;font-weight:800;letter-spacing:.04em}
+#sakusen-card .sk-h{font-size:20px;font-weight:bold;color:#174069;margin:4px 0 10px;line-height:1.4}
+#sakusen-card .sk-h4{font-size:16px;font-weight:bold;color:#174069;margin:16px 0 6px}
+#sakusen-card .sk-label{display:block;font-weight:700;font-size:14px;margin:10px 0}
+#sakusen-card .sk-input{width:100%;border:1px solid #d8c3cc;border-radius:9px;padding:11px;font-size:16px;min-height:48px;background:#fff;color:#2D2D2D;margin-top:4px}
+#sakusen-card .sk-check{display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+#sakusen-card .sk-check input{width:22px;height:22px}
+#sakusen-card .sk-btn{width:100%;min-height:48px;border-radius:999px;font-size:15px;font-weight:bold;padding:12px;margin:6px 0;cursor:pointer}
+#sakusen-card .sk-primary{background:#E5007F;color:#fff;border:none;box-shadow:0 4px 14px rgba(229,0,127,.3)}
+#sakusen-card .sk-secondary{background:#fff;color:#174069;border:2px solid #174069}
+#sakusen-card .sk-result{background:#FDF3F7;border:1px solid #F3D9E3;border-radius:12px;padding:14px;margin:10px 0}
+#sakusen-card .sk-big{font-size:32px;font-weight:800;line-height:1.2;color:#174069}
+#sakusen-card .sk-accent{color:#E5007F}
+#sakusen-card .sk-num{font-size:22px;font-weight:800;color:#174069}
+#sakusen-card .sk-muted{color:#8a6a75;font-size:12.5px;line-height:1.7}
+#sakusen-card .sk-notice{color:#a3124f;font-size:13px;font-weight:700;line-height:1.6}
+#sakusen-card .sk-list{font-size:14px;line-height:1.9;padding-left:18px}
+#sakusen-card .sk-benefit{background:#FDF3F7}
+#sakusen-card .sk-link{color:#E5007F;font-weight:bold}
+#sakusen-card summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}
+#sakusen-card select.sk-input{appearance:auto}
+@media(max-width:350px){#sakusen-card .sk-big{font-size:26px}}
+</style>
 </head>
 <body>
     <!-- 共通ナビゲーション -->
@@ -392,6 +421,16 @@
         </div>
     </section>
 
+    <!-- 合格作戦カード（科目別入力・開発版） -->
+    <section aria-label="合格作戦カード">
+      <div style="max-width:860px;margin:0 auto;padding:18px 16px 0">
+        <p style="font-size:12px;color:#E5007F;font-weight:800;">大阪公立大学 合格作戦カード</p>
+        <h2 style="font-size:24px;font-weight:bold;color:#174069;line-height:1.4;margin:4px 0 8px;">同日模試の点数で、志望学部までの道筋が見える。</h2>
+        <p style="font-size:14px;line-height:1.9;color:#2D2D2D;">共通テスト形式の模試の科目別得点を、志望学部・学科・型の実際の傾斜配点に換算します。上の簡易メーター（得点率だけの方式）も今までどおり使えます。入力した得点は、この端末の中だけで計算し、保存も送信もしません。</p>
+        <p style="font-size:12.5px;color:#8a6a75;line-height:1.7;">配点は2027年度一般選抜募集要項の参考値です。「2028年度志望」の方も、2028年度の確定要項が出るまではこの配点で試算します。2026年度の合格最低点は参考ラインで、合否の予測・保証ではありません。</p>
+      </div>
+      <div id="sakusen-card"></div>
+    </section>
     <footer class="bg-omu-pink text-white pt-8 md:pt-14 pb-8 md:pb-12">
         <div class="max-w-7xl mx-auto px-5 md:px-4">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-8 md:mb-12">
@@ -959,5 +998,8 @@ document.getElementById('ky-save').addEventListener('click', function(){
 
 
 
+<script>window.SAKUSEN_CONFIG={step3:true,bonus:false};</script>
+<script src="/sakusen-data.js"></script>
+<script src="/sakusen-card.js"></script>
 </body>
 </html>
