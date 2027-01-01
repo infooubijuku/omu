@@ -377,7 +377,7 @@
       <p>時間はあくまで目安です。人によって前後しますし、学校の授業で既に学んだ分や、今の学力によっても変わります。大切なのは、残りの日数から逆算して「今日から何をするか」を決めることです。</p>
       <p>今の偏差値がボーダーや目標に届いている場合も、計算は終わりません。今の学力を落とさないための勉強を「土台」として数えるため（基本自学時間：高1は1日1.5時間、高2は2時間、高3・既卒は3時間）、必要な勉強量が0になることはありません。届いた後は、偏差値を守りながら、本番で点数に変える段階の勉強が続きます。</p>
       <p>残りの期間が短く、1日あたりが現実的な上限（12時間の目安）を超える場合は、その数字自体は出さず、1日の上限で届く偏差値の目安と、目標の組み直し方を示します。12時間は計算上の上限の目安であり、推奨する勉強時間ではありません。</p>
-      <p>共通テストが終わった後の期間（1月18日から前期日程まで）は、今日から共通テストまでの合計には含めず、別枠で示します。この期間は二次試験の対策に使う期間です。</p>
+      <p>共通テストが終わった後の期間（2日目の翌日から前期日程まで）は、今日から共通テストまでの合計には含めず、別枠で示します。この期間は二次試験の対策に使う期間です。</p>
       <p>受験生（高3）向けには、共通テストの得点率から二次試験の目安を出す「合格までの距離メーター」もあります。</p>
     </div>
     <div class="mt-8 flex flex-wrap gap-4">
@@ -565,6 +565,7 @@
 .g2-wrap .src { font-size: 12px; color: #666; line-height: 1.9;}
 .g2-wrap .src a { color: #B0005E;}
 .g2-wrap .hidden { display: none;}
+.g2-wrap #g2-resultCard { scroll-margin-top: 110px; }
 </style>
 
 <script>
@@ -580,9 +581,10 @@
    - 勉強できる日は本番の既存処理 studyDaysFor（Math.round）をそのまま使う（変更しない）。
    - 1日あたりの判定は区間ごとに行い、12時間・8時間のどちらの判定にも許容幅（1e-9時間）を置く。
      上限を超える区間では、到達点の引き継ぎ（M-1／N-1）で「届く目安」を計算する。
-   - 共通テスト後の期間（1月18日〜前期日程）は、合計に含めず別枠で示す。
+   - 共通テスト後の期間（初日の2日後〜前期日程）は、合計に含めず別枠で示す。
    学年傾斜：高1=20・高2=35・高3=45。今の学年は残り期間の割合で実効化し、正規化して配分。
-   試験日：共通テスト初日（1月16日）基準。 */
+   試験日：共通テスト初日基準。初日は年度で決まる（2027年度=1月16日、2028年度=1月15日。
+   未発表の年度は「1月13日以降の最初の土曜日」で仮計算し、画面では見込みと示す）。 */
 var TRACKS = {
   bun:       { label: '文学部', border: 60.0, subjects: 2, refMin: 2000, refMax: 3000 },
   ho:        { label: '法学部', border: 57.5, subjects: 2, refMin: 2000, refMax: 3000 },
@@ -624,10 +626,24 @@ function addMonths(d, m) {
   t.setDate(Math.min(day, last));
   return t;
 }
-function examDateFor(grade, today) {
+/* 共通テスト初日（本試験の初日）。公式発表がある年度は発表どおりの日付を使う。
+   2027年度（令和9年度）は1月16日、2028年度（令和10年度）は1月15日（大学入試センター）。
+   未発表の年度は、実施要項の規則「1月13日以降の最初の土曜日」で仮計算し、
+   estimated=true を返して、画面では「見込み」と示す。 */
+var EXAM_FIRST_DAY = { 2027: 16, 2028: 15 }; /* 実施する暦年 → 初日の日（1月） */
+function examDayInfo(examYear) {
+  if (EXAM_FIRST_DAY[examYear]) return { date: new Date(examYear, 0, EXAM_FIRST_DAY[examYear]), estimated: false };
+  var d = new Date(examYear, 0, 13);
+  while (d.getDay() !== 6) d.setDate(d.getDate() + 1); /* 1月13日以降の最初の土曜日 */
+  return { date: d, estimated: true };
+}
+function examInfoFor(grade, today, yearShift) {
   var sy = schoolYearOf(today);
-  var k3sy = sy + (3 - grade);
-  return new Date(k3sy + 1, 0, 16); /* 共通テスト初日 1月16日 */
+  var k3sy = sy + (3 - grade) + (yearShift || 0);
+  return examDayInfo(k3sy + 1);
+}
+function examDateFor(grade, today) {
+  return examInfoFor(grade, today, 0).date;
 }
 function studyDaysFor(days, rest, reserve) {
   var weekly = Math.floor(days * rest / 7);
@@ -706,7 +722,8 @@ function computeCore(input, today) {
   var track = TRACKS[input.track];
   var border = track.border;
   var target = border + MARGIN;
-  var exam = examDateFor(input.grade, today);
+  var examInfo = examInfoFor(input.grade, today, input.examYearShift || 0);
+  var exam = examInfo.date;
   var coefLo = 30 * track.subjects, coefHi = 50 * track.subjects;
   if (track.subjects === 4) { coefLo = 150; coefHi = 250; }
   var effGap = input.dev < target ? weightedGap(input.dev, target) : 0;
@@ -791,7 +808,7 @@ function computeCore(input, today) {
   /* 共通テスト後の期間（高3のみ。合計には含めない別枠。設計 §3.5） */
   var postCt = null;
   if (input.grade === 3) {
-    var pStart = new Date(exam.getFullYear(), exam.getMonth(), exam.getDate() + 2); /* 1月18日 */
+    var pStart = new Date(exam.getFullYear(), exam.getMonth(), exam.getDate() + 2); /* 初日の2日後 */
     var zenki = new Date(exam.getFullYear(), 1, 25); /* 前期日程 2月25日 */
     var pDays = daysBetween(pStart, zenki);
     var pSd = studyDaysFor(pDays, input.rest, input.reserve);
@@ -809,10 +826,13 @@ function computeCore(input, today) {
   var pos = input.dev < border ? 'below'
           : (input.dev === border ? 'atBorder'
           : (input.dev < target ? 'belowTarget' : 'atTarget'));
-  return { track: track, exam: exam, border: border, target: target,
+  var daysToExam = daysBetween(today, exam);
+  return { track: track, exam: exam, examEstimated: examInfo.estimated,
+           examState: daysToExam > 0 ? 'future' : (daysToExam === 0 ? 'day1' : (daysToExam === -1 ? 'day2' : 'passed')),
+           border: border, target: target,
            gap: border - input.dev, gapTarget: target - input.dev,
            coefLo: coefLo, coefHi: coefHi, effGap: effGap,
-           daysTotal: daysBetween(today, exam),
+           daysTotal: daysToExam,
            totalLo: main.totalLo, totalHi: main.totalHi,
            aTotLo: main.aTotLo, aTotHi: main.aTotHi,
            aSelfLo: main.aSelfLo, aSelfHi: main.aSelfHi,
@@ -823,7 +843,7 @@ function computeCore(input, today) {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { TRACKS: TRACKS, computeCore: computeCore,
-                     examDateFor: examDateFor, daysBetween: daysBetween };
+                     examDateFor: examDateFor, examInfoFor: examInfoFor, daysBetween: daysBetween };
 }
 
 </script>
@@ -845,7 +865,26 @@ if (typeof module !== 'undefined' && module.exports) {
   var started = false;
   function markStart(){ if(!started){ started = true; track('gyakusan_start'); } }
   var state = { grade: 2, track: 'kogaku', rest: 1, reserve: 5 };
-  var today = new Date();
+  /* 「今日」は端末のタイムゾーンに寄らず、日本時間（JST）の日付で判定する。
+     端末のローカル時刻からJSTの年月日を取り出し、その日付をローカルの日付として扱う */
+  function jstTodayDate() {
+    var now = new Date();
+    var jst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+    return new Date(jst.getFullYear(), jst.getMonth(), jst.getDate());
+  }
+  var today = jstTodayDate();
+  var lastInput = null, lastYearShift = 0;
+  var lastExamYear = null; /* 直近の計算で対象になった受験年度（試験の暦年）。翌年度ボタンで選んだ場合も、学年から決まった通常の計算でも記録し、日付の自動更新ではこの年度を維持する */
+  var lastInputSy = null; /* lastInput の学年が成り立つ年度（schoolYearOf）。年度が進んだら、同じ生徒の今の学年に直してから自動で計算し直すために使う */
+  function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  /* ページを開いたまま日付が変わった場合に、「今日」を現在の日付に取り直す。日付が変わっていれば true を返す */
+  function refreshToday() {
+    var now = jstTodayDate();
+    if (sameDay(now, today)) return false;
+    today = now;
+    $('g2-todayBox').textContent = '今日は ' + fmtD(today) + ' です。このメーターは、今日から始める前提で計算します。';
+    return true;
+  }
   function $(id) { return document.getElementById(id); }
   function fmtD(d) { return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
   function fmt(x) { return (Math.round(x * 10) / 10).toFixed(1); }
@@ -885,6 +924,27 @@ if (typeof module !== 'undefined' && module.exports) {
     $('g2-schoolHoursBox').classList.toggle('hidden', $('g2-schoolSel').value === 'none'); markStart();
   });
 
+  function examGuidanceHtml(r, input) {
+    var exam2 = new Date(r.exam.getFullYear(), r.exam.getMonth(), r.exam.getDate() + 1);
+    var h = '';
+    if (r.examState === 'day1' || r.examState === 'day2') {
+      h += '<p class="result-head">今日（' + fmtD(today) + '）は、共通テストの' + (r.examState === 'day1' ? '初日' : '第2日') + 'です。</p>';
+      h += '<p class="note">この逆算メーターは、共通テストまでの残り日数をもとに計算する道具です。試験の当日は計算の対象にしていないため、結果は出しません。まずは今日の試験に集中してください。</p>';
+    } else {
+      h += '<p class="result-head">共通テスト（' + fmtD(r.exam) + '・' + fmtD(exam2) + '）は終わりました。</p>';
+      h += '<p class="note">この逆算メーターは、共通テストまでの残り日数をもとに計算する道具です。試験が終わったあとは計算できないため、結果は出しません。</p>';
+    }
+    h += '<div class="advice"><b>共通テストの後は、距離メーターへ</b><br>'
+       + '自己採点の結果が出たら、今の得点率から二次試験までの距離を見る「合格までの距離メーター」が使えます。出願先を決める材料になります。<br>'
+       + '<a href="/kyori" class="recbtn" style="display:inline-block;text-decoration:none;margin-top:10px;">合格までの距離メーター（高3向け）</a></div>';
+    if (input.grade === 3) {
+      var nx = examInfoFor(3, today, 1);
+      h += '<div class="advice"><b>来年度の入試に向けて計算する場合</b><br>'
+         + '翌年度の共通テスト（' + fmtD(nx.date) + (nx.estimated ? '・見込み' : '') + '）を終点にして、このメーターで計算できます。年度は自動では切り替わりません。<br>'
+         + '<button type="button" class="recbtn" id="g2-nextYearBtn">翌年度の共通テストで計算する</button></div>';
+    }
+    return h;
+  }
   function posHeadHtml(r, dev) {
     var t = r.track;
     if (r.pos === 'below') {
@@ -936,7 +996,7 @@ if (typeof module !== 'undefined' && module.exports) {
       var hands = [];
       if (i > 0 && r.segments[i - 1].policy !== 'hard') hands.push('前の区間で1日あたりを上限の目安まで上げると、この区間の必要量が減ります（前倒し）');
       hands.push('目標をボーダーの近くに置き直す、志望先を変えて計算し直す、という組み直しもできます');
-      if (seg.grade === 3) hands.push('共通テスト後の期間（1月18日〜前期日程）も計画に入れてください');
+      if (seg.grade === 3) hands.push('共通テスト後の期間（2日目の翌日〜前期日程）も計画に入れてください');
       h += '組み直しの手：' + hands.join('。') + '。<br>';
       h += '※12時間は計算上の上限の目安であり、推奨する勉強時間ではありません。';
       h += '</div>';
@@ -948,7 +1008,7 @@ if (typeof module !== 'undefined' && module.exports) {
     var p = r.postCt;
     var segLast = r.segments[r.segments.length - 1];
     var h = '<div class="advice"><b>期間の分け方</b><br>';
-    h += '共通テストまで（〜' + fmtD(r.exam) + '）：勉強できる日 ' + segLast.studyDays + '日、土台は1日3時間です。<br>';
+    h += '共通テストまで（〜' + fmtD(r.exam) + (r.examEstimated ? '・見込み' : '') + '）：勉強できる日 ' + segLast.studyDays + '日、土台は1日3時間です。<br>';
     h += '共通テスト後〜前期日程（' + fmtD(p.start) + '〜' + fmtD(p.end) + '）：勉強できる日 ' + p.studyDays + '日、1日3時間で計算した目安は約' + num(p.guideHours) + '時間です。この期間は二次試験の対策に使う期間で、上の合計には含めていません。';
     h += '</div>';
     return h;
@@ -1022,12 +1082,12 @@ if (typeof module !== 'undefined' && module.exports) {
     if (dHi === null || dHi === undefined) return '約' + fmt(dLo) + '時間〜';
     return '約' + fmt(dLo) + '〜' + fmt(dHi) + '時間';
   }
-  function g2Prev() {
+  function g2Prev(grade) {
     try {
       var raw = window.localStorage.getItem(LS_KEY);
       if (!raw) return null;
       var p = JSON.parse(raw);
-      if (p && p.grade === state.grade && p.track === state.track) return p;
+      if (p && p.grade === grade && p.track === state.track) return p;
     } catch (e) {}
     return null;
   }
@@ -1040,13 +1100,37 @@ if (typeof module !== 'undefined' && module.exports) {
                   reserve: state.reserve, schoolType: $('g2-schoolSel').value,
                   schoolHours: parseFloat($('g2-schoolHours').value) || 0 };
     markStart();
-    var r = computeCore(input, new Date());
+    renderResult(input, 0);
+  });
+  function renderResult(input, yearShift, auto) {
+    refreshToday();
+    lastInput = input; lastYearShift = yearShift || 0;
+    var sx = document.getElementById('soudan'); if (sx) { sx.style.display = 'none'; document.getElementById('soudan-park').appendChild(sx); }
+    var dev = input.dev;
+    input.examYearShift = yearShift || 0;
+    var r = computeCore(input, today);
     var t = r.track;
-    track('gyakusan_result');
+    /* 計算した時点の受験年度と、その学年が成り立つ年度を記録する。日付の自動更新ではこの受験年度を維持し、
+       手動で計算し直したときだけ、学年と今日の日付から受験年度を取り直す（この記録も新しい計算で置き換わる） */
+    lastExamYear = r.exam.getFullYear();
+    lastInputSy = schoolYearOf(today);
+    if (!auto) track('gyakusan_result'); /* 日付の自動更新による再計算では、計算イベントを送り直さない（計算回数の重複計測防止） */
     var card = $('g2-resultCard');
+    if (r.examState !== 'future') {
+      /* 共通テスト当日・終了後は、残り日数がないため通常の計算は出さず、案内を出す */
+      card.innerHTML = examGuidanceHtml(r, input);
+      card.classList.remove('hidden');
+      var nyb = document.getElementById('g2-nextYearBtn');
+      if (nyb) nyb.addEventListener('click', function () { renderResult(input, 1); });
+      card.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
     var h = '';
+    if (yearShift) {
+      h += '<p class="result-head">翌年度の共通テスト（' + fmtD(r.exam) + (r.examEstimated ? '・見込み' : '') + '）で計算しています。</p>';
+    }
     h += posHeadHtml(r, dev);
-    h += '<p class="result-head">今日（' + fmtD(today) + '）から始めると、共通テスト（' + fmtD(r.exam) + '）まで、あと <b>' + r.daysTotal + '日</b> です。</p>';
+    h += '<p class="result-head">今日（' + fmtD(today) + '）から始めると、共通テスト（' + fmtD(r.exam) + (r.examEstimated ? '・見込み' : '') + '）まで、あと <b>' + r.daysTotal + '日</b> です。</p>';
     if (r.reach) {
       /* 高3開始・単一区間で上限超：メッセージ型（設計 §3.4(a)・§7.5） */
       h += messageTypeHtml(r);
@@ -1074,7 +1158,7 @@ if (typeof module !== 'undefined' && module.exports) {
       });
       h += segExplainHtml(r);
       h += postCtHtml(r);
-      h += studyContentHtml(state.grade);
+      h += studyContentHtml(input.grade);
       if (r.delays.length) {
         h += '<h2 style="font-size:15px;color:#B0005E;margin:16px 0 4px;">始める時期を遅らせると</h2>';
         h += '<table class="delay"><tr><th>始める時期</th><td class="v">高3の1日あたり</td></tr>';
@@ -1095,7 +1179,7 @@ if (typeof module !== 'undefined' && module.exports) {
       }
     }
     if (r.reach) {
-      h += studyContentHtml(state.grade);
+      h += studyContentHtml(input.grade);
     }
     h += '<div class="advice"><b>今週の1手</b><br>' + stepText(r) + '</div>';
     h += '<p class="note" style="margin-top:14px;">参考：' + t.label + ' の「合格までの総勉強量」の目安は約' + num(t.refMin) + '〜' + num(t.refMax) + '時間とされています。上の数字は、それとは別の、今から必要な量です。</p>';
@@ -1104,12 +1188,19 @@ if (typeof module !== 'undefined' && module.exports) {
     var seg0 = r.segments[0];
     var curDailyLo = seg0.policy === 'hard' ? null : round1(seg0.dailyLo);
     var curDailyHi = (seg0.policy === 'hard' || seg0.policy === 'lowonly') ? null : round1(seg0.dailyHi);
-    var prev = g2Prev();
+    var prev = g2Prev(input.grade);
     if (prev) {
       var prevVer = prev.ver || '3.0';
+      var curExamYear = r.exam.getFullYear();
       if (prevVer !== METER_VER) {
         /* 版が違う記録とは、単純な増減比較をしない（L-1） */
         h += '<p class="note" style="margin-top:14px;font-size:13px;color:#444;">前回（' + prev.date + '）の記録は、計算方式の版が違うもの（' + prevVer + '）です。版が違うため、時間の増減では比べられません。</p>';
+      } else if (prev.examYear === undefined || prev.examYear === null) {
+        /* 受験年度が記録されていない古い形式の記録は、年度が同じか確認できないため増減比較をしない */
+        h += '<p class="note" style="margin-top:14px;font-size:13px;color:#444;">前回（' + prev.date + '）の記録は、受験年度が記録されていない形式です。受験年度が同じかどうか確認できないため、時間の増減では比べられません。</p>';
+      } else if (prev.examYear !== curExamYear) {
+        /* 受験年度が違う記録とは、増減比較をしない（年度が違うと残り期間の前提が違うため、「改善した」ように見せない） */
+        h += '<p class="note" style="margin-top:14px;font-size:13px;color:#444;">前回（' + prev.date + '）の記録は、' + prev.examYear + '年度の共通テストに向けたものです。今回は' + curExamYear + '年度の共通テストに向けた計算で、受験年度が違うため、時間の増減では比べられません。</p>';
       } else if (r.reach || prev.msg) {
         /* メッセージ型は、比較文でも必要総時間を出さない（M-1） */
         var cmpMsg = '前回（' + prev.date + '）の記録があります。';
@@ -1142,7 +1233,7 @@ if (typeof module !== 'undefined' && module.exports) {
       + (r.reach
           ? '残りの期間では、目標まで上げる量としては現実的ではない計算です。届く目安は偏差値' + fmt(r.reach.devLo) + '〜' + fmt(r.reach.devHi) + 'です。\n'
           : '今日から始めると、必要な勉強時間は約' + num(r.totalLo) + '〜' + num(r.totalHi) + '時間です。\n')
-      + (curDailyLo !== null ? '今の学年（高' + state.grade + '）では、1日あたり ' + dailyRangeText(curDailyLo, curDailyHi) + ' の計算です。\n' : '')
+      + (curDailyLo !== null ? '今の学年（高' + input.grade + '）では、1日あたり ' + dailyRangeText(curDailyLo, curDailyHi) + ' の計算です。\n' : '')
       + '▼ 逆算メーター3.6（無料・登録なし）\nhttps://oubijuku-omu.com/gyakusan?via=share\n'
       + '※時間はあくまで目安です。今の学力によって変わります';
     h += '<div class="share"><a class="line" href="#" target="_blank" rel="noopener">結果を保護者に送る</a>'
@@ -1153,7 +1244,7 @@ if (typeof module !== 'undefined' && module.exports) {
     card.classList.remove('hidden');
     var seg0p = r.segments[0].policy;
     var sTier = seg0p === 'hard' ? 'none' : (seg0p === 'normal' ? 'ok' : 'heavy');
-    soudanShow(card, { grade: state.grade === 3 ? '高3・既卒' : '高' + state.grade, faculty: t.label, hensachi: fmt(dev),
+    soudanShow(card, { grade: input.grade === 3 ? '高3・既卒' : '高' + input.grade, faculty: t.label, hensachi: fmt(dev),
       lo: sTier === 'none' ? null : curDailyLo, hi: sTier === 'none' ? null : curDailyHi, tier: sTier });
     var lineA = card.querySelector('.share .line');
     if (lineA) lineA.addEventListener('click', function (e) { e.preventDefault(); track('gyakusan_share_line'); window.open('https://line.me/R/msg/text/?' + encodeURIComponent(share), '_blank'); });
@@ -1161,11 +1252,11 @@ if (typeof module !== 'undefined' && module.exports) {
     $('g2-save').addEventListener('click', function () {
       try {
         window.localStorage.setItem(LS_KEY, JSON.stringify({
-          track: state.track, label: t.label, grade: state.grade, dev: dev,
-          ver: METER_VER, msg: !!r.reach,
+          track: state.track, label: t.label, grade: input.grade, dev: dev,
+          ver: METER_VER, examYear: r.exam.getFullYear(), msg: !!r.reach,
           totalLo: Math.round(r.totalLo), totalHi: Math.round(r.totalHi),
           dailyLo: curDailyLo, dailyHi: curDailyHi,
-          date: fmtD(new Date())
+          date: fmtD(today)
         }));
         $('g2-save-done').style.display = 'inline';
         track('gyakusan_save');
@@ -1192,7 +1283,44 @@ if (typeof module !== 'undefined' && module.exports) {
       window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(xText) + '&url=' + encodeURIComponent('https://oubijuku-omu.com/gyakusan?via=share'), '_blank');
     });
     card.scrollIntoView({ behavior: 'smooth' });
-  });
+  }
+  /* 日付をまたいだ後も現在の日付で計算し直す：タブに戻ったときと1分ごとに日付の変化を見て、
+     結果を表示中なら、最後の入力のまま再計算して表示し直す */
+  function onDateRolled() {
+    if (refreshToday() && lastInput && !$('g2-resultCard').classList.contains('hidden')) {
+      var input = lastInput;
+      if (lastInputSy != null) {
+        /* 保存した学年は、計算した時点でのその生徒の学年。年度が進んでいたら、同じ生徒の今の学年に直してから計算し直す。
+           学年を新しい年度の学年として解釈し直すと、対象の試験が無断で1年先に変わってしまうため */
+        var dy = schoolYearOf(today) - lastInputSy;
+        if (dy !== 0) {
+          input = Object.assign({}, lastInput);
+          var g = lastInput.grade + dy;
+          if (g < 1) g = 1; if (g > 3) g = 3;
+          input.grade = g;
+        }
+      }
+      var shift = lastYearShift;
+      if (lastExamYear != null) {
+        /* 計算した時点の受験年度を維持する：今日時点の基準年度（ずらさない場合の試験の暦年）との差を取り直す */
+        var naturalYear = examInfoFor(input.grade, today, 0).date.getFullYear();
+        shift = lastExamYear - naturalYear;
+        if (shift < 0) {
+          /* 対象の試験が終わり、年度も変わった。次の年度の計算へは自動で移さず（終了後の案内にある
+             「年度は自動では切り替わりません」とそろえる）、年度が変わったことを知らせて、
+             学年を選んで手動で計算し直してもらう。自動更新の対象も外す */
+          lastInput = null; lastYearShift = 0; lastExamYear = null; lastInputSy = null;
+          var sx = document.getElementById('soudan');
+          if (sx) { sx.style.display = 'none'; document.getElementById('soudan-park').appendChild(sx); }
+          $('g2-resultCard').innerHTML = '<p class="result-head">年度が変わりました。</p><p class="note">今の学年を選び直して、もう一度計算してください。</p>';
+          return;
+        }
+      }
+      renderResult(input, shift, true);
+    }
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) onDateRolled(); });
+  setInterval(onDateRolled, 60000);
 })();
 </script>
 
