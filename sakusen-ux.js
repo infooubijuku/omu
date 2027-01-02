@@ -363,10 +363,15 @@ if(ownBtn) ownBtn.addEventListener('click', function(){ if(sec1) sec1.hidden=fal
 /* ---------- 入力の進み具合（進捗） ----------
    必要項目は、カード本体の換算条件（convertScore）と同じ考え方で数える。
    未受験の空欄は未入力、0点は入力済みとして扱う。
+   値が範囲外・小数のときは、本体が計算時にエラーとなり結果が出ないため、入力済みに数えない。
    英語はリーディング・リスニングの2項目（免除のときはリーディングだけ）、英語以外は筆記1項目。
-   地歴・公民と理科（注4）は、採用に必要な2科目分を2項目とする。
+   地歴・公民と理科（注4）は、採用に必要な2科目分を2項目とする。ただし第1解答科目が
+   どちらも未入力のときは、2科目そろっていても採用の条件を満たさないため完了に数えない。
+   「全科目そろいました」の表示は、本体の calcCT が換算完了と判定した場合だけ出す。
    進捗は表示だけに使い、計算そのものはカード本体が行う。入力値は外部へ送らない。 */
-var SECONDS_PER_ITEM = 8; /* 成績表を手元に置いた場合の1項目あたりの概算（目視確認＋タップ・入力・移動） */
+var SECONDS_PER_ITEM = 8; /* 1項目あたりの入力時間の目安（概算）。成績表の目視確認＋タップ・入力・移動を含む想定。
+   人の実測は未実施（自動操作の実測は機械の操作時間しか測れず、目視確認の時間が含まれないため根拠に使えない）。
+   人の実測ができたら、その結果で差し替える。 */
 var progBox = null, progCount = null, progRemain = null, progFill = null;
 function findFacSel(){
   if(!sec1) return null;
@@ -382,35 +387,73 @@ function findScoreBox(){
   while(n.parentNode && n.parentNode !== sec1) n = n.parentNode;
   return n.parentNode === sec1 ? n : null;
 }
-function fieldFilled(key){
+/* 0〜上限の整数だけを「入力済み」とする（範囲外・小数は本体が計算時にエラーとなり結果が出ないため） */
+function fieldValid(key, max){
   var i = sec1 ? sec1.querySelector('[data-sk="'+key+'"]') : null;
-  return !!(i && i.value && i.value.trim() !== '');
+  if(!i || i.value.trim() === '') return false;
+  var n = Number(i.value);
+  return isFinite(n) && n >= 0 && n <= max && Math.floor(n) === n;
 }
+var srNeedsFirst = false; /* 注4で第1解答科目が未入力のまま2科目そろっている状態 */
 function fieldChecked(key){
   var i = sec1 ? sec1.querySelector('[data-sk="'+key+'"]') : null;
   return !!(i && i.checked);
 }
 function requiredItems(d){
   var items = [];
+  srNeedsFirst = false;
   d.ct.forEach(function(s){
     if(s.key === 'eigo'){
       var t = sec1 ? sec1.querySelector('[data-sk="eigoType"]') : null;
-      if(t && t.value === 'other'){ items.push(fieldFilled('eigoW')); }
+      if(t && t.value === 'other'){ items.push(fieldValid('eigoW', 200)); }
       else {
-        items.push(fieldFilled('eigoR'));
-        if(!fieldChecked('eigoEx')) items.push(fieldFilled('eigoL'));
+        items.push(fieldValid('eigoR', 100));
+        if(!fieldChecked('eigoEx')) items.push(fieldValid('eigoL', 100));
       }
     } else if(s.key === 'shakaiRika'){
-      var got = 0;
-      if(fieldChecked('srKiso')){ got = (fieldFilled('srS1') ? 1 : 0) + (fieldFilled('srS2') ? 1 : 0); }
-      else { ['srS1','srS2','srR1','srR2'].forEach(function(k){ if(fieldFilled(k)) got++; }); }
-      if(got > 2) got = 2;
-      items.push(got >= 1, got >= 2);
+      if(fieldChecked('srKiso')){
+        /* 基礎科目の場合は地歴・公民を2科目採用する */
+        items.push(fieldValid('srS1', 100), fieldValid('srS2', 100));
+      } else {
+        var filled = 0;
+        ['srS1','srS2','srR1','srR2'].forEach(function(k){ if(fieldValid(k, 100)) filled++; });
+        var hasFirst = fieldValid('srS1', 100) || fieldValid('srR1', 100);
+        if(filled >= 2 && !hasFirst) srNeedsFirst = true;
+        /* 第1解答科目が入って初めて採用が始まるため、2項目めは第1解答科目がある場合だけ数える */
+        items.push(hasFirst, hasFirst && filled >= 2);
+      }
     } else {
-      items.push(fieldFilled(s.key));
+      items.push(fieldValid(s.key, s.rawMax));
     }
   });
   return items;
+}
+/* 本体の calcCT に現在の入力を渡し、換算が完了するかをそのまま判定に使う（表示専用・計算は変えない） */
+function coreCalc(d){
+  if(!window.SakusenCore || !window.SakusenCore.calcCT) return null;
+  var rd = function(key){
+    var i = sec1 ? sec1.querySelector('[data-sk="'+key+'"]') : null;
+    if(!i) return null;
+    var v = i.value.trim();
+    return v === '' ? null : Number(v);
+  };
+  var raws = {};
+  d.ct.forEach(function(s){
+    if(s.key === 'eigo'){
+      var t = sec1 ? sec1.querySelector('[data-sk="eigoType"]') : null;
+      if(t && t.value === 'other'){ raws.eigo = { type: 'other', w: rd('eigoW') }; }
+      else {
+        var ex = sec1 ? sec1.querySelector('[data-sk="eigoEx"]') : null;
+        raws.eigo = { type: 'en', r: rd('eigoR'), l: rd('eigoL'), exempt: !!(ex && ex.checked) };
+      }
+    } else if(s.key === 'shakaiRika'){
+      var kb = sec1 ? sec1.querySelector('[data-sk="srKiso"]') : null;
+      raws.shakaiRika = { s1: rd('srS1'), s2: rd('srS2'), r1: rd('srR1'), r2: rd('srR2'), kiso: !!(kb && kb.checked) };
+    } else {
+      raws[s.key] = rd(s.key);
+    }
+  });
+  try { return window.SakusenCore.calcCT(d, raws); } catch(e){ return null; }
 }
 function updateProgress(){
   if(!progBox) return;
@@ -425,11 +468,18 @@ function updateProgress(){
   progCount.textContent = '入力済み ' + done + ' / ' + total + '項目';
   progFill.style.transform = 'scaleX(' + (total ? (done / total) : 0) + ')';
   if(total && done >= total){
-    progRemain.textContent = '全科目そろいました。下のボタンで結果を見られます';
+    var ct = coreCalc(d);
+    if(!ct || ct.complete){
+      progRemain.textContent = '全科目そろいました。下のボタンで結果を見られます';
+    } else {
+      progRemain.textContent = '入力はそろっていますが、換算の条件を満たしていません（未入力：' + ct.missing.join('、') + '）。条件を満たすと結果を見られます';
+    }
+  } else if(srNeedsFirst){
+    progRemain.textContent = '地歴・公民／理科は第1解答科目が未入力です。第1解答科目を入力すると、全科目の試算ができます';
   } else {
     var rem = total - done;
     var mins = Math.max(1, Math.round(rem * SECONDS_PER_ITEM / 60));
-    progRemain.textContent = '全科目の試算まで あと' + rem + '項目・約' + mins + '分';
+    progRemain.textContent = '全科目の試算まで あと' + rem + '項目・約' + mins + '分（入力時間の目安・概算）';
   }
 }
 (function buildProgress(){
@@ -441,7 +491,7 @@ function updateProgress(){
   progRemain = el('span','ux-progress-remain','');
   top.appendChild(progCount); top.appendChild(progRemain); progBox.appendChild(top);
   var bar = el('div','ux-progress-bar'); progFill = el('div','ux-progress-fill'); bar.appendChild(progFill); progBox.appendChild(bar);
-  progBox.appendChild(el('p','sk-muted','1科目から試算できます。全科目そろわなくても、下のボタンで今の結果を見られます。未受験の科目は空欄のままにしてください。'));
+  progBox.appendChild(el('p','sk-muted','1科目から試算できます。全科目そろわなくても、下のボタンで今の結果を見られます。未受験の科目は空欄のままにしてください（0点は入力済みとして数えます。範囲外・小数の値は入力済みに数えません）。'));
   sec1.insertBefore(progBox, sb);
   var queued = false;
   function schedule(){ if(queued) return; queued = true; requestAnimationFrame(function(){ queued = false; updateProgress(); }); }
