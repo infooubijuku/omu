@@ -197,7 +197,7 @@ var det = el('details','sk-optional'); var sum = el('summary',null,'詳しい配
 var brk = el('div'); det.appendChild(brk);
 var srcP = el('p','sk-muted','出典：2027年度一般選抜学生募集要項 別表1（印刷32〜43頁）・注意事項（印刷42〜43頁）、2026年度一般選抜得点実績。配点は2027年度の参考値で、2028年度の確定配点ではありません。参考ラインは2026年度の合格最低点で、合否の予測・保証ではありません。');
 det.appendChild(srcP);
-[['2027年度一般選抜学生募集要項（大学公式PDF）','https://www.omu.moe/news-files/2026-10-07-b4ebd48d/file-mwine78o.pdf'],['2026年度一般選抜得点実績（大学公式PDF）','https://www.omu.moe/news-files/2026-11-13-e6eb03fb/file-mweckkqm.pdf']].forEach(function(x){ var a=el('a','sk-link',x[0]); a.href=x[1]; det.appendChild(el('br')); det.appendChild(a); });
+[['2027年度一般選抜学生募集要項（大学公式PDF）','https://www.omu.moe/news-files/2026-10-07-b4ebd48d/file-mwine78o.pdf'],['2026年度一般選抜得点実績（大学公式PDF）','https://www.omu.moe/news-files/2026-11-13-e6eb03fb/file-mweckkqm.pdf']].forEach(function(x){ var a=el('a','sk-link',x[0]); a.href=x[1]; a.target='_blank'; a.rel='noopener'; det.appendChild(el('br')); det.appendChild(a); });
 var resultBack=el('button','sk-btn sk-secondary','入力を見直す'); resultBack.type='button'; sec2.appendChild(resultBack);
 sec2.appendChild(det);
 resultBack.addEventListener('click',function(){ if(sampleActive()) ownBtn.click(); else sec1.scrollIntoView({block:'start',behavior:'auto'}); });
@@ -408,11 +408,11 @@ function refreshOwnBtn(){ ownBtn.hidden = !state.isSample; }
 sampleBtn.addEventListener('click', function(){
   // 本人の入力がある場合は、確認なしに上書きしない
   if(scoreBoxHasInput() && !window.confirm('入力済みの得点が、架空の入力例に置き換わります。よろしいですか？')) return;
-  // 経済学部・前期の架空例（READMEの手計算例と同一）
+  // 経済学部・前期の架空例（冒頭の見出し「303点→295.5点」と一致させるため、英語Rは80にする）
   var idx=-1; DATA.forEach(function(d,i){ if(d.id==='keizai-zenki') idx=i; });
   facSel.value = String(idx); buildScores(); prevFacValue = facSel.value;
-  // READMEの手計算例と同一の架空例：国語140、数学（IA60・IIBC50）、地歴・公民（65・55の2科目）、理科60、英語R70/L50、情報80
-  var vals = { kokugo:140, sugaku1:60, sugaku2:50, shakai1:65, shakai2:55, rika:60, eigoR:70, eigoL:50, joho:80 };
+  // 架空例：国語140、数学（IA60・IIBC50）、地歴・公民（65・55の2科目）、理科60、英語R80/L50、情報80（英語R70のとき必要二次303点、R80で295.5点）
+  var vals = { kokugo:140, sugaku1:60, sugaku2:50, shakai1:65, shakai2:55, rika:60, eigoR:80, eigoL:50, joho:80 };
   Object.keys(vals).forEach(function(k){ setVal(k, vals[k]); });
   state.isSample=true; state.sampleEdited=false; state.sampleFields={};
   Object.keys(vals).forEach(function(k){ state.sampleFields[k]=true; });
