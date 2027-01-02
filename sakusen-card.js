@@ -191,7 +191,14 @@ sec2.appendChild(el('h3','sk-h','合格までの現在地'));
 var metaP = el('p','sk-muted'); sec2.appendChild(metaP);
 var resBox = el('div','sk-result'); var resLabel=el('span',null,''); var resBig=el('p','sk-big'); var resSub=el('p','sk-muted');
 resBox.appendChild(resLabel); resBox.appendChild(resBig); resBox.appendChild(resSub); sec2.appendChild(resBox);
-var nextAction=el('div','sk-next-action'); sec2.appendChild(nextAction);
+/* 「今日の一歩」はリンク風の折りたたみにする（初期は閉じる。開いた人だけ従来の助言を読む） */
+var nextAction=el('details','sk-next-toggle');
+var naSummary=el('summary',null,'今日の一歩を読む');
+naSummary.style.cssText='color:#B00061;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px 0;font-size:15px';
+nextAction.appendChild(naSummary);
+var naBody=el('div','sk-next-action'); naBody.style.margin='4px 0 10px';
+nextAction.appendChild(naBody);
+sec2.appendChild(nextAction);
 var fullBox = el('div'); sec2.appendChild(fullBox);
 var det = el('details','sk-optional'); var sum = el('summary',null,'詳しい配点・内訳と出典'); det.appendChild(sum);
 var brk = el('div'); det.appendChild(brk);
@@ -452,31 +459,42 @@ function renderResult(ct){
   resBig.textContent = fmt(ct.total)+' / '+fmt(ct.eligible)+' 点';
   resSub.textContent = ct.complete ? '全科目を入力済み。' : '未入力：'+ct.missing.join('、')+'。総点と必要二次点は表示しません。';
   fullBox.textContent='';
-  nextAction.textContent='';
-  nextAction.appendChild(el('strong',null,'今日の一歩'));
+  nextAction.open=false;
+  naBody.textContent='';
   var actual=provSel.value==='共通テスト本番・自己採点';
   resultBack.textContent = sampleActive() ? '自分の点数で試す（架空例を消す）' : '入力を見直す';
+  var naAdvice;
   if(!ct.complete){
-    nextAction.appendChild(el('p',null,actual?'公式正答で採点した科目を確認し、残りの得点が分かったら追加入力。得点調整があれば公表値で再計算しましょう。':'受験した科目の誤答を1問選び、なぜ間違えたかを書いて翌日に解き直しましょう。次の模試で再び測れます。'));
+    naAdvice=el('p',null,actual?'公式正答で採点した科目を確認し、残りの得点が分かったら追加入力。得点調整があれば公表値で再計算しましょう。':'受験した科目の誤答を1問選び、なぜ間違えたかを書いて翌日に解き直しましょう。次の模試で再び測れます。');
   } else {
-    nextAction.appendChild(el('p',null,actual?'二次試験の想定点を選び、参考ラインとの差を確認。次に取り組む二次の科目を1つ決めましょう。自己採点は暫定値です。':'二次の想定点を選び、参考ラインとの差を確認。受験した科目の誤答を1問、翌日に解き直してみましょう。'));
+    naAdvice=el('p',null,actual?'次に取り組む二次の科目を1つ決めましょう。自己採点は暫定値です。':'受験した科目の誤答を1問選び、翌日に解き直してみましょう。');
   }
+  naBody.appendChild(naAdvice);
   if(ct.complete && d.min2026!==null && d.nijiTotal>0){
     var need = d.min2026 - ct.total;
     var h = el('div');
     // 最初の結果は「何点必要か」。共通テストの内訳・計算条件はそのすぐ下に残す。
     resLabel.textContent='二次試験で必要な点数（2026年度参考）';
-    resBig.textContent=need<=0 ? '参考最低点に到達済み' : fmt(need)+' / '+d.nijiTotal+'点';
+    resBig.textContent=need<=0 ? '参考最低点に到達済み' : fmt(need)+' / '+d.nijiTotal+'点（約'+fmt(100*need/d.nijiTotal)+'%）';
     resSub.textContent='共通テスト傾斜換算 '+fmt(ct.total)+' / '+fmt(ct.eligible)+' 点｜2026年度参考最低点 '+fmt(d.min2026)+' / '+d.full+'点';
     if(need>d.nijiTotal) resBig.textContent=fmt(need)+'点必要（二次満点'+d.nijiTotal+'点）';
-    var note = el('p','sk-muted',
-      need>d.nijiTotal ? 'この条件では二次試験で満点を取っても参考最低点に届かない試算です。合否を判断するものではありません。' :
-      need<=0 ? '二次試験の必要点は0以下の試算です。合格が確定するものではありません。得意科目を維持する計画を選びましょう。' :
-      '二次必要得点率は約'+fmt(100*need/d.nijiTotal)+'%です（過年度参考）。');
-    resBox.appendChild(note);
-    // シナリオ
-    h.appendChild(el('h4','sk-h4','二次試験の想定点を選ぶ（本人が決める仮定）'));
-    h.appendChild(el('p','sk-muted','記述模試の偏差値を大学の二次得点と同一視はしません。'));
+    // 二次70%の場合の参考ラインとの差も、最初の結果に大きな数字で出す
+    var s70 = scenario(ct.total, d.nijiTotal*0.7, d);
+    if(s70){
+      resBox.appendChild(el('p','sk-num',
+        s70.delta>0 ? '二次70%（'+fmt(d.nijiTotal*0.7)+'点）なら 参考ライン到達 ＋'+fmt(s70.delta)+'点' :
+        s70.delta===0 ? '二次70%（'+fmt(d.nijiTotal*0.7)+'点）なら 参考ラインに到達（差 0点）' :
+        '二次70%（'+fmt(d.nijiTotal*0.7)+'点）でも 参考ラインまで あと'+fmt(-s70.delta)+'点'));
+    }
+    // 注意は隠さない（届かない試算・0以下の試算のときだけ、結果のすぐ下に出す。通常時の得点率は上の大きな数字に含めた）
+    if(need>d.nijiTotal || need<=0){
+      resBox.appendChild(el('p','sk-muted',
+        need>d.nijiTotal ? 'この条件では二次試験で満点を取っても参考最低点に届かない試算です。合否を判断するものではありません。' :
+        '二次試験の必要点は0以下の試算です。合格が確定するものではありません。得意科目を維持する計画を選びましょう。'));
+    }
+    // シナリオ（60%・70%の比較と任意の想定点）は「自分の想定点で試す」に集約し、初期は折りたたむ
+    var scenDetails = el('details','sk-optional');
+    scenDetails.appendChild(el('summary',null,'自分の想定点で試す（二次60%・70%・任意の点数）'));
     var scenBox = el('div');
     [60,70].forEach(function(pct){
       var b = el('button','sk-btn sk-secondary','二次'+pct+'%なら（'+fmt(d.nijiTotal*pct/100)+'点）'); b.type='button';
@@ -493,7 +511,8 @@ function renderResult(ct){
       if(v===null || !isFinite(v) || v<0 || v>d.nijiTotal){ scenOut.textContent='二次の想定点は0〜'+d.nijiTotal+'点で入力してください。'; return; }
       showScenario(v, scenOut);
     });
-    h.appendChild(scenBox);
+    scenDetails.appendChild(scenBox);
+    h.appendChild(scenDetails);
     // +10点の換算増分
     var gains=el('details','sk-optional');
     gains.appendChild(el('summary',null,'詳しく：1科目が10点伸びた場合の換算差'));
@@ -519,7 +538,7 @@ function renderResult(ct){
     h.appendChild(gains);
     fullBox.appendChild(h);
   } else if(ct.complete && d.min2026!==null && d.nijiTotal===0){
-    nextAction.lastChild.textContent=actual?'募集要項の選抜方法を確認し、書類など必要な準備を進めましょう。自己採点は暫定値です。':'次の模試で受験した科目の誤答を解き直し、同じ配点で測り直しましょう。';
+    naAdvice.textContent=actual?'募集要項の選抜方法を確認し、書類など必要な準備を進めましょう。自己採点は暫定値です。':'次の模試で受験した科目の誤答を解き直し、同じ配点で測り直しましょう。';
     var diff = ctOnlyDiff(ct.total, d);
     var headText = d.ctOnly
       ? 'この選抜は共通テストのみです。'
@@ -531,7 +550,7 @@ function renderResult(ct){
       fullBox.appendChild(el('p',null,'換算点との差は '+(diff>0?'＋':'−')+fmt(Math.abs(diff))+' 点です（過年度参考・合否の保証ではありません）。'));
     }
   } else if(ct.complete && d.min2026===null){
-    nextAction.lastChild.textContent='得点非公表の区分です。募集要項で選抜方法を確認し、配点の内訳を学習計画の参考にしましょう。';
+    naAdvice.textContent='得点非公表の区分です。募集要項で選抜方法を確認し、配点の内訳を学習計画の参考にしましょう。';
     fullBox.appendChild(el('p','sk-muted','この区分は2026年度の合格者得点が非公表のため、必要二次点と参考ラインは表示しません。換算点と配点の内訳だけを確認できます。'));
   }
   brk.textContent='';
