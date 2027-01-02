@@ -126,7 +126,7 @@ function build(){
   if(host.getAttribute('data-built')) return;
   host.setAttribute('data-built','1');
   var sec = el('div','skx-box');
-  sec.appendChild(el('span','skx-eyebrow','特典①｜志望先の教科書'));
+  sec.appendChild(el('span','skx-eyebrow','無料の教科書｜登録不要'));
   sec.appendChild(el('h3','skx-h','志望先の教科書を無料で受け取る'));
   sec.appendChild(el('p','skx-muted','自分の模試・本番の得点を1つ以上入力して換算できれば、志望先に対応する1冊を無料でダウンロードできます。未受験の科目があってもかまいません。面談や会員登録は条件ではありません。'));
   bodyBox = el('div');

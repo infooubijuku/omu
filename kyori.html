@@ -154,18 +154,9 @@
     </style>
 <!-- omu-seo04 -->
 <style>
-/* 科目別試算を初見から選べる入口 */
-.ky-entry-choice{display:grid;grid-template-columns:1fr;gap:9px;max-width:740px;margin:14px auto 0;padding:0 16px;text-align:center}
-.ky-entry-choice a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 12px;border:2px solid #E5007F;border-radius:12px;line-height:1.45;text-decoration:none}
-.ky-entry-choice strong{font-size:16px;font-weight:800}
-.ky-entry-choice span{font-size:12px;margin-top:3px}
-.ky-entry-choice .ky-entry-primary{background:#E5007F;color:#fff}
-.ky-entry-choice .ky-entry-secondary{background:#fff;color:#B00061}
-.ky-entry-choice a:focus-visible{outline:3px solid #174069;outline-offset:3px}
 #sakusen-start,#sakusen-card,#kyori-app{scroll-margin-top:96px}
 #ky-step2{scroll-margin-top:96px}
 #ky-step2 table{min-width:0!important}
-@media(min-width:768px){.ky-entry-choice{grid-template-columns:1fr 1fr}}
 #sakusen-card{max-width:860px;margin:0 auto;padding:0 16px 24px;color:#2D2D2D}
 #sakusen-card [hidden]{display:none!important}
 #sakusen-card .sk-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
@@ -211,10 +202,10 @@
 #sakusen-card .ux-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;font-size:13px;font-weight:700;color:#174069;margin-bottom:8px}
 #sakusen-card .ux-plot{position:relative;height:30px;margin:6px 2px 2px}
 #sakusen-card .ux-track{position:absolute;left:0;right:0;top:12px;height:8px;border-radius:99px;background:#e6e9ed}
-#sakusen-card .ux-fill{position:absolute;left:0;top:12px;height:8px;border-radius:99px;background:#aac6d9;width:70%;transition:width .25s ease}
+#sakusen-card .ux-fill{position:absolute;left:0;top:12px;height:8px;border-radius:99px;background:#aac6d9;width:70%}
 #sakusen-card .ux-flag{position:absolute;top:0;height:28px;width:2px;background:#174069;transform:translateX(-1px);transition:left .25s ease}
 #sakusen-card .ux-flag:after{content:"";position:absolute;top:0;border-left:11px solid #174069;border-top:5px solid transparent;border-bottom:5px solid transparent}
-#sakusen-card .ux-dot{position:absolute;top:10px;width:14px;height:14px;border-radius:50%;background:#E5007F;transform:translateX(-7px);transition:left .25s ease}
+#sakusen-card .ux-dot{position:absolute;top:10px;width:14px;height:14px;border-radius:50%;background:#E5007F;transform:translateX(-7px)}
 #sakusen-card .ux-scale{display:flex;justify-content:space-between;font-size:12px;color:#6b5260}
 #sakusen-card .ux-range{width:100%;accent-color:#174069;height:32px}
 #sakusen-card .ux-delta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:8px 0 0}
@@ -222,6 +213,15 @@
 #sakusen-card .ux-delta span{font-size:14px;font-weight:700;color:#174069}
 #sakusen-card textarea.sk-input{min-height:120px;line-height:1.6}
 @media(max-width:350px){#sakusen-card .sk-big{font-size:26px}}
+/* 入力の進捗と、押した瞬間の反応（Apple風のさわり心地） */
+#sakusen-card .ux-progress{border:1px solid #F3D9E3;border-radius:12px;padding:12px 14px;margin:12px 0 4px;background:#FFF9FB}
+#sakusen-card .ux-progress-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-size:13.5px;font-weight:700;color:#174069}
+#sakusen-card .ux-progress-remain{color:#B00061}
+#sakusen-card .ux-progress-bar{height:8px;border-radius:99px;background:#e6e9ed;margin:9px 0 7px;overflow:hidden}
+#sakusen-card .ux-progress-fill{height:100%;width:100%;border-radius:99px;background:#E5007F;transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+#sakusen-card .sk-btn{transition:transform .1s ease-out}
+#sakusen-card .sk-btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){#sakusen-card .ux-progress-fill{transition:none}#sakusen-card .sk-btn{transition:none}#sakusen-card .sk-btn:active{transform:none}}
 </style>
 <link rel="stylesheet" href="/sakusen-extra.css">
 </head>
@@ -309,20 +309,10 @@
     <header class="bg-omu-light py-4 text-center">
         <h1 class="text-2xl md:text-3xl md:text-4xl font-bold mb-4 text-center">合格までの距離メーター</h1>
         <p class="text-gray-600 text-sm text-center">模試・共通テストの点数から、<br><strong>志望学部の合格最低点まで、二次であと何点？</strong></p>
-        <nav class="ky-entry-choice" aria-label="試算方法を選ぶ">
-          <a href="#sakusen-start" class="ky-entry-primary"><strong>科目別得点で現在地を知る</strong><span>模試・本番自己採点｜1科目から</span></a>
-          <a href="#kyori-app" class="ky-entry-secondary"><strong>得点率だけで簡単に試算する</strong><span>従来の距離メーター</span></a>
-        </nav>
     </header>
 <main>
     <!-- 合格作戦カード（科目別入力） -->
     <section id="sakusen-start" aria-label="合格作戦カード">
-      <div style="max-width:860px;margin:0 auto;padding:18px 16px 0">
-        <p style="font-size:12px;color:#E5007F;font-weight:800;">大阪公立大学 合格作戦カード</p>
-        <h2 style="font-size:24px;font-weight:bold;color:#174069;line-height:1.4;margin:4px 0 8px;">今の点数から、次の目標が見える。</h2>
-        <p style="font-size:14px;line-height:1.8;color:#2D2D2D;">志望先を選び、点数が分かる科目だけ入力。大阪公立大の配点で試算します。得点は保存・送信しません。</p>
-        <p style="font-size:12.5px;color:#6b5260;line-height:1.7;">2027年度配点・2026年度合格最低点を参考にした試算。2028年度の確定配点ではなく、合否を予測・保証するものではありません。</p>
-      </div>
       <div id="sakusen-card"></div>
     </section>
 <section class="pt-2 pb-5 md:pt-4 md:pb-8 bg-white text-omu-dark">

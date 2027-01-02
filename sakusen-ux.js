@@ -6,6 +6,10 @@
      一致しない区分は理由を表示してこの画面では算出しない。
    - 第3層：AI作戦カード／ガイドのコピー。コピーは利用者本人の操作だけで、自動送信はしない。
      登録・保存・送信は一切行わない。
+   - 入力欄の上部に進捗（入力済み／全必要項目と、残りの項目数・時間の目安）を表示する。
+     必要項目の数え方は、カード本体の換算条件に合わせる（未受験の空欄は未入力、0点は入力済み）。
+   - 結果では静的な70%表示を動く図へ一本化し、図の直後にAIと「今日の一歩」を置く。
+     任意の試算（シナリオ・換算差）は、配点・内訳・出典と同じ詳細領域へ寄せる。
    - 入力値は端末内でのみ計算し、URL・GA4・保存へ送らない。 */
 (function(){
 'use strict';
@@ -324,10 +328,17 @@ var sec1 = document.getElementById('sakusen-input');
 var hero = el('div','ux-hero');
 hero.appendChild(el('p','sk-eyebrow','合格作戦カード'));
 var heroH = el('h3','sk-h','大阪公立大学の二次、あと何点？'); heroH.style.fontSize='24px'; hero.appendChild(heroH);
-hero.appendChild(el('p','sk-muted','模試の結果から、二次で必要な点数が見えます。得点は保存・送信しません。'));
-var ownEntry = el('button','sk-btn sk-primary','模試の結果を入れてみる'); ownEntry.type='button'; hero.appendChild(ownEntry);
+hero.appendChild(el('p','sk-muted','模試の結果から、二次で必要な点数が見えます。1科目から試せます。得点は保存・送信しません。'));
+hero.appendChild(el('p','sk-muted','例：経済学部・前期で英語リーディングが70点から80点になると、必要二次点は303点から295.5点に変わります（二次450点満点・2026年度参考最低点）。'));
+var ownEntry = el('button','sk-btn sk-primary','自分の得点を入力する'); ownEntry.type='button'; hero.appendChild(ownEntry);
 var sampleEntry = el('button','sk-btn sk-secondary','架空例で体験する'); sampleEntry.type='button'; hero.appendChild(sampleEntry);
+var simpleP = el('p'); simpleP.style.cssText = 'margin:10px 0 0;font-size:13px';
+var simpleLink = el('a','sk-link','得点率だけで簡単に試算する（簡易メーター）'); simpleLink.href = '#kyori-app'; simpleP.appendChild(simpleLink); hero.appendChild(simpleP);
 root.insertBefore(hero, root.firstChild);
+/* 冒頭の架空例ボックスは、見出し・説明・架空例ボタンの重複になるため画面に出さない。
+   中の「架空例で結果を見てみる」ボタンは、上の架空例の入口から使うためDOMには残す */
+var introBox = root.querySelector('.sk-example');
+if(introBox) introBox.hidden = true;
 if(sec1) sec1.hidden = true;
 /* 記述模試（STEP3）の折りたたみも、入口を選ぶまでは出さない */
 var writtenDetails = null;
@@ -344,9 +355,101 @@ sampleEntry.addEventListener('click', function(){
   var b = findBtn('架空例で結果を見てみる');
   if(b) b.click();
 });
-/* 結果画面の「自分の点数で試す」等で入力欄へ戻るときは、第1層の非表示を解除する */
-var ownBtn = findBtn('自分の得点を入力する');
+/* 結果画面の「自分の点数で試す」等で入力欄へ戻るときは、第1層の非表示を解除する。
+   入口のボタンと区別するため、カード本体のボタンの文言で探す */
+var ownBtn = findBtn('自分の得点を入力する（架空例を消す）');
 if(ownBtn) ownBtn.addEventListener('click', function(){ if(sec1) sec1.hidden=false; });
+
+/* ---------- 入力の進み具合（進捗） ----------
+   必要項目は、カード本体の換算条件（convertScore）と同じ考え方で数える。
+   未受験の空欄は未入力、0点は入力済みとして扱う。
+   英語はリーディング・リスニングの2項目（免除のときはリーディングだけ）、英語以外は筆記1項目。
+   地歴・公民と理科（注4）は、採用に必要な2科目分を2項目とする。
+   進捗は表示だけに使い、計算そのものはカード本体が行う。入力値は外部へ送らない。 */
+var SECONDS_PER_ITEM = 8; /* 成績表を手元に置いた場合の1項目あたりの概算（目視確認＋タップ・入力・移動） */
+var progBox = null, progCount = null, progRemain = null, progFill = null;
+function findFacSel(){
+  if(!sec1) return null;
+  var sels = sec1.querySelectorAll('select');
+  for(var i=0;i<sels.length;i++){ if(sels[i].querySelector('optgroup')) return sels[i]; }
+  return null;
+}
+function findScoreBox(){
+  if(!sec1) return null;
+  var first = sec1.querySelector('[data-sk]');
+  if(!first) return null;
+  var n = first;
+  while(n.parentNode && n.parentNode !== sec1) n = n.parentNode;
+  return n.parentNode === sec1 ? n : null;
+}
+function fieldFilled(key){
+  var i = sec1 ? sec1.querySelector('[data-sk="'+key+'"]') : null;
+  return !!(i && i.value && i.value.trim() !== '');
+}
+function fieldChecked(key){
+  var i = sec1 ? sec1.querySelector('[data-sk="'+key+'"]') : null;
+  return !!(i && i.checked);
+}
+function requiredItems(d){
+  var items = [];
+  d.ct.forEach(function(s){
+    if(s.key === 'eigo'){
+      var t = sec1 ? sec1.querySelector('[data-sk="eigoType"]') : null;
+      if(t && t.value === 'other'){ items.push(fieldFilled('eigoW')); }
+      else {
+        items.push(fieldFilled('eigoR'));
+        if(!fieldChecked('eigoEx')) items.push(fieldFilled('eigoL'));
+      }
+    } else if(s.key === 'shakaiRika'){
+      var got = 0;
+      if(fieldChecked('srKiso')){ got = (fieldFilled('srS1') ? 1 : 0) + (fieldFilled('srS2') ? 1 : 0); }
+      else { ['srS1','srS2','srR1','srR2'].forEach(function(k){ if(fieldFilled(k)) got++; }); }
+      if(got > 2) got = 2;
+      items.push(got >= 1, got >= 2);
+    } else {
+      items.push(fieldFilled(s.key));
+    }
+  });
+  return items;
+}
+function updateProgress(){
+  if(!progBox) return;
+  var fs = findFacSel();
+  var d = fs ? DATA[Number(fs.value)] : null;
+  if(!d){ progBox.hidden = true; return; }
+  progBox.hidden = false;
+  var items = requiredItems(d);
+  var done = 0;
+  items.forEach(function(x){ if(x) done++; });
+  var total = items.length;
+  progCount.textContent = '入力済み ' + done + ' / ' + total + '項目';
+  progFill.style.transform = 'scaleX(' + (total ? (done / total) : 0) + ')';
+  if(total && done >= total){
+    progRemain.textContent = '全科目そろいました。下のボタンで結果を見られます';
+  } else {
+    var rem = total - done;
+    var mins = Math.max(1, Math.round(rem * SECONDS_PER_ITEM / 60));
+    progRemain.textContent = '全科目の試算まで あと' + rem + '項目・約' + mins + '分';
+  }
+}
+(function buildProgress(){
+  var sb = findScoreBox();
+  if(!sec1 || !sb) return;
+  progBox = el('div','ux-progress');
+  var top = el('div','ux-progress-top');
+  progCount = el('span','ux-progress-count','入力済み 0 / 0項目');
+  progRemain = el('span','ux-progress-remain','');
+  top.appendChild(progCount); top.appendChild(progRemain); progBox.appendChild(top);
+  var bar = el('div','ux-progress-bar'); progFill = el('div','ux-progress-fill'); bar.appendChild(progFill); progBox.appendChild(bar);
+  progBox.appendChild(el('p','sk-muted','1科目から試算できます。全科目そろわなくても、下のボタンで今の結果を見られます。未受験の科目は空欄のままにしてください。'));
+  sec1.insertBefore(progBox, sb);
+  var queued = false;
+  function schedule(){ if(queued) return; queued = true; requestAnimationFrame(function(){ queued = false; updateProgress(); }); }
+  root.addEventListener('input', schedule);
+  root.addEventListener('change', schedule);
+  if(window.MutationObserver) new MutationObserver(schedule).observe(sb, { childList: true, subtree: true });
+  updateProgress();
+})();
 
 /* ---------- 第2層 ---------- */
 var sec2 = document.getElementById('sakusen-result');
@@ -512,8 +615,9 @@ function buildHoursForm(d){
 /* ---------- 第3層 ---------- */
 var layer3 = el('div','sk-box sk-step-panel'); layer3.id = 'sakusen-next'; layer3.hidden = true;
 layer3.appendChild(el('span','sk-eyebrow','STEP 3｜次の一歩'));
-layer3.appendChild(el('h3','sk-h','AIで今週の作戦を立てる'));
-var aiBtn = el('button','sk-btn sk-primary','AIで今週の作戦を立てる'); aiBtn.type='button'; layer3.appendChild(aiBtn);
+layer3.appendChild(el('h3','sk-h','自分のAIで今週の勉強計画を立てる'));
+layer3.appendChild(el('p','sk-muted','普段使うAIに、桜灯塾式ガイドと今回の作戦カードを貼って計画を立てます。自動送信はしません。'));
+var aiBtn = el('button','sk-btn sk-primary','ガイドと作戦カードを用意する'); aiBtn.type='button'; layer3.appendChild(aiBtn);
 
 var aiPanel = el('div'); aiPanel.hidden = true;
 aiPanel.appendChild(el('h4','sk-h4','初回だけ：桜灯塾式ガイド'));
@@ -608,11 +712,45 @@ function buildCardText(){
 function renderCardText(){ cardText.value = buildCardText(); }
 
 /* ---------- 既存カードとの連携 ---------- */
+/* 結果の並びを整える：静的な70%表示は動く図へ一本化し、図の直後にAIと「今日の一歩」を置く。
+   任意の試算（シナリオ・換算差）は、配点・内訳・出典と同じ詳細領域へ寄せる。
+   「入力を見直す」ボタンは、図と結果の間から詳細領域の直前へ移す */
+function arrangeResult(){
+  if(!sec2) return;
+  var resMain = sec2.querySelector('.sk-result');
+  if(resMain){ var sn = resMain.querySelector('.sk-num'); if(sn) sn.style.display = 'none'; }
+  var dets = sec2.querySelectorAll('details.sk-optional');
+  var detEl = null, movable = [];
+  for(var i=0;i<dets.length;i++){
+    if(layer2.contains(dets[i])) continue;
+    var sm = dets[i].querySelector('summary');
+    if(sm && sm.textContent.indexOf('配点・内訳') >= 0) detEl = dets[i]; else movable.push(dets[i]);
+  }
+  if(detEl){
+    var old = detEl.querySelectorAll('.ux-moved');
+    for(var j=0;j<old.length;j++) old[j].parentNode.removeChild(old[j]);
+    var smEl = detEl.querySelector('summary');
+    if(smEl) smEl.textContent = '詳しい配点・内訳・出典と任意の試算';
+    movable.forEach(function(m){ m.classList.add('ux-moved'); detEl.appendChild(m); });
+  }
+  var na = sec2.querySelector('.sk-next-toggle');
+  if(hoursBox){
+    layer2.insertBefore(layer3, hoursBox);
+    if(na) layer2.insertBefore(na, hoursBox);
+  }
+  if(detEl){
+    var btns = sec2.querySelectorAll('button');
+    for(var k=0;k<btns.length;k++){
+      if(/入力を見直す|自分の点数で試す/.test(btns[k].textContent) && !layer2.contains(btns[k])){ sec2.insertBefore(btns[k], detEl); break; }
+    }
+  }
+}
 document.addEventListener('sakusen:rendered', function(e){
   lastDetail = e.detail || null;
   uxHours = null;
   pct.value = '70';
   renderChart();
+  arrangeResult();
   if(lastDetail){
     var d = DATA.filter(function(x){ return x.id === lastDetail.divisionId; })[0];
     if(d) buildHoursForm(d);
