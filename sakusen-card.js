@@ -24,6 +24,7 @@ try{ if(window.SAKUSEN_BONUS_CONTENT) BONUS = window.SAKUSEN_BONUS_CONTENT; }cat
 var $ = function(id){ return document.getElementById(id); };
 function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
 function fmt(n){ return Number(n.toFixed(2)).toLocaleString('ja-JP',{maximumFractionDigits:2}); }
+function nowrapSpan(text){ var s=document.createElement('span'); s.style.whiteSpace='nowrap'; s.textContent=text; return s; }
 function round2(n){ var r = Math.round(n*100)/100; return r===0 ? 0 : r; }
 
 /* ---------- 純粋計算（テスト対象） ---------- */
@@ -191,13 +192,20 @@ sec2.appendChild(el('h3','sk-h','合格までの現在地'));
 var metaP = el('p','sk-muted'); sec2.appendChild(metaP);
 var resBox = el('div','sk-result'); var resLabel=el('span',null,''); var resBig=el('p','sk-big'); var resSub=el('p','sk-muted');
 resBox.appendChild(resLabel); resBox.appendChild(resBig); resBox.appendChild(resSub); sec2.appendChild(resBox);
-var nextAction=el('div','sk-next-action'); sec2.appendChild(nextAction);
+/* 「今日の一歩」はリンク風の折りたたみにする（初期は閉じる。開いた人だけ従来の助言を読む） */
+var nextAction=el('details','sk-next-toggle');
+var naSummary=el('summary',null,'今日の一歩を読む');
+naSummary.style.cssText='color:#B00061;font-weight:700;text-decoration:underline;cursor:pointer;padding:8px 0;font-size:15px';
+nextAction.appendChild(naSummary);
+var naBody=el('div','sk-next-action'); naBody.style.margin='4px 0 10px';
+nextAction.appendChild(naBody);
+sec2.appendChild(nextAction);
 var fullBox = el('div'); sec2.appendChild(fullBox);
 var det = el('details','sk-optional'); var sum = el('summary',null,'詳しい配点・内訳と出典'); det.appendChild(sum);
 var brk = el('div'); det.appendChild(brk);
 var srcP = el('p','sk-muted','出典：2027年度一般選抜学生募集要項 別表1（印刷32〜43頁）・注意事項（印刷42〜43頁）、2026年度一般選抜得点実績。配点は2027年度の参考値で、2028年度の確定配点ではありません。参考ラインは2026年度の合格最低点で、合否の予測・保証ではありません。');
 det.appendChild(srcP);
-[['2027年度一般選抜学生募集要項（大学公式PDF）','https://www.omu.moe/news-files/2026-10-07-b4ebd48d/file-mwine78o.pdf'],['2026年度一般選抜得点実績（大学公式PDF）','https://www.omu.moe/news-files/2026-11-13-e6eb03fb/file-mweckkqm.pdf']].forEach(function(x){ var a=el('a','sk-link',x[0]); a.href=x[1]; det.appendChild(el('br')); det.appendChild(a); });
+[['2027年度一般選抜学生募集要項（大学公式PDF）','https://www.omu.moe/news-files/2026-10-07-b4ebd48d/file-mwine78o.pdf'],['2026年度一般選抜得点実績（大学公式PDF）','https://www.omu.moe/news-files/2026-11-13-e6eb03fb/file-mweckkqm.pdf']].forEach(function(x){ var a=el('a','sk-link',x[0]); a.href=x[1]; a.target='_blank'; a.rel='noopener'; det.appendChild(el('br')); det.appendChild(a); });
 var resultBack=el('button','sk-btn sk-secondary','入力を見直す'); resultBack.type='button'; sec2.appendChild(resultBack);
 sec2.appendChild(det);
 resultBack.addEventListener('click',function(){ if(sampleActive()) ownBtn.click(); else sec1.scrollIntoView({block:'start',behavior:'auto'}); });
@@ -408,11 +416,11 @@ function refreshOwnBtn(){ ownBtn.hidden = !state.isSample; }
 sampleBtn.addEventListener('click', function(){
   // 本人の入力がある場合は、確認なしに上書きしない
   if(scoreBoxHasInput() && !window.confirm('入力済みの得点が、架空の入力例に置き換わります。よろしいですか？')) return;
-  // 経済学部・前期の架空例（READMEの手計算例と同一）
+  // 経済学部・前期の架空例（冒頭の見出し「303点→295.5点」と一致させるため、英語Rは80にする）
   var idx=-1; DATA.forEach(function(d,i){ if(d.id==='keizai-zenki') idx=i; });
   facSel.value = String(idx); buildScores(); prevFacValue = facSel.value;
-  // READMEの手計算例と同一の架空例：国語140、数学（IA60・IIBC50）、地歴・公民（65・55の2科目）、理科60、英語R70/L50、情報80
-  var vals = { kokugo:140, sugaku1:60, sugaku2:50, shakai1:65, shakai2:55, rika:60, eigoR:70, eigoL:50, joho:80 };
+  // 架空例：国語140、数学（IA60・IIBC50）、地歴・公民（65・55の2科目）、理科60、英語R80/L50、情報80（英語R70のとき必要二次303点、R80で295.5点）
+  var vals = { kokugo:140, sugaku1:60, sugaku2:50, shakai1:65, shakai2:55, rika:60, eigoR:80, eigoL:50, joho:80 };
   Object.keys(vals).forEach(function(k){ setVal(k, vals[k]); });
   state.isSample=true; state.sampleEdited=false; state.sampleFields={};
   Object.keys(vals).forEach(function(k){ state.sampleFields[k]=true; });
@@ -446,37 +454,50 @@ calcBtn.addEventListener('click', function(){
 function renderResult(ct){
   var d = state.division;
   var sampleNote = sampleActive() ? (state.sampleEdited ? '｜架空例（一部を変更）' : '｜架空例') : '';
-  metaP.textContent = yearSel.value+'年度志望｜'+provSel.value+'｜'+d.label+'（'+d.term+'）｜2027年度配点参考'+sampleNote;
+  metaP.textContent = yearSel.value+'年度志望｜'+provSel.value+(provSel.value==='共通テスト本番・自己採点'?'（暫定値）':'')+'｜'+d.label+'（'+d.term+'）｜2027年度配点参考'+sampleNote;
   while(resBox.children.length>3) resBox.removeChild(resBox.lastChild);
   resLabel.textContent = ct.complete ? '共通テストの傾斜換算' : '入力済み科目の換算点';
   resBig.textContent = fmt(ct.total)+' / '+fmt(ct.eligible)+' 点';
   resSub.textContent = ct.complete ? '全科目を入力済み。' : '未入力：'+ct.missing.join('、')+'。総点と必要二次点は表示しません。';
   fullBox.textContent='';
-  nextAction.textContent='';
-  nextAction.appendChild(el('strong',null,'今日の一歩'));
+  nextAction.open=false;
+  naBody.textContent='';
   var actual=provSel.value==='共通テスト本番・自己採点';
   resultBack.textContent = sampleActive() ? '自分の点数で試す（架空例を消す）' : '入力を見直す';
+  var naAdvice;
   if(!ct.complete){
-    nextAction.appendChild(el('p',null,actual?'公式正答で採点した科目を確認し、残りの得点が分かったら追加入力。得点調整があれば公表値で再計算しましょう。':'受験した科目の誤答を1問選び、なぜ間違えたかを書いて翌日に解き直しましょう。次の模試で再び測れます。'));
+    naAdvice=el('p',null,actual?'公式正答で採点した科目を確認し、残りの得点が分かったら追加入力。得点調整があれば公表値で再計算しましょう。':'受験した科目の誤答を1問選び、なぜ間違えたかを書いて翌日に解き直しましょう。次の模試で再び測れます。');
   } else {
-    nextAction.appendChild(el('p',null,actual?'二次試験の想定点を選び、参考ラインとの差を確認。次に取り組む二次の科目を1つ決めましょう。自己採点は暫定値です。':'二次の想定点を選び、参考ラインとの差を確認。受験した科目の誤答を1問、翌日に解き直してみましょう。'));
+    naAdvice=el('p',null,actual?'次に取り組む二次の科目を1つ決めましょう。自己採点は暫定値です。':'受験した科目の誤答を1問選び、翌日に解き直してみましょう。');
   }
+  naBody.appendChild(naAdvice);
   if(ct.complete && d.min2026!==null && d.nijiTotal>0){
     var need = d.min2026 - ct.total;
     var h = el('div');
     // 最初の結果は「何点必要か」。共通テストの内訳・計算条件はそのすぐ下に残す。
     resLabel.textContent='二次試験で必要な点数（2026年度参考）';
-    resBig.textContent=need<=0 ? '参考最低点に到達済み' : fmt(need)+' / '+d.nijiTotal+'点';
+    if(need<=0){ resBig.textContent='参考最低点に到達済み'; }
+    else { resBig.textContent=fmt(need)+' / '+d.nijiTotal+'点'; resBig.appendChild(nowrapSpan('（約'+fmt(100*need/d.nijiTotal)+'%）')); }
     resSub.textContent='共通テスト傾斜換算 '+fmt(ct.total)+' / '+fmt(ct.eligible)+' 点｜2026年度参考最低点 '+fmt(d.min2026)+' / '+d.full+'点';
     if(need>d.nijiTotal) resBig.textContent=fmt(need)+'点必要（二次満点'+d.nijiTotal+'点）';
-    var note = el('p','sk-muted',
-      need>d.nijiTotal ? 'この条件では二次試験で満点を取っても参考最低点に届かない試算です。合否を判断するものではありません。' :
-      need<=0 ? '二次試験の必要点は0以下の試算です。合格が確定するものではありません。得意科目を維持する計画を選びましょう。' :
-      '二次必要得点率は約'+fmt(100*need/d.nijiTotal)+'%です（過年度参考）。');
-    resBox.appendChild(note);
-    // シナリオ
-    h.appendChild(el('h4','sk-h4','二次試験の想定点を選ぶ（本人が決める仮定）'));
-    h.appendChild(el('p','sk-muted','記述模試の偏差値を大学の二次得点と同一視はしません。'));
+    // 二次70%の場合の参考ラインとの差も、最初の結果に大きな数字で出す
+    var s70 = scenario(ct.total, d.nijiTotal*0.7, d);
+    if(s70){
+      var s70p = el('p','sk-num');
+      if(s70.delta>0){ s70p.textContent='二次70%（'+fmt(d.nijiTotal*0.7)+'点）なら 参考ライン到達 '; s70p.appendChild(nowrapSpan('＋'+fmt(s70.delta)+'点')); }
+      else if(s70.delta===0){ s70p.textContent='二次70%（'+fmt(d.nijiTotal*0.7)+'点）なら 参考ラインに到達（差 0点）'; }
+      else { s70p.textContent='二次70%（'+fmt(d.nijiTotal*0.7)+'点）でも 参考ラインまで '; s70p.appendChild(nowrapSpan('あと'+fmt(-s70.delta)+'点')); }
+      resBox.appendChild(s70p);
+    }
+    // 注意は隠さない（届かない試算・0以下の試算のときだけ、結果のすぐ下に出す。通常時の得点率は上の大きな数字に含めた）
+    if(need>d.nijiTotal || need<=0){
+      resBox.appendChild(el('p','sk-muted',
+        need>d.nijiTotal ? 'この条件では二次試験で満点を取っても参考最低点に届かない試算です。合否を判断するものではありません。' :
+        '二次試験の必要点は0以下の試算です。合格が確定するものではありません。得意科目を維持する計画を選びましょう。'));
+    }
+    // シナリオ（60%・70%の比較と任意の想定点）は「自分の想定点で試す」に集約し、初期は折りたたむ
+    var scenDetails = el('details','sk-optional');
+    scenDetails.appendChild(el('summary',null,'自分の想定点で試す（二次60%・70%・任意の点数）'));
     var scenBox = el('div');
     [60,70].forEach(function(pct){
       var b = el('button','sk-btn sk-secondary','二次'+pct+'%なら（'+fmt(d.nijiTotal*pct/100)+'点）'); b.type='button';
@@ -493,7 +514,8 @@ function renderResult(ct){
       if(v===null || !isFinite(v) || v<0 || v>d.nijiTotal){ scenOut.textContent='二次の想定点は0〜'+d.nijiTotal+'点で入力してください。'; return; }
       showScenario(v, scenOut);
     });
-    h.appendChild(scenBox);
+    scenDetails.appendChild(scenBox);
+    h.appendChild(scenDetails);
     // +10点の換算増分
     var gains=el('details','sk-optional');
     gains.appendChild(el('summary',null,'詳しく：1科目が10点伸びた場合の換算差'));
@@ -519,7 +541,7 @@ function renderResult(ct){
     h.appendChild(gains);
     fullBox.appendChild(h);
   } else if(ct.complete && d.min2026!==null && d.nijiTotal===0){
-    nextAction.lastChild.textContent=actual?'募集要項の選抜方法を確認し、書類など必要な準備を進めましょう。自己採点は暫定値です。':'次の模試で受験した科目の誤答を解き直し、同じ配点で測り直しましょう。';
+    naAdvice.textContent=actual?'募集要項の選抜方法を確認し、書類など必要な準備を進めましょう。自己採点は暫定値です。':'次の模試で受験した科目の誤答を解き直し、同じ配点で測り直しましょう。';
     var diff = ctOnlyDiff(ct.total, d);
     var headText = d.ctOnly
       ? 'この選抜は共通テストのみです。'
@@ -531,7 +553,7 @@ function renderResult(ct){
       fullBox.appendChild(el('p',null,'換算点との差は '+(diff>0?'＋':'−')+fmt(Math.abs(diff))+' 点です（過年度参考・合否の保証ではありません）。'));
     }
   } else if(ct.complete && d.min2026===null){
-    nextAction.lastChild.textContent='得点非公表の区分です。募集要項で選抜方法を確認し、配点の内訳を学習計画の参考にしましょう。';
+    naAdvice.textContent='得点非公表の区分です。募集要項で選抜方法を確認し、配点の内訳を学習計画の参考にしましょう。';
     fullBox.appendChild(el('p','sk-muted','この区分は2026年度の合格者得点が非公表のため、必要二次点と参考ラインは表示しません。換算点と配点の内訳だけを確認できます。'));
   }
   brk.textContent='';
