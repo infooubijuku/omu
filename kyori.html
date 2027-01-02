@@ -205,8 +205,25 @@
 #sakusen-card .sk-optional .sk-box{border:0;box-shadow:none;padding:8px 0;margin:0}
 #sakusen-card .sk-btn:focus-visible,#sakusen-card summary:focus-visible{outline:3px solid #174069;outline-offset:2px}
 #sakusen-card .sk-muted{color:#6b5260}
+#sakusen-card .ux-hero{border:1px solid #F3D9E3;border-radius:16px;background:linear-gradient(135deg,#fff7fa,#fff);padding:18px;margin:0 0 14px}
+#sakusen-card .ux-layer2{margin-top:14px}
+#sakusen-card .ux-chart{background:#fff;border:1px solid #F3D9E3;border-radius:12px;padding:14px;margin:10px 0}
+#sakusen-card .ux-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;font-size:13px;font-weight:700;color:#174069;margin-bottom:8px}
+#sakusen-card .ux-plot{position:relative;height:30px;margin:6px 2px 2px}
+#sakusen-card .ux-track{position:absolute;left:0;right:0;top:12px;height:8px;border-radius:99px;background:#e6e9ed}
+#sakusen-card .ux-fill{position:absolute;left:0;top:12px;height:8px;border-radius:99px;background:#aac6d9;width:70%;transition:width .25s ease}
+#sakusen-card .ux-flag{position:absolute;top:0;height:28px;width:2px;background:#174069;transform:translateX(-1px);transition:left .25s ease}
+#sakusen-card .ux-flag:after{content:"";position:absolute;top:0;border-left:11px solid #174069;border-top:5px solid transparent;border-bottom:5px solid transparent}
+#sakusen-card .ux-dot{position:absolute;top:10px;width:14px;height:14px;border-radius:50%;background:#E5007F;transform:translateX(-7px);transition:left .25s ease}
+#sakusen-card .ux-scale{display:flex;justify-content:space-between;font-size:12px;color:#6b5260}
+#sakusen-card .ux-range{width:100%;accent-color:#174069;height:32px}
+#sakusen-card .ux-delta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:8px 0 0}
+#sakusen-card .ux-delta strong{font-size:26px;color:#174069;font-variant-numeric:tabular-nums}
+#sakusen-card .ux-delta span{font-size:14px;font-weight:700;color:#174069}
+#sakusen-card textarea.sk-input{min-height:120px;line-height:1.6}
 @media(max-width:350px){#sakusen-card .sk-big{font-size:26px}}
 </style>
+<link rel="stylesheet" href="/sakusen-extra.css">
 </head>
 <body>
     <!-- 共通ナビゲーション -->
@@ -428,7 +445,7 @@
   <div class="max-w-6xl mx-auto px-4">
     <h2 class="text-xl md:text-2xl font-bold mb-8 section-title">このメーターについて</h2>
     <div class="max-w-3xl space-y-4 text-gray-600 font-medium leading-loose">
-      <p>数字はすべて、大阪公立大学が発表した2026年度・一般選抜（前期日程）の配点と合格最低点です。「昨年度は、最低点の人が共通テストと二次でどう点を取ったか」の実績から、あなたの現在地との距離を出す仕組みです。</p>
+      <p>数字はすべて、大阪公立大学が発表した2026年度・一般選抜（前期日程）の配点と合格最低点です。過年度の合格最低点を目安に、入力した共通テストの換算点から二次で必要な点数を試算します。</p>
       <p>合格最低点は、毎年動きます。志願者の人数や問題の難しさで前後するので、このメーターの数字は「昨年度なら」という目安として使ってください。学部ごとの配点・日程・合格最低点の詳細は、各学部のページと一覧で確認できます。</p>
       <p>志望学部がまだ決まっていない人は、先に学部・学科診断で興味の方向を確かめるのもおすすめです。</p>
     </div>
@@ -1030,5 +1047,9 @@ document.getElementById('ky-save').addEventListener('click', function(){
 <script>window.SAKUSEN_CONFIG={step3:true,bonus:false};</script>
 <script src="/sakusen-data.js"></script>
 <script src="/sakusen-card.js"></script>
+<script src="/sakusen-guide.js"></script>
+<script src="/sakusen-textbooks-data.js"></script>
+<script src="/sakusen-textbook.js"></script>
+<script src="/sakusen-ux.js"></script>
 </body>
 </html>
