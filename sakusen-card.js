@@ -24,6 +24,7 @@ try{ if(window.SAKUSEN_BONUS_CONTENT) BONUS = window.SAKUSEN_BONUS_CONTENT; }cat
 var $ = function(id){ return document.getElementById(id); };
 function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
 function fmt(n){ return Number(n.toFixed(2)).toLocaleString('ja-JP',{maximumFractionDigits:2}); }
+function nowrapSpan(text){ var s=document.createElement('span'); s.style.whiteSpace='nowrap'; s.textContent=text; return s; }
 function round2(n){ var r = Math.round(n*100)/100; return r===0 ? 0 : r; }
 
 /* ---------- 純粋計算（テスト対象） ---------- */
@@ -453,7 +454,7 @@ calcBtn.addEventListener('click', function(){
 function renderResult(ct){
   var d = state.division;
   var sampleNote = sampleActive() ? (state.sampleEdited ? '｜架空例（一部を変更）' : '｜架空例') : '';
-  metaP.textContent = yearSel.value+'年度志望｜'+provSel.value+'｜'+d.label+'（'+d.term+'）｜2027年度配点参考'+sampleNote;
+  metaP.textContent = yearSel.value+'年度志望｜'+provSel.value+(provSel.value==='共通テスト本番・自己採点'?'（暫定値）':'')+'｜'+d.label+'（'+d.term+'）｜2027年度配点参考'+sampleNote;
   while(resBox.children.length>3) resBox.removeChild(resBox.lastChild);
   resLabel.textContent = ct.complete ? '共通テストの傾斜換算' : '入力済み科目の換算点';
   resBig.textContent = fmt(ct.total)+' / '+fmt(ct.eligible)+' 点';
@@ -475,16 +476,18 @@ function renderResult(ct){
     var h = el('div');
     // 最初の結果は「何点必要か」。共通テストの内訳・計算条件はそのすぐ下に残す。
     resLabel.textContent='二次試験で必要な点数（2026年度参考）';
-    resBig.textContent=need<=0 ? '参考最低点に到達済み' : fmt(need)+' / '+d.nijiTotal+'点（約'+fmt(100*need/d.nijiTotal)+'%）';
+    if(need<=0){ resBig.textContent='参考最低点に到達済み'; }
+    else { resBig.textContent=fmt(need)+' / '+d.nijiTotal+'点'; resBig.appendChild(nowrapSpan('（約'+fmt(100*need/d.nijiTotal)+'%）')); }
     resSub.textContent='共通テスト傾斜換算 '+fmt(ct.total)+' / '+fmt(ct.eligible)+' 点｜2026年度参考最低点 '+fmt(d.min2026)+' / '+d.full+'点';
     if(need>d.nijiTotal) resBig.textContent=fmt(need)+'点必要（二次満点'+d.nijiTotal+'点）';
     // 二次70%の場合の参考ラインとの差も、最初の結果に大きな数字で出す
     var s70 = scenario(ct.total, d.nijiTotal*0.7, d);
     if(s70){
-      resBox.appendChild(el('p','sk-num',
-        s70.delta>0 ? '二次70%（'+fmt(d.nijiTotal*0.7)+'点）なら 参考ライン到達 ＋'+fmt(s70.delta)+'点' :
-        s70.delta===0 ? '二次70%（'+fmt(d.nijiTotal*0.7)+'点）なら 参考ラインに到達（差 0点）' :
-        '二次70%（'+fmt(d.nijiTotal*0.7)+'点）でも 参考ラインまで あと'+fmt(-s70.delta)+'点'));
+      var s70p = el('p','sk-num');
+      if(s70.delta>0){ s70p.textContent='二次70%（'+fmt(d.nijiTotal*0.7)+'点）なら 参考ライン到達 '; s70p.appendChild(nowrapSpan('＋'+fmt(s70.delta)+'点')); }
+      else if(s70.delta===0){ s70p.textContent='二次70%（'+fmt(d.nijiTotal*0.7)+'点）なら 参考ラインに到達（差 0点）'; }
+      else { s70p.textContent='二次70%（'+fmt(d.nijiTotal*0.7)+'点）でも 参考ラインまで '; s70p.appendChild(nowrapSpan('あと'+fmt(-s70.delta)+'点')); }
+      resBox.appendChild(s70p);
     }
     // 注意は隠さない（届かない試算・0以下の試算のときだけ、結果のすぐ下に出す。通常時の得点率は上の大きな数字に含めた）
     if(need>d.nijiTotal || need<=0){
