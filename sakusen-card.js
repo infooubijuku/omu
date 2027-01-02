@@ -1,10 +1,10 @@
-/* 合格作戦カード（科目別入力・年間利用型3社対応） v4 公開前必須修正版
+/* 合格作戦カード（科目別入力）
    - 既存の距離メーター（簡易得点率方式）には触れず、追加モジュールとして動作する。
    - 入力値は端末内でのみ計算する。保存・送信・計測イベント送信は行わない。
-   - 配点データは sakusen-data.js（2027年度一般選抜募集要項 別表1・注意事項で照合）。
+   - 配点データは sakusen-data.js（2027年度一般選抜募集要項 別表1・注意事項にもとづく）。
    - 表示切替は window.SAKUSEN_CONFIG（step3: 記述模試の表示、bonus: 追加案内の表示）で制御する。
      初期値は step3 表示・追加案内は非表示。追加案内の文章はこのファイルには含まれず、
-     検証専用ファイルが window.SAKUSEN_BONUS_CONTENT を設定した場合だけ表示する。 */
+     window.SAKUSEN_BONUS_CONTENT が設定された場合だけ表示する。 */
 (function(){
 'use strict';
 var DATA = window.SAKUSEN_DATA || [];
@@ -14,11 +14,11 @@ var CONFIG = { step3: true, bonus: false };
 try{
   var c = window.SAKUSEN_CONFIG;
   if(c){ if(typeof c.step3==='boolean') CONFIG.step3=c.step3; if(typeof c.bonus==='boolean') CONFIG.bonus=c.bonus; }
-  // 検証専用の上書き（本番ページでは設定しない。追加案内の分岐などを検証環境でのみ有効化するために使う）
+  // 設定の上書き（通常は設定しない。追加案内の分岐などを切り替えるために使う）
   var oc = window.SAKUSEN_CONFIG_OVERRIDE;
   if(oc){ if(typeof oc.step3==='boolean') CONFIG.step3=oc.step3; if(typeof oc.bonus==='boolean') CONFIG.bonus=oc.bonus; }
 }catch(e){}
-/* 追加案内の文章は検証専用ファイルだけが持つ。公開版では未設定のため、案内は一切表示されない */
+/* 追加案内の文章はこのファイルには含まれない。未設定の場合は案内を表示しない */
 var BONUS = null;
 try{ if(window.SAKUSEN_BONUS_CONTENT) BONUS = window.SAKUSEN_BONUS_CONTENT; }catch(e){}
 var $ = function(id){ return document.getElementById(id); };
@@ -252,8 +252,7 @@ if(CONFIG.step3){
   root.appendChild(writtenDetails);
 }
 
-/* 追加案内の枠は、検証専用ファイルが文章を設定した場合だけ作る。
-   公開版（文章が未設定）では枠そのものが存在しない */
+/* 追加案内の枠は、文章が設定された場合だけ作る。未設定では枠そのものが存在しない */
 var benefit = null, bonusReason = null;
 if(BONUS){
   benefit = el('div','sk-box sk-benefit'); benefit.hidden = true;
@@ -386,7 +385,7 @@ function validateRaws(raws){
     }
   }
 }
-function invalidate(){ state.ct=null; sec2.hidden=true; if(benefit) benefit.hidden=true; if(bonusReason) bonusReason.hidden=true; }
+function invalidate(){ state.ct=null; sec2.hidden=true; if(benefit) benefit.hidden=true; if(bonusReason) bonusReason.hidden=true; try{ document.dispatchEvent(new CustomEvent('sakusen:invalidated')); }catch(e){} }
 function scoreBoxHasInput(){
   var inputs = scoreBox.querySelectorAll('[data-sk]');
   for(var i=0;i<inputs.length;i++){ var it=inputs[i]; if(it.type==='checkbox'){ if(it.checked) return true; } else if(it.tagName==='SELECT'){ if(it.value && it.value!=='en') return true; } else if(it.value && it.value.trim()!=='') return true; }
@@ -563,14 +562,22 @@ function renderResult(ct){
   d.niji.forEach(function(n){ brk.appendChild(el('p',null,'二次 '+n.label+'：'+n.points+'点')); });
   if(d.note) brk.appendChild(el('p','sk-muted',d.note));
   sec2.hidden=false;
-  /* 追加案内（正本v3.3）：本人の入力で部分換算できれば対象（全科目未受験は除く）。
+  /* 追加案内：本人の入力で部分換算できれば対象（全科目未受験は除く）。
      架空例・架空値が混ざる間は対象外とし、その理由を表示する。到達・未到達で差別しない。
-     文章は検証専用ファイルだけが持ち、公開版では枠そのものが存在しない。
-     CONFIG.bonus の初期値は false で、受付条件の確定と代表承認まで表示しない。 */
+     文章はこのファイルには含まれず、CONFIG.bonus が有効な場合だけ表示する（初期値は false）。 */
   if(benefit){
     benefit.hidden = !(CONFIG.bonus && !sampleActive() && ct.eligible>0);
     bonusReason.hidden = !(CONFIG.bonus && sampleActive() && ct.eligible>0);
   }
+  /* 図の表示への連携：計算結果の要約だけをイベントで渡す（入力値そのものは渡さない） */
+  try{
+    document.dispatchEvent(new CustomEvent('sakusen:rendered', { detail: {
+      divisionId: d.id, label: d.label, term: d.term, group: d.group,
+      complete: ct.complete, total: ct.total, eligible: ct.eligible, missing: ct.missing,
+      min2026: d.min2026, avg2026: d.avg2026, nijiTotal: d.nijiTotal, ctTotal: d.ctTotal, full: d.full,
+      isSample: sampleActive(), provider: provSel.value, year: yearSel.value
+    }}));
+  }catch(e){}
 }
 function showScenario(second, out){
   var d = state.division; var ct = state.ct;
